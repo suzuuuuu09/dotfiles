@@ -7,6 +7,7 @@
   imports = [
     ./hardware-configuration.nix
     ./input-method.nix
+    ./ollama.nix
   ];
 
   nix.settings.experimental-features = [
