@@ -167,12 +167,6 @@
           location = "~/Pictures/Screenshots";
           style = "selection";
         };
-
-        "io.github.gitusp.azoo-key-skkserv" = {
-          host = "127.0.0.1";
-          incomingCharset = "EUC-JP";
-          startServerAtLaunch = true;
-        };
       };
     };
 
@@ -218,17 +212,6 @@
       '';
       serviceConfig = {
         Label = "net.mtgto.inputmethod.macSKK.autostart";
-        RunAtLoad = true;
-        KeepAlive = false;
-      };
-    };
-
-    azooKeySkkservAutostart = {
-      script = ''
-        /usr/bin/open -gj -a "/Applications/azooKey skkserv.app"
-      '';
-      serviceConfig = {
-        Label = "io.github.gitusp.azoo-key-skkserv.autostart";
         RunAtLoad = true;
         KeepAlive = false;
       };

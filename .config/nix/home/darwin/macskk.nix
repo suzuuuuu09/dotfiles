@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   username,
   ...
@@ -9,6 +10,8 @@ let
   dictJinmei = pkgs.skkDictionaries.jinmei;
   dictEmoji = pkgs.skkDictionaries.emoji;
   dictGeo = pkgs.skkDictionaries.geo;
+  azooKeySkkserv = pkgs.callPackage ../../overlays/azoo-key-skkserv.nix { };
+  skkservPort = 1179; # Keep the CLI separate from the legacy GUI on 1178.
   macSKKDocumentsPath = "Library/Containers/net.mtgto.inputmethod.macSKK/Data/Documents";
   macSKKConfigPath = "/Users/${username}/dotfiles/.config/macSKK";
   mkInput = key: modifierFlags: optionalModifierFlags: {
@@ -123,7 +126,7 @@ let
       enableCompletion = false;
       enabled = true;
       encoding = 4;
-      port = 1178;
+      port = skkservPort;
       saveToUserDict = true;
     };
     systemDict = "com.apple.dictionary.ja.Daijirin";
@@ -138,6 +141,24 @@ let
   };
 in
 {
+  environment.systemPackages = [ azooKeySkkserv ];
+
+  launchd.user.agents.azooKeySkkserv = {
+    script = ''
+      set -eu
+      cacheDir="$HOME/Library/Caches/azoo-key-skkserv"
+      mkdir -p "$cacheDir"
+      cd "$cacheDir"
+      exec ${lib.getExe azooKeySkkserv} --port ${toString skkservPort} --incoming-charset EUC-JP
+    '';
+    serviceConfig = {
+      Label = "io.github.gitusp.azoo-key-skkserv.cli";
+      RunAtLoad = true;
+      KeepAlive.SuccessfulExit = false;
+      ThrottleInterval = 10;
+    };
+  };
+
   system.defaults.CustomUserPreferences = {
     "net.mtgto.inputmethod.macSKK" = macSKKDefaults;
   };

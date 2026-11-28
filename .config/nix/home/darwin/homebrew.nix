@@ -12,14 +12,6 @@ let
     "fayazara/tap"
   ];
 
-  homebrewTaps = trustedHomebrewTaps ++ [
-    "gitusp/azoo-key-skkserv"
-  ];
-
-  trustedHomebrewCasks = [
-    "gitusp/azoo-key-skkserv/azoo-key-skkserv"
-  ];
-
   # Installed by nix-darwin / Homebrew.
   managedBrews = [
     "mas"
@@ -39,7 +31,6 @@ let
     "ghostty"
     "figma"
     "macskk"
-    "gitusp/azoo-key-skkserv/azoo-key-skkserv"
     "jordanbaird-ice"
     "musescore"
     "localsend"
@@ -81,7 +72,7 @@ in
   homebrew = {
     enable = true;
     caskArgs.appdir = "/Applications";
-    taps = homebrewTaps;
+    taps = trustedHomebrewTaps;
 
     onActivation = {
       autoUpdate = true;
@@ -117,19 +108,12 @@ in
     cat > /Users/${username}/.homebrew/trust.json <<'EOF'
     ${builtins.toJSON {
       trustedtaps = trustedHomebrewTaps;
-      trustedcasks = trustedHomebrewCasks;
+      trustedcasks = [ ];
     }}
     EOF
 
     cp /Users/${username}/.homebrew/trust.json /Users/${username}/.config/homebrew/trust.json
     chown ${username}:staff /Users/${username}/.homebrew/trust.json /Users/${username}/.config/homebrew/trust.json
     chmod 0600 /Users/${username}/.homebrew/trust.json /Users/${username}/.config/homebrew/trust.json
-
-    azooKeySkkservTapDir="/opt/homebrew/Library/Taps/gitusp/homebrew-azoo-key-skkserv"
-    install -d -m 0755 "$azooKeySkkservTapDir/Casks"
-    install -m 0644 \
-      "${toString ../../../homebrew/Casks/azoo-key-skkserv.rb}" \
-      "$azooKeySkkservTapDir/Casks/azoo-key-skkserv.rb"
-    chown -R ${username}:staff "$azooKeySkkservTapDir"
   '';
 }
