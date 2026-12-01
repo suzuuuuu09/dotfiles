@@ -271,16 +271,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-omvLaMqp097PY9Z50MRHdukrmzN27RTddHG+6p1wkPA=",
+        "hash": "sha256-xGubyFM2KPxX8geVcWmlRQ9TiKCqGoGMB40OtVAfajs=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "3f43a2affd9944298104b7bb39d5f241aef85e91",
+        "revision": "f70fe8d918b364ad735d5535c853893d15d32cdb",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/3f43a2affd9944298104b7bb39d5f241aef85e91.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/f70fe8d918b364ad735d5535c853893d15d32cdb.tar.gz"
       },
       "anthropics": {
         "branch": "main",
@@ -360,16 +360,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-d9dKRmnaJzyaeEU32gMf2VgZtfTu6vJ75nUtrxmxaLE=",
+        "hash": "sha256-iN7Ynrt9tr+unpt0f1/hgc09jt/Ob0TnVFA+NRUkIKY=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
+        "revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/adadb05629fd2a12717e1db6b4aa698116b6c3c9.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/fe3b143d813e0d9f0b22531e4e4c5f239745d643.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -438,16 +438,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-3SObIdDUWTnPUiqDmZMzZMdNDqFfWKFCd8Y1kAh/6Gk=",
+        "hash": "sha256-Rou061D2YT2OPQ/nsU7alQ+ibRTekdH76s8jeqpFnMM=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
+        "revision": "1a088deadd043fe344fc15c262cd2d2e7153feb7",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/281623211e5a315d8c60dc08bf5cd911c1d8fd46.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/1a088deadd043fe344fc15c262cd2d2e7153feb7.tar.gz"
       }
     },
     "version": 8
