@@ -271,29 +271,29 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-xGubyFM2KPxX8geVcWmlRQ9TiKCqGoGMB40OtVAfajs=",
+        "hash": "sha256-7G0jLJig5//Zf5hDNX25LrLlnXXXOyDh1ofNWxPnXhQ=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "f70fe8d918b364ad735d5535c853893d15d32cdb",
+        "revision": "1db5fe0ee5fb66edeed895fff9f562276d8329ee",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/f70fe8d918b364ad735d5535c853893d15d32cdb.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/1db5fe0ee5fb66edeed895fff9f562276d8329ee.tar.gz"
       },
       "anthropics": {
         "branch": "main",
-        "hash": "sha256-Gr9LatjawHHK9uKpoclWoiDHZ0NTpP3/4Pmeatl8p/Q=",
+        "hash": "sha256-px3KMfWa5pJ5FhlQPANn7wN17Fk5kKzk/SjuBwoU7iU=",
         "repository": {
           "owner": "anthropics",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "revision": "6e83444ffacecd38b93d1be8381967de84a427f6",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/anthropics/skills/archive/e4bb5d960d87126ff3b3a8af1a104b7db67560ba.tar.gz"
+        "url": "https://github.com/anthropics/skills/archive/6e83444ffacecd38b93d1be8381967de84a427f6.tar.gz"
       },
       "caveman": {
         "branch": "main",
@@ -438,16 +438,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-Rou061D2YT2OPQ/nsU7alQ+ibRTekdH76s8jeqpFnMM=",
+        "hash": "sha256-PyBphz9yKSU0i49M/eYcDfkYR9kIaJAnaE927fXS2II=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "1a088deadd043fe344fc15c262cd2d2e7153feb7",
+        "revision": "e097e34892e30a76539f93a228a84a321321c2f7",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/1a088deadd043fe344fc15c262cd2d2e7153feb7.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/e097e34892e30a76539f93a228a84a321321c2f7.tar.gz"
       }
     },
     "version": 8
