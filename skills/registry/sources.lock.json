@@ -360,16 +360,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-bbxptsUSsWaB9nXeC9I7ugqth5rISvTen4kNzS6MCdo=",
+        "hash": "sha256-tYJ765Nncko2rgfh5UR1+mOMZTC1VCZCXsMXNBxJTk4=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "4536c43243015826ff5a107fa6379f3f2419ae6c",
+        "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/4536c43243015826ff5a107fa6379f3f2419ae6c.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/f72828b1963140a33111a18bb3c4c64ebac305bc.tar.gz"
       },
       "mizchi": {
         "branch": "main",
