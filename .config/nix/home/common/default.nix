@@ -5,6 +5,7 @@
 {
   home = {
     stateVersion = "25.11";
+    enableNixpkgsReleaseCheck = false;
 
     sessionVariables = {
       EDITOR = "nvim";

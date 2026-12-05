@@ -2,9 +2,58 @@
 # Agent Skillsを管理している
 # ~/.agents/skills (デフォルトの配置) にスキルを配置するための設定
 {
+  config,
   inputs,
+  lib,
+  pkgs,
   ...
 }:
+let
+  agentsSkillsDir = "${config.home.homeDirectory}/.agents/skills";
+  agentsBundle = config.programs.agent-skills.targetBundlePaths.agents;
+  # Antigravity scans each entry in skills.json one level deep and does not
+  # expand ~, so collect every skill parent directory from the agents bundle.
+  antigravitySkillsJson =
+    pkgs.runCommand "antigravity-skills.json"
+      {
+        nativeBuildInputs = [ pkgs.jq ];
+      }
+      ''
+        shopt -s nullglob
+        agents_skills_dir=${lib.escapeShellArg agentsSkillsDir}
+        agents_bundle=${lib.escapeShellArg "${agentsBundle}"}
+
+        scan_dir() {
+          local dir="$1"
+          local rel="$2"
+          local entry name child_rel parent_dir
+
+          for entry in "$dir"/*; do
+            [ -d "$entry" ] || continue
+            name="''${entry##*/}"
+            if [ -f "$entry/SKILL.md" ]; then
+              if [ -n "$rel" ]; then
+                parent_dir="$agents_skills_dir/$rel"
+              else
+                parent_dir="$agents_skills_dir"
+              fi
+              printf '%s\n' "$parent_dir"
+            else
+              if [ -n "$rel" ]; then
+                child_rel="$rel/$name"
+              else
+                child_rel="$name"
+              fi
+              scan_dir "$entry" "$child_rel"
+            fi
+          done
+        }
+
+        scan_dir "$agents_bundle" "" |
+          LC_ALL=C sort -u |
+          jq -R -s 'split("\n") | map(select(length > 0)) | { entries: map({ path: . }) }' > "$out"
+      '';
+in
 {
   imports = [
     inputs.agent-skills.homeManagerModules.default
@@ -256,6 +305,10 @@
     # どこにスキルを配置するか
     targets = {
       agents.enable = true; # ~/.agents/skills にスキルを配置
+      antigravity.enable = true; # ~/.gemini/config/skills にスキルを配置
+      claude.enable = true; # ~/.claude/skills にスキルを配置
     };
   };
+
+  home.file.".gemini/config/skills.json".source = antigravitySkillsJson;
 }

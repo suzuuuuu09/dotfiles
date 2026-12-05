@@ -87,10 +87,13 @@
           # { app = "/Applications/WezTerm.app"; }
           { app = "/Applications/Ghostty.app"; }
           { app = "/Applications/Microsoft Teams.app"; }
+          { app = "/Applications/1Password.app"; }
           { app = "/Applications/Slack.app"; }
           { app = "/Applications/zoom.us.app"; }
           { app = "/Applications/Obsidian.app"; }
           { app = "/Applications/Parsec.app"; }
+          { app = "/Applications/Orca.app"; }
+          { app = "/Applications/T3 Code (Beta).app"; }
           { app = "/Applications/Discord.app"; }
         ];
         wvous-bl-corner = 2;

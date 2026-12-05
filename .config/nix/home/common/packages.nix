@@ -65,6 +65,6 @@
     # Fonts
     udev-gothic
     udev-gothic-nf
-    nerd-fonts.symbols-only
+    _1password-cli
   ];
 }

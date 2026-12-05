@@ -21,8 +21,8 @@ let
 
   managedCasks = [
     "nikitabobko/tap/aerospace"
-    "alt-tab"
     "fayazara/tap/screendrop"
+    "stablyai/orca/orca"
     "battery"
     {
       name = "wezterm@nightly";
@@ -31,10 +31,10 @@ let
     "ghostty"
     "figma"
     "macskk"
-    "jordanbaird-ice"
-    "musescore"
+    "jordanbaird-ice" # Ice
     "localsend"
     "shottr"
+    "t3-code"
     "tailscale-app"
     "parsec"
     "eqmac"

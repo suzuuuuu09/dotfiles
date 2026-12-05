@@ -1,10 +1,13 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
   ...
 }:
 let
+  dotfilesPath = "${config.home.homeDirectory}/dotfiles";
+  mkLink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
   llmAgentsPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # 応答が英語になったら日本語で書き直させる hook
   japaneseGuard = pkgs.fetchurl {
@@ -12,12 +15,19 @@ let
     hash = "sha256-+8K0a+2oOgH9MsPg/cfA1k5FYzw+n4HVeRa3NS5eofE=";
   };
   japaneseGuardCommand = "${pkgs.python3}/bin/python3 ${japaneseGuard}";
+  agentsBundle = config.programs.agent-skills.targetBundlePaths.agents;
 in
 {
   home = {
     packages = with llmAgentsPackages; [
       claude-code
     ];
+
+    # Codex と同じガイドラインを共有する
+    file = {
+      ".claude/CLAUDE.md".source = mkLink "codex/AGENTS.md";
+      ".claude/guide".source = mkLink "codex/guide";
+    };
 
     # settings.json は Claude Code 自身も書き換えるので、リンクせず必要なキーだけマージする
     # ponytail のスキル本体は agent-skills.nix、ここはプラグイン (hook) 側
@@ -31,9 +41,40 @@ in
         def strip: map(select(any(.hooks[]?; (.command // "") | contains("japanese-guard")) | not));
         .hooks.Stop = ((.hooks.Stop // []) | strip) + [ guard({}) ]
         | .hooks.PreToolUse = ((.hooks.PreToolUse // []) | strip) + [ guard({ matcher: "mcp__.*__wrap_up" }) ]
-        | .enabledPlugins["ponytail@ponytail"] = true
         | .extraKnownMarketplaces.ponytail.source = { source: "github", repo: "DietrichGebert/ponytail" }
+        | .extraKnownMarketplaces.trailofbits.source = { source: "github", repo: "trailofbits/skills" }
+        | .enabledPlugins += {
+            "ponytail@ponytail": true,
+            "static-analysis@trailofbits": true,
+            "audit-context-building@trailofbits": true,
+            "variant-analysis@trailofbits": true
+          }
       ' "$settings" > "$tmp" && run mv "$tmp" "$settings"
+    '';
+
+    # agent-skills の claude ターゲットは ~/.claude/skills 全体を引き取り、Claude Code が
+    # 書く synced/ と衝突するので使わない。~/.agents/skills のスキルを1つずつリンクする
+    # ponytail はプラグイン側が同じスキルを持つので除く
+    activation.claudeCodeSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      skills="$HOME/.claude/skills"
+      run mkdir -p "$skills"
+
+      for link in "$skills"/*; do
+        [ -L "$link" ] || continue
+        case "$(readlink "$link")" in
+          /nix/store/*-agent-skills-bundle* | */.agents/skills/ponytail*) run rm -- "$link" ;;
+        esac
+      done
+
+      while IFS= read -r skill; do
+        dir=''${skill%/SKILL.md}
+        name=''${dir##*/}
+        link="$skills/$name"
+        case "$name" in ponytail*) continue ;; esac
+        if [ -L "$link" ] || [ ! -e "$link" ]; then
+          run ln -sfn -- "$dir" "$link"
+        fi
+      done < <(${pkgs.findutils}/bin/find -L ${agentsBundle} -name SKILL.md -not -path '*/.system/*')
     '';
   };
 }
