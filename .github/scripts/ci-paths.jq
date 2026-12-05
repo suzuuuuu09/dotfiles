@@ -28,5 +28,8 @@ def ci_paths:
       "^\\.github/actions/setup-nix/action\\.yaml$",
       "^scripts/(renovate-agent-sources\\.sh|test_renovate_agent_sources\\.py)$"
     ]),
-    actions: affected(["^\\.github/(workflows|actions)/"])
+    actions: affected([
+      "^\\.github/(workflows|actions)/",
+      "^\\.github/actionlint\\.yaml$"
+    ])
   };

@@ -1,7 +1,9 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended"],
-	"dependencyDashboard": false,
+	"dependencyDashboard": {
+		"enabled": false
+	},
 	"nix": {
 		"enabled": true
 	},
@@ -72,6 +74,15 @@
 		{
 			"matchManagers": ["github-actions"],
 			"commitMessagePrefix": "📦 deps(actions): "
+		},
+		// zizmor-action は対応する zizmor バージョンを内蔵一覧で検証するため同時に更新する
+		{
+			"matchManagers": ["github-actions"],
+			"matchPackageNames": [
+				"zizmorcore/zizmor-action",
+				"ghcr.io/zizmorcore/zizmor"
+			],
+			"groupName": "zizmor"
 		}
 	]
 }

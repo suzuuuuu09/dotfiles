@@ -1,0 +1,4 @@
+# Temporary workaround until upstream actionlint recognizes ubuntu-26.04.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
