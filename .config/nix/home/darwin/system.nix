@@ -236,6 +236,17 @@
       auto-optimise-store = true;
       keep-outputs = false;
       keep-derivations = false;
+      min-free = 5 * 1024 * 1024 * 1024;
+      max-free = 15 * 1024 * 1024 * 1024;
+    };
+  };
+
+  programs.nh = {
+    enable = true;
+    flake = "/Users/${username}/dotfiles";
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 7d --keep 3 --optimise";
     };
   };
 

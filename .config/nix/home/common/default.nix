@@ -13,6 +13,7 @@
       XDG_CACHE_HOME = "${config.home.homeDirectory}/.cache";
       XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
       XDG_DATA_HOME = "${config.home.homeDirectory}/.local/share";
+      pnpm_config_pm_on_fail = "ignore";
     };
   };
 

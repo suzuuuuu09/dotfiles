@@ -6,6 +6,8 @@ set -q XDG_CACHE_HOME || set -gx XDG_CACHE_HOME $HOME/.cache
 set -gx EDITOR nvim
 set -gx GIT_EDITOR nvim
 set -gx VISUAL nvim
+# pnpm v11+ が package-manager-store に他バージョンを自動ダウンロードするのを防ぐ
+set -gx pnpm_config_pm_on_fail ignore
 
 set -g FISH_CONFIG_DIR $HOME/.config/fish
 
