@@ -4,10 +4,8 @@
 ラベルの作成・付け替えは不要である。
 
 1. 変更を `main` へ反映し、CIと `Bot: Merge Renovate PR` の実行結果を確認する。
-   GitHub Actionsのポリシーで `pull_request_target` が制限される場合は、
-   [GitHubの仕様](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
-   に従い、対象workflowに限定した許可を設定する。
-   `.github/automerge-actions-policy.json` に対象workflowのポリシーを置いている。
+   公開リポジトリでは `pull_request_target` が既定でブロックされるため、
+   workflowは `pull_request` で起動する（同一リポジトリのRenovateブランチなのでsecretsは渡る）。
 
 2. リポジトリの自動マージ許可と `main` の保護設定を確認する。
 

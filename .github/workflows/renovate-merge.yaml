@@ -1,8 +1,8 @@
 name: 'Bot: Merge Renovate PR'
 
 on:
-  # Only trusted base-branch steps run; PR code is never checked out or executed.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  # pull_request_target is blocked on public repos; same-repo Renovate PRs still get secrets.
+  pull_request:
     branches: [main]
     types: [opened, reopened, synchronize, ready_for_review, edited]
 
