@@ -19,8 +19,9 @@ in
       claude-code
     ];
 
-    # settings.json は Claude Code 自身も書き換えるので、リンクせず hooks だけマージする
-    activation.claudeCodeJapaneseGuard = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    # settings.json は Claude Code 自身も書き換えるので、リンクせず必要なキーだけマージする
+    # ponytail のスキル本体は agent-skills.nix、ここはプラグイン (hook) 側
+    activation.claudeCodeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       settings="$HOME/.claude/settings.json"
       run mkdir -p "$HOME/.claude"
       [ -e "$settings" ] || echo '{}' > "$settings"
@@ -30,6 +31,8 @@ in
         def strip: map(select(any(.hooks[]?; (.command // "") | contains("japanese-guard")) | not));
         .hooks.Stop = ((.hooks.Stop // []) | strip) + [ guard({}) ]
         | .hooks.PreToolUse = ((.hooks.PreToolUse // []) | strip) + [ guard({ matcher: "mcp__.*__wrap_up" }) ]
+        | .enabledPlugins["ponytail@ponytail"] = true
+        | .extraKnownMarketplaces.ponytail.source = { source: "github", repo: "DietrichGebert/ponytail" }
       ' "$settings" > "$tmp" && run mv "$tmp" "$settings"
     '';
   };
