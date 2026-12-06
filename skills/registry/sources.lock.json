@@ -271,16 +271,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-YfmDjQQIY/KXbrbEModw/c5ZjGZWK99jT83Y0T3Bj/A=",
+        "hash": "sha256-S/GW3l08GiQftwWmQGUVG5C1mLmGs/nW9Lz7sB4D82E=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "0d418bb0eb2a9b581670bd6ac69f1d0d5e237554",
+        "revision": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/0d418bb0eb2a9b581670bd6ac69f1d0d5e237554.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/f5457eab66a1f086deb6a0052bad0df7003a9b96.tar.gz"
       },
       "anthropics": {
         "branch": "main",
@@ -360,16 +360,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-tYJ765Nncko2rgfh5UR1+mOMZTC1VCZCXsMXNBxJTk4=",
+        "hash": "sha256-daiUHObdufJkNMlB8NIAgWi2yRfehfxbUdFAYJo5Ivo=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+        "revision": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/f72828b1963140a33111a18bb3c4c64ebac305bc.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/3e16bfae7f8810fc16e49adce5e7fe0773c79762.tar.gz"
       },
       "mizchi": {
         "branch": "main",
