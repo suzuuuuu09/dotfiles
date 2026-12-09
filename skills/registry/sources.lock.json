@@ -57,25 +57,6 @@
       },
       "subdir": "skills"
     },
-    "context7": {
-      "filter": {
-        "maxDepth": null,
-        "nameRegex": null
-      },
-      "idPrefix": null,
-      "pin": {
-        "at": "574fc642ab4ba6e178b56f436928cb564349cf57",
-        "branch": "master",
-        "owner": "upstash",
-        "preReleases": false,
-        "releasePrefix": null,
-        "repo": "context7",
-        "submodules": false,
-        "type": "github",
-        "versionUpperBound": null
-      },
-      "subdir": "skills"
-    },
     "handoff": {
       "filter": {
         "maxDepth": 1,
@@ -108,6 +89,25 @@
         "preReleases": false,
         "releasePrefix": null,
         "repo": "herdr",
+        "submodules": false,
+        "type": "github",
+        "versionUpperBound": null
+      },
+      "subdir": "skills"
+    },
+    "i-have-adhd": {
+      "filter": {
+        "maxDepth": null,
+        "nameRegex": null
+      },
+      "idPrefix": null,
+      "pin": {
+        "at": null,
+        "branch": "main",
+        "owner": "ayghri",
+        "preReleases": false,
+        "releasePrefix": null,
+        "repo": "i-have-adhd",
         "submodules": false,
         "type": "github",
         "versionUpperBound": null
@@ -308,19 +308,6 @@
         "type": "Git",
         "url": "https://github.com/juliusbrussee/caveman/archive/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97.tar.gz"
       },
-      "context7": {
-        "branch": "master",
-        "hash": "sha256-HTdzxNV/lAt2TYqS+0u4gbLoPQhYdPBK78fP+hGsQgY=",
-        "repository": {
-          "owner": "upstash",
-          "repo": "context7",
-          "type": "GitHub"
-        },
-        "revision": "574fc642ab4ba6e178b56f436928cb564349cf57",
-        "submodules": false,
-        "type": "Git",
-        "url": "https://github.com/upstash/context7/archive/574fc642ab4ba6e178b56f436928cb564349cf57.tar.gz"
-      },
       "handoff": {
         "branch": "main",
         "hash": "sha256-Iy2STZ/nK6H+U61xZ/pYfbQd/0OD18P7x2xRd+Fdvx4=",
@@ -345,6 +332,19 @@
         "submodules": false,
         "type": "Git",
         "url": "https://github.com/herdrdev/herdr/archive/f6060cf682f69ef8302c25e8924c0b27aef7ae16.tar.gz"
+      },
+      "i-have-adhd": {
+        "branch": "main",
+        "hash": "sha256-khU2HZcuh6zT1n8dUPbbLC1RtB+Yajmngq3/eOd0Cn4=",
+        "repository": {
+          "owner": "ayghri",
+          "repo": "i-have-adhd",
+          "type": "GitHub"
+        },
+        "revision": "e32d02007cdb317887b52327ea66da0cc9c7a319",
+        "submodules": false,
+        "type": "Git",
+        "url": "https://github.com/ayghri/i-have-adhd/archive/e32d02007cdb317887b52327ea66da0cc9c7a319.tar.gz"
       },
       "japanese-tech-writing": {
         "branch": "main",

@@ -12,7 +12,7 @@
 
 - Requests such as “implement this” and “fix this” authorize the scope already identified in conversation; reconfirm only for a new significant decision.
 - Keep the change set to the minimum needed for the request. Preserve existing separation of concerns, including existing state/logic separation. Do not abstract solely for hypothetical future use.
-- Before relying on current external library, API, or CLI specifications, check repository version and usage. Then use `find-docs` when available, or verify that version against an official primary source. Skip external research when local information suffices.
+- Before relying on current external library, API, or CLI specifications, check repository version and usage. Then verify that version against an official primary source. Skip external research when local information suffices.
 - Add dependencies only when necessary; explain why and their impact.
 
 ## Verify and Report

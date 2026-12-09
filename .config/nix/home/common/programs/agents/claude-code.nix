@@ -42,9 +42,11 @@ in
         .hooks.Stop = ((.hooks.Stop // []) | strip) + [ guard({}) ]
         | .hooks.PreToolUse = ((.hooks.PreToolUse // []) | strip) + [ guard({ matcher: "mcp__.*__wrap_up" }) ]
         | .extraKnownMarketplaces.ponytail.source = { source: "github", repo: "DietrichGebert/ponytail" }
+        | .extraKnownMarketplaces."i-have-adhd".source = { source: "github", repo: "ayghri/i-have-adhd" }
         | .extraKnownMarketplaces.trailofbits.source = { source: "github", repo: "trailofbits/skills" }
         | .enabledPlugins += {
             "ponytail@ponytail": true,
+            "i-have-adhd@i-have-adhd": true,
             "static-analysis@trailofbits": true,
             "audit-context-building@trailofbits": true,
             "variant-analysis@trailofbits": true
