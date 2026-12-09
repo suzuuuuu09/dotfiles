@@ -271,16 +271,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-PrkxFt0jw7MCjphy0uqlMTKWRfxaEi5hqwKWpbrUN9Y=",
+        "hash": "sha256-TiFJFY3tKExRoDEy49SsOLQyM+FzNpFJR3BekgARFmg=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "2dbc2af93fc78fe0f0f5606e69b361beaa5925bc",
+        "revision": "95bad4a1944efb5f38824f9a81ab0b4c27825be6",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/2dbc2af93fc78fe0f0f5606e69b361beaa5925bc.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/95bad4a1944efb5f38824f9a81ab0b4c27825be6.tar.gz"
       },
       "anthropics": {
         "branch": "main",
@@ -297,16 +297,16 @@
       },
       "caveman": {
         "branch": "main",
-        "hash": "sha256-LffB4H4910KgWNVwhe27evrUYz33GqGYpUazxfBDttQ=",
+        "hash": "sha256-Hra/NLY0SHebQ/UtflCmbmQ2+jGlYnNFcRpi0lqNTpE=",
         "repository": {
           "owner": "juliusbrussee",
           "repo": "caveman",
           "type": "GitHub"
         },
-        "revision": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+        "revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/juliusbrussee/caveman/archive/c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4.tar.gz"
+        "url": "https://github.com/juliusbrussee/caveman/archive/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97.tar.gz"
       },
       "context7": {
         "branch": "master",
@@ -360,16 +360,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-FU/CPeAqkPG/uxgr5whV8KHBMIDeGlNlvnt8bJm4dt4=",
+        "hash": "sha256-s94/7q35fb6EYrElqOZpOhc2SgxzG1WYgCCIiya75yM=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+        "revision": "9169c92c5e536f285f006f878095963b4afc675e",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/b2fb44151ea2afdfc7a15b5928eff495285e2dc4.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/9169c92c5e536f285f006f878095963b4afc675e.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -438,16 +438,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-ZRg36bc5hAELvgh3Mx5tnGDEsTpOJDTKQK4vxmWPKBw=",
+        "hash": "sha256-ZB1hiLH2aS2EtpJ0oldF19MxH+uEmUa8nAq2ZPaMUxQ=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+        "revision": "1c51a11654c2a8eded1b2ab21f48c76d18795ab2",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/1c51a11654c2a8eded1b2ab21f48c76d18795ab2.tar.gz"
       }
     },
     "version": 8
