@@ -26,6 +26,12 @@ final class GestureController {
     "net.imput.helium",
   ]
 
+  let queryValueAllowed: CharacterSet = {
+    var allowed = CharacterSet.urlQueryAllowed
+    allowed.remove(charactersIn: "&=+?#")
+    return allowed
+  }()
+
   func frontmostTargetApp() -> NSRunningApplication? {
     guard let app = NSWorkspace.shared.frontmostApplication,
           let id = app.bundleIdentifier,
@@ -56,28 +62,69 @@ final class GestureController {
     up.post(tap: .cghidEventTap)
   }
 
+  func snapshotPasteboard(_ pb: NSPasteboard) -> [[(NSPasteboard.PasteboardType, Data)]] {
+    (pb.pasteboardItems ?? []).map { item in
+      item.types.compactMap { type in
+        item.data(forType: type).map { (type, $0) }
+      }
+    }
+  }
+
+  func restorePasteboard(
+    _ pb: NSPasteboard,
+    snapshot: [[(NSPasteboard.PasteboardType, Data)]],
+    expectedChangeCount: Int
+  ) {
+    guard pb.changeCount == expectedChangeCount else { return }
+    pb.clearContents()
+    let restoredItems: [NSPasteboardItem] = snapshot.compactMap { entries in
+      guard !entries.isEmpty else { return nil }
+      let item = NSPasteboardItem()
+      for (type, data) in entries {
+        item.setData(data, forType: type)
+      }
+      return item
+    }
+    if !restoredItems.isEmpty {
+      pb.writeObjects(restoredItems)
+    }
+  }
+
+  func makeGoogleSearchURL(for query: String) -> URL? {
+    guard let encoded = query.addingPercentEncoding(withAllowedCharacters: queryValueAllowed) else {
+      return nil
+    }
+    var components = URLComponents()
+    components.scheme = "https"
+    components.host = "www.google.com"
+    components.path = "/search"
+    components.percentEncodedQuery = "q=\(encoded)"
+    return components.url
+  }
+
   func searchSelectedText(in app: NSRunningApplication) {
     let pb = NSPasteboard.general
-    let previous = pb.string(forType: .string)
-    let changeCount = pb.changeCount
+    let snapshot = snapshotPasteboard(pb)
+    let beforeCopyCount = pb.changeCount
     sendKey(8) // Cmd+C
 
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
-      guard pb.changeCount != changeCount,
-            let raw = pb.string(forType: .string)?.trimmingCharacters(in: .whitespacesAndNewlines),
-            !raw.isEmpty,
-            let encoded = raw.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-            let url = URL(string: "https://www.google.com/search?q=\(encoded)"),
+      let afterCopyCount = pb.changeCount
+      guard afterCopyCount != beforeCopyCount else { return }
+
+      let raw = pb.string(forType: .string)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+      guard !raw.isEmpty,
+            let url = self.makeGoogleSearchURL(for: raw),
             let appURL = app.bundleURL
-      else { return }
+      else {
+        self.restorePasteboard(pb, snapshot: snapshot, expectedChangeCount: afterCopyCount)
+        return
+      }
 
       NSWorkspace.shared.open([url], withApplicationAt: appURL, configuration: NSWorkspace.OpenConfiguration())
 
-      if let previous {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-          pb.clearContents()
-          pb.setString(previous, forType: .string)
-        }
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+        self.restorePasteboard(pb, snapshot: snapshot, expectedChangeCount: afterCopyCount)
       }
     }
   }
