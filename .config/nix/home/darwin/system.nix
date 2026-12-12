@@ -83,7 +83,8 @@
         expose-group-apps = true;
         # ドックに表示するアプリ
         persistent-apps = [
-          { app = "/Applications/Vivaldi.app"; }
+          { app = "/Applications/Zen.app"; }
+          # { app = "/Applications/Vivaldi.app"; }
           # { app = "/Applications/WezTerm.app"; }
           { app = "/Applications/Ghostty.app"; }
           { app = "/Applications/Microsoft Teams.app"; }

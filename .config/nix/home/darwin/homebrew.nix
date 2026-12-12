@@ -46,7 +46,8 @@ let
 
   # 自動更新せず、手動で管理する
   manualCasks = [
-    "vivaldi"
+    # "vivaldi"
+    "zen-browser"
     "discord"
     "slack"
     "zoom"
