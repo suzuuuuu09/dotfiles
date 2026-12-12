@@ -3,5 +3,6 @@
     ./system.nix
     ./homebrew.nix
     ./macskk.nix
+    ./mouse-gesture
   ];
 }
