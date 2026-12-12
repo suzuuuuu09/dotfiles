@@ -28,6 +28,7 @@
       svelte-language-server
       tailwindcss-language-server
       taplo
+      tree-sitter
       ty
       typstyle
       typos-lsp
