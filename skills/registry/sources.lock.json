@@ -271,16 +271,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-g6qPx6Ap1Rph6egarNuHK0ZRbt9zdsxz4+12GFrSJ+0=",
+        "hash": "sha256-H5wm2uT4hBkRvixBLDD1rApGibzueT5HPP/DQ0DiP/I=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "ddf1e81cacfaf5c1e3fc2c004e4372875e03f38c",
+        "revision": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/ddf1e81cacfaf5c1e3fc2c004e4372875e03f38c.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/8e9f220d597179f9176e1b0c99f569fd2ef40f8e.tar.gz"
       },
       "anthropics": {
         "branch": "main",
@@ -360,16 +360,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-40bcWR+l4kz/PwksVFfNvsf/Il3ByhYYqUK0TOUtrAE=",
+        "hash": "sha256-RPcdUwGU7SzAYaHYAIeFCTlageKF7TOx17rVgL659bE=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+        "revision": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/26fa27ad68141638ee4bc87a99b37dbca79a13da.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -386,16 +386,16 @@
       },
       "ponytail": {
         "branch": "main",
-        "hash": "sha256-d1sCTXWlJdKwUk5BwWA9oWDKb+MFMjPcEmYw3LActIA=",
+        "hash": "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=",
         "repository": {
           "owner": "DietrichGebert",
           "repo": "ponytail",
           "type": "GitHub"
         },
-        "revision": "14f133a35df6c6e629faaec19135c0aa79d05665",
+        "revision": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/DietrichGebert/ponytail/archive/14f133a35df6c6e629faaec19135c0aa79d05665.tar.gz"
+        "url": "https://github.com/DietrichGebert/ponytail/archive/4b36f09c2754e7663f93afe1ee8b79b684e59356.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
@@ -425,16 +425,16 @@
       },
       "v-agent": {
         "branch": "main",
-        "hash": "sha256-gGacyJJnu1wf2y1CKGVjIyVbTOBnkly2ouYQSbgPb0E=",
+        "hash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-skills",
           "type": "GitHub"
         },
-        "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+        "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-skills/archive/5a37a6329fbad3666c3207392a6a7c0110e92efb.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-skills/archive/18e8440f8e9eebe072fe1617bf19af957e942a97.tar.gz"
       },
       "vercel": {
         "branch": "main",
