@@ -13,20 +13,12 @@ let
     manifestsDir = ../../../../../../skills/registry/sources;
     lockFile = ../../../../../../skills/registry/sources.lock.json;
   };
-  # Antigravity はプラグイン独自のエージェントを通常の4倍の使用枠で課金すると
-  # 報告されているため (google-antigravity/antigravity-cli#1890)、agents/ を除く
-  pstackPlugin = pkgs.runCommand "pstack-plugin" { } ''
-    mkdir -p "$out"
-    cp -R ${skillSources.pstack.path}/plugins/pstack/. "$out"/
-    chmod -R u+w "$out"
-    rm -rf "$out/agents"
-  '';
   plugins =
     map (name: skillSources.${name}.path) [
       "ponytail"
       "i-have-adhd"
     ]
-    ++ [ pstackPlugin ];
+    ++ [ "${skillSources.pstack.path}/plugins/pstack" ];
 in
 {
   home = {
