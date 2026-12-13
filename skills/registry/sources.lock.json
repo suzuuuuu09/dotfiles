@@ -190,6 +190,25 @@
       },
       "subdir": "skills"
     },
+    "pstack": {
+      "filter": {
+        "maxDepth": null,
+        "nameRegex": null
+      },
+      "idPrefix": null,
+      "pin": {
+        "at": null,
+        "branch": "main",
+        "owner": "michael-denyer",
+        "preReleases": false,
+        "releasePrefix": null,
+        "repo": "pstack-claude",
+        "submodules": false,
+        "type": "github",
+        "versionUpperBound": null
+      },
+      "subdir": "plugins/pstack/skills"
+    },
     "stop-ai-slop-jp": {
       "filter": {
         "maxDepth": null,
@@ -265,25 +284,6 @@
         "versionUpperBound": null
       },
       "subdir": "skills"
-    },
-    "pstack": {
-      "filter": {
-        "maxDepth": null,
-        "nameRegex": null
-      },
-      "idPrefix": null,
-      "pin": {
-        "at": null,
-        "branch": "main",
-        "owner": "michael-denyer",
-        "preReleases": false,
-        "releasePrefix": null,
-        "repo": "pstack-claude",
-        "submodules": false,
-        "type": "github",
-        "versionUpperBound": null
-      },
-      "subdir": "plugins/pstack/skills"
     }
   },
   "npins": {
@@ -354,16 +354,16 @@
       },
       "i-have-adhd": {
         "branch": "main",
-        "hash": "sha256-khU2HZcuh6zT1n8dUPbbLC1RtB+Yajmngq3/eOd0Cn4=",
+        "hash": "sha256-CflypQ4xAqRdxFW9/PaPawlDcl1r80Se/qdPxitKbB8=",
         "repository": {
           "owner": "ayghri",
           "repo": "i-have-adhd",
           "type": "GitHub"
         },
-        "revision": "e32d02007cdb317887b52327ea66da0cc9c7a319",
+        "revision": "658a9d0ff51e087300d864d8fa3569426337f997",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/ayghri/i-have-adhd/archive/e32d02007cdb317887b52327ea66da0cc9c7a319.tar.gz"
+        "url": "https://github.com/ayghri/i-have-adhd/archive/658a9d0ff51e087300d864d8fa3569426337f997.tar.gz"
       },
       "japanese-tech-writing": {
         "branch": "main",
@@ -379,16 +379,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-RPcdUwGU7SzAYaHYAIeFCTlageKF7TOx17rVgL659bE=",
+        "hash": "sha256-bP71OFKDmF7CRKS2glHeLjGwFMB/+DvgpOgayekyYTA=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+        "revision": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/26fa27ad68141638ee4bc87a99b37dbca79a13da.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/8497ce434abe59d36dc159ef47d46b4f84912c4f.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -405,16 +405,29 @@
       },
       "ponytail": {
         "branch": "main",
-        "hash": "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=",
+        "hash": "sha256-Vqkt9ZiTLSAV1Rpqt02oA3DeHTZaF0cg4kS52PVLgLE=",
         "repository": {
           "owner": "DietrichGebert",
           "repo": "ponytail",
           "type": "GitHub"
         },
-        "revision": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+        "revision": "542ac6b59d2a178360218b27d3a4cd438fcea19e",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/DietrichGebert/ponytail/archive/4b36f09c2754e7663f93afe1ee8b79b684e59356.tar.gz"
+        "url": "https://github.com/DietrichGebert/ponytail/archive/542ac6b59d2a178360218b27d3a4cd438fcea19e.tar.gz"
+      },
+      "pstack": {
+        "branch": "main",
+        "hash": "sha256-3X4thxgJxb2Jb6OQF6ySVihvMLFKuo7XqeIMbWhFLyA=",
+        "repository": {
+          "owner": "michael-denyer",
+          "repo": "pstack-claude",
+          "type": "GitHub"
+        },
+        "revision": "6ebb13ae532cc41940b4b03a1034cb2bcf981fbb",
+        "submodules": false,
+        "type": "Git",
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/6ebb13ae532cc41940b4b03a1034cb2bcf981fbb.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
@@ -467,19 +480,6 @@
         "submodules": false,
         "type": "Git",
         "url": "https://github.com/vercel-labs/skills/archive/d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3.tar.gz"
-      },
-      "pstack": {
-        "branch": "main",
-        "hash": "sha256-3X4thxgJxb2Jb6OQF6ySVihvMLFKuo7XqeIMbWhFLyA=",
-        "repository": {
-          "owner": "michael-denyer",
-          "repo": "pstack-claude",
-          "type": "GitHub"
-        },
-        "revision": "6ebb13ae532cc41940b4b03a1034cb2bcf981fbb",
-        "submodules": false,
-        "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/6ebb13ae532cc41940b4b03a1034cb2bcf981fbb.tar.gz"
       }
     },
     "version": 8
