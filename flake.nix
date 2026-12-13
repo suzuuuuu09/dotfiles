@@ -58,11 +58,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     mouse-gesture = {
       url = "github:suzuuuuu09/mouse-gesture";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -92,7 +87,6 @@
       nixos-wsl,
       nix-homebrew,
       treefmt-nix,
-      git-hooks,
       ...
     }@inputs:
     let
@@ -115,13 +109,9 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           treefmtEval = treefmt-nix.lib.evalModule pkgs ./.config/nix/home/common/programs/treefmt.nix;
-          preCommitCheck = import ./.config/nix/home/common/programs/git-hooks.nix {
-            inherit git-hooks pkgs treefmtEval;
-            src = self;
-          };
         in
         {
-          inherit pkgs treefmtEval preCommitCheck;
+          inherit pkgs treefmtEval;
         }
       );
 
@@ -210,10 +200,9 @@
 
       checks.${targetSystem} =
         let
-          inherit (perSystem.${targetSystem}) pkgs treefmtEval preCommitCheck;
+          inherit (perSystem.${targetSystem}) pkgs treefmtEval;
         in
         {
-          pre-commit = preCommitCheck;
           formatting = treefmtEval.config.build.check self;
 
           statix =
@@ -296,23 +285,20 @@
       devShells = forAllSystems (
         system:
         let
-          inherit (perSystem.${system}) pkgs preCommitCheck;
+          inherit (perSystem.${system}) pkgs treefmtEval;
         in
         {
           default = pkgs.mkShell {
-            shellHook = ''
-              (
-                # pre-commit rejects even a global hooksPath during installation.
-                export GIT_CONFIG_PARAMETERS="''${GIT_CONFIG_PARAMETERS:+$GIT_CONFIG_PARAMETERS }'core.hooksPath='"
-                ${preCommitCheck.shellHook}
-
-                if [ ! -x "$(git rev-parse --git-path hooks/pre-commit)" ]; then
-                  ${preCommitCheck.config.package}/bin/pre-commit install -c .pre-commit-config.yaml || exit
-                  git config --local core.hooksPath "$(git rev-parse --git-common-dir)/hooks"
-                fi
-              )
-            '';
-            packages = preCommitCheck.enabledPackages;
+            packages = [
+              pkgs.hk
+              treefmtEval.config.build.wrapper
+              pkgs.statix
+              pkgs.deadnix
+              pkgs.shellcheck
+              pkgs.fish
+              pkgs.ruff
+              pkgs.actionlint
+            ];
           };
         }
       );

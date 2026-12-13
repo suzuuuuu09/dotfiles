@@ -24,6 +24,7 @@ nix-darwinとHome Managerを中心に、アプリ設定、開発ツール、Code
 ## 構成
 
 - `flake.nix`: flake inputs、macOS / NixOS / WSL構成、formatter、checks
+- `hk.pkl`: hk による Git フック・Lint・フォーマット設定
 - `.config/nix/hosts/`: ホスト固有のnix-darwin / NixOS設定
 - `.config/nix/home/common/`: 共通のHome Manager設定
 - `.config/nix/home/darwin/`: macOS固有のHome Manager / nix-darwin設定
@@ -70,7 +71,7 @@ SOPSで管理する値を有効化するには、対応するage秘密鍵を `~/
 ## 検証
 
 ```bash
-# formatter、pre-commit、Statix、deadnix、各種Lint
+# formatter、Statix、deadnix、各種Lint
 nix flake check
 
 # formatterを適用
@@ -89,6 +90,27 @@ nix shell nixpkgs#neovim nixpkgs#git -c \
   nvim --headless "+qa"
 
 ```
+
+### Git フック（hk）
+
+手動チェック・自動修正は、以下で実行します。
+
+```bash
+nix develop --command hk check --all
+nix develop --command hk fix
+```
+
+`nix develop` / `direnv` 内からは `hk check --all` / `hk fix` でもよいです。
+
+#### Git 2.54+ の導入手順
+
+- `hk install --global` は Git の config-based hooks（`hook.<name>.command`）を利用するため、Home Manager が設定するグローバル `core.hooksPath`（`~/.config/git/hooks` の `commit-msg` / `git-lfs`）を上書きせず共存できます。
+- ただし、本リポジトリの `~/.gitconfig` は追跡対象ファイル `~/dotfiles/.gitconfig` へのシンボリックリンクであるため、`hk install --global` を実行すると Nix ストアパスが `~/dotfiles/.gitconfig` に書き込まれる点に注意してください。`.gitconfig` を汚したくない場合は、リポジトリ単位の `hk install`（`.git/config` へ設定）を使用してください。
+- 以前の `pre-commit` 設定が残っている場合、リポジトリローカルの `core.hooksPath`（`git config --local --unset core.hooksPath`）と `.git/hooks/pre-commit` を削除して、`~/.config/git/hooks` を再び有効化してください。
+
+#### Git 2.54 未満の導入方針
+
+- config-based hooks には非対応で、`.git/hooks/` シムがグローバル `core.hooksPath` と競合するため、`core.hooksPath` を上書きせず、リポジトリ単位で運用してください（`nix develop --command hk check` / `hk fix` を手動実行するか、Git 2.54+ へ更新してください）。
 
 CIでは、Nix構成、Neovim、WezTerm、Renovate設定、GitHub Actionsを個別に検証します。
 

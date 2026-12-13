@@ -1,0 +1,51 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["treefmt"] {
+    glob = List(
+      "**/*.nix",
+      "**/*.sh",
+      "**/*.bash",
+      "**/.envrc",
+      "**/.envrc.*",
+      "**/*.lua",
+      "**/*.toml",
+      "**/*.py",
+      "**/*.pyi"
+    )
+    check = "treefmt --fail-on-change --no-cache {{files}}"
+    fix = "treefmt --no-cache {{files}}"
+  }
+
+  ["statix"] {
+    glob = List("**/*.nix")
+    exclude = List("**/omp/plugins/npins/default.nix")
+    check = #"rc=0; for f in {{files}}; do statix check "$f" || rc=1; done; exit "$rc""#
+  }
+
+  ["deadnix"] = (Builtins.deadnix) {
+    glob = List("**/*.nix")
+    check = "deadnix --hidden --fail --no-lambda-arg --no-lambda-pattern-names {{files}}"
+    fix = "deadnix --hidden --no-lambda-arg --no-lambda-pattern-names -e {{files}}"
+  }
+
+  ["shellcheck"] = (Builtins.shellcheck) {
+    match_any = null
+    glob = List("scripts/*.sh", ".config/aerospace/scripts/*.sh")
+  }
+
+  ["fish-syntax"] {
+    glob = List(".config/fish/**/*.fish")
+    check = #"rc=0; for f in {{files}}; do fish -n "$f" || rc=1; done; exit "$rc""#
+  }
+
+  ["ruff"] = (Builtins.ruff) {
+    types = null
+    glob = List("scripts/*.py")
+  }
+
+  ["actionlint"] = (Builtins.actionlint) {
+    glob = List(".github/workflows/*.yaml")
+  }
+}
