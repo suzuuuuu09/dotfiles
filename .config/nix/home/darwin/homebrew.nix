@@ -6,7 +6,6 @@
 let
   trustedHomebrewTaps = [
     "bjarneo/cliamp"
-    "felixkratz/formulae"
     "nikitabobko/tap"
     "mtgto/macskk"
     "fayazara/tap"
@@ -15,12 +14,12 @@ let
   # Installed by nix-darwin / Homebrew.
   managedBrews = [
     "mas"
-    "felixkratz/formulae/borders"
     "bjarneo/cliamp/cliamp"
   ];
 
   managedCasks = [
     "nikitabobko/tap/aerospace"
+    "omniwm"
     "fayazara/tap/screendrop"
     # "stablyai/orca/orca"
     "battery"

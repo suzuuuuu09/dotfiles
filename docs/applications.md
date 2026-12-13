@@ -18,7 +18,7 @@ Home Manager exposes most shared configuration as out-of-store symlinks from `~/
 | Terminal candidate | Ghostty is being evaluated. | [`ghostty/config`](../.config/ghostty/config) |
 | Editor | Neovim is the primary editor and is set through environment variables. | [`nvim/`](../.config/nvim/), [`default.nix`](../.config/nix/home/common/default.nix) |
 | Backup editor | VS Code configuration remains as a backup but is not currently used on macOS or WSL. | [`vscode/`](../.config/vscode/) |
-| Window management | AeroSpace manages macOS window placement. | [`aerospace.toml`](../.config/aerospace/aerospace.toml) |
+| Window management | AeroSpace manages macOS window placement. OmniWM is being evaluated as a migration target from AeroSpace; the two cannot run at the same time. | [`aerospace.toml`](../.config/aerospace/aerospace.toml), [`settings.luau`](../.config/omniwm/settings.luau), [`init.luau`](../.config/omniwm/init.luau) |
 | Japanese input | macSKK is combined with azoo-key-skkserv, Karabiner, and macism. | [`macskk.nix`](../.config/nix/home/darwin/macskk.nix), [`karabiner.json`](../.config/karabiner/karabiner.json) |
 | File operations | Yazi and gomi make ordinary deletion recoverable. | [`yazi/`](../.config/yazi/), [`gomi/config.yaml`](../.config/gomi/config.yaml) |
 | Git operations | ghq, rebase, delta, lazygit, and czg are used together. | [`.gitconfig`](../.gitconfig), [`git/`](../.config/git/), [`lazygit/`](../.config/lazygit/) |
@@ -80,6 +80,8 @@ AeroSpace provides tiled window management on macOS. `Alt-h/j/k/l` moves focus a
 Workspace initials identify their use: `B` for browsers, `C` for communication, `M` for music, `N` for notes, and `T` for terminals. Numbered workspaces remain available for work without a fixed purpose. Vivaldi, Slack, Discord, Obsidian, WezTerm, and YouTube Music are placed automatically in their corresponding workspaces at launch. Finder, System Settings, and browser picture-in-picture windows float.
 
 JankyBorders starts after AeroSpace and marks the focused window with a border. A picture-in-picture follow script runs when switching workspaces.
+
+OmniWM is being evaluated as a migration target from AeroSpace, and the two cannot run at the same time. Its configuration lives in [`settings.luau`](../.config/omniwm/settings.luau), [`init.luau`](../.config/omniwm/init.luau), and [`shell/shell.luau`](../.config/omniwm/shell/shell.luau). It uses Niri as the default layout. The six workspaces are `1`, `2`, `3`, and `10`/`11`/`16` with the display names `B`, `C`, and `T`. The OmniWM bar fills only the left of the notch and leaves the right side to the standard macOS menu bar.
 
 ## Keyboard and Japanese input
 

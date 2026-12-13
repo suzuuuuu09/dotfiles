@@ -94,7 +94,7 @@ The shared user environment links the following configuration:
 - Interaction support: bat, btop, gomi, herdr, and Yazi.
 - Home-directory files: `.gitconfig`, `.zshrc`, `.zshenv`, and `.zprofile`.
 
-macOS also links AeroSpace, JankyBorders, and Karabiner-Elements configuration.
+macOS also links AeroSpace, OmniWM, JankyBorders, and Karabiner-Elements configuration.
 
 Some configuration directories exist in the repository but are not linked by the current Home Manager module. Before changing `.config/chezmoi`, `.config/homebrew`, `.config/macSKK`, `.config/vscode`, or `.config/zsh`, confirm how the target application reads it.
 
