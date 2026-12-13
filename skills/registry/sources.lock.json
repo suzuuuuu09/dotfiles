@@ -405,16 +405,16 @@
       },
       "ponytail": {
         "branch": "main",
-        "hash": "sha256-Vqkt9ZiTLSAV1Rpqt02oA3DeHTZaF0cg4kS52PVLgLE=",
+        "hash": "sha256-W8ZTj0LUwS7uv8r2GUtgIO2d1Hiy4k73jCicv8aNMQE=",
         "repository": {
           "owner": "DietrichGebert",
           "repo": "ponytail",
           "type": "GitHub"
         },
-        "revision": "542ac6b59d2a178360218b27d3a4cd438fcea19e",
+        "revision": "5cc61361772831d090f2f4c37129580d3be692ff",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/DietrichGebert/ponytail/archive/542ac6b59d2a178360218b27d3a4cd438fcea19e.tar.gz"
+        "url": "https://github.com/DietrichGebert/ponytail/archive/5cc61361772831d090f2f4c37129580d3be692ff.tar.gz"
       },
       "pstack": {
         "branch": "main",
