@@ -1,8 +1,8 @@
-{ ... }: {
+{ inputs, ... }: {
   imports = [
     ./system.nix
     ./homebrew.nix
     ./macskk.nix
-    ./mouse-gesture
+    inputs.mouse-gesture.darwinModules.default
   ];
 }

@@ -182,6 +182,26 @@
         "type": "github"
       }
     },
+    "mouse-gesture": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797130594,
+        "narHash": "sha256-pa9z590EmxigqBrHp2VLlyHiOvF2klTQOvvQd/KeFiA=",
+        "owner": "suzuuuuu09",
+        "repo": "mouse-gesture",
+        "rev": "74b57e33e220a7a8b01f8a2bdfc869dbfb9104e1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "suzuuuuu09",
+        "repo": "mouse-gesture",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -324,6 +344,7 @@
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
+        "mouse-gesture": "mouse-gesture",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nix-index-database": "nix-index-database",

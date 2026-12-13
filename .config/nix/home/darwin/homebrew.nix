@@ -22,12 +22,8 @@ let
   managedCasks = [
     "nikitabobko/tap/aerospace"
     "fayazara/tap/screendrop"
-    "stablyai/orca/orca"
+    # "stablyai/orca/orca"
     "battery"
-    {
-      name = "wezterm@nightly";
-      greedy = true;
-    }
     "ghostty"
     "figma"
     "macskk"
@@ -42,6 +38,7 @@ let
     "raycast"
     "1password"
     "google-gemini"
+    "rex-app"
   ];
 
   # 自動更新せず、手動で管理する

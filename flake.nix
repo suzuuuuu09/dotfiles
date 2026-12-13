@@ -63,6 +63,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    mouse-gesture = {
+      url = "github:suzuuuuu09/mouse-gesture";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.treefmt-nix.follows = "treefmt-nix";
