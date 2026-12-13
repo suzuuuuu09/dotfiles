@@ -27,6 +27,9 @@ in
     file = {
       ".claude/CLAUDE.md".source = mkLink "codex/AGENTS.md";
       ".claude/guide".source = mkLink "codex/guide";
+
+      # 自動起動を止め、明示的に呼んだときだけ使う
+      ".claude/pstack-models.md".text = "session hook: off\n";
     };
 
     # settings.json は Claude Code 自身も書き換えるので、リンクせず必要なキーだけマージする
@@ -44,7 +47,9 @@ in
         | .extraKnownMarketplaces.ponytail.source = { source: "github", repo: "DietrichGebert/ponytail" }
         | .extraKnownMarketplaces."i-have-adhd".source = { source: "github", repo: "ayghri/i-have-adhd" }
         | .extraKnownMarketplaces.trailofbits.source = { source: "github", repo: "trailofbits/skills" }
+        | .extraKnownMarketplaces."pstack-claude".source = { source: "github", repo: "michael-denyer/pstack-claude" }
         | .enabledPlugins += {
+            "pstack@pstack-claude": true,
             "ponytail@ponytail": true,
             "i-have-adhd@i-have-adhd": true,
             "static-analysis@trailofbits": true,

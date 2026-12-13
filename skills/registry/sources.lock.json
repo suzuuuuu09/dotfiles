@@ -265,6 +265,25 @@
         "versionUpperBound": null
       },
       "subdir": "skills"
+    },
+    "pstack": {
+      "filter": {
+        "maxDepth": null,
+        "nameRegex": null
+      },
+      "idPrefix": null,
+      "pin": {
+        "at": null,
+        "branch": "main",
+        "owner": "michael-denyer",
+        "preReleases": false,
+        "releasePrefix": null,
+        "repo": "pstack-claude",
+        "submodules": false,
+        "type": "github",
+        "versionUpperBound": null
+      },
+      "subdir": "plugins/pstack/skills"
     }
   },
   "npins": {
@@ -448,6 +467,19 @@
         "submodules": false,
         "type": "Git",
         "url": "https://github.com/vercel-labs/skills/archive/d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3.tar.gz"
+      },
+      "pstack": {
+        "branch": "main",
+        "hash": "sha256-3X4thxgJxb2Jb6OQF6ySVihvMLFKuo7XqeIMbWhFLyA=",
+        "repository": {
+          "owner": "michael-denyer",
+          "repo": "pstack-claude",
+          "type": "GitHub"
+        },
+        "revision": "6ebb13ae532cc41940b4b03a1034cb2bcf981fbb",
+        "submodules": false,
+        "type": "Git",
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/6ebb13ae532cc41940b4b03a1034cb2bcf981fbb.tar.gz"
       }
     },
     "version": 8

@@ -36,3 +36,9 @@ Repository defaults; the current request and closer project instructions take pr
 Use only guides explicitly listed here or by a triggered guide, and only at their triggers; never infer, reference, or use others. List trigger and path for additions.
 
 - **Commits:** At the start of every commit workflow explicitly requested by the user, read `~/.codex/guide/core/git-commit.md` once before staging or committing; apply its eligibility, boundary, and subject rules to every commit.
+
+## Pstack
+
+- Pstack のスキルは、ユーザーが指定したとき、または指定されたスキルの手順内でだけ使う。自動では起動しない。
+- Pstack の使用中も、実装・コード探索・テスト修正は上の Orca Orchestration に従ってワーカーに委譲する。設計案の比較とレビューは Pstack のサブエージェントが担当する。
+- Pstack の手順より、このファイルの Guardrails を優先する。PR の作成・更新、チャットへの投稿、チケットの更新など外部への書き込みは、ユーザーの明示的な依頼がある場合だけ行う。
