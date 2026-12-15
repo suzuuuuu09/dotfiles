@@ -41,7 +41,9 @@ Use only guides explicitly listed here or by a triggered guide, and only at thei
 
 <!-- 運用メモ: ~/.config/opencode/opencode.jsonc の agent.build で muse-ember-1.1-free + variant max 固定中。12/16 17:00 JST の無料終了後に variant とモデルを見直す -->
 
-- 実装・コード探索・テスト修正は Orca の orchestration スキルでワーカーに委譲する。
+- ワーカーへの委譲は、互いに独立した大きめの作業（複数モジュールにまたがる実装、広いファイル調査）で、ブリーフ作成と結果確認を足しても自分でやるより安く済むときに限る。委譲には Orca の orchestration スキルを使う。
+- 数回のファイル読み取りや編集で終わる作業、検証やレビューは委譲せず自分で行う。
+- 委譲したら任せきる。ワーカーの作業をやり直したり、報告を自分で再調査したりしない。
 - ワーカーには常に `--agent opencode2` を指定し、`--model` と `--effort` フラグは付けない（`opencode2` 側の既定設定を使う）。
 - 親エージェントは委譲前に、対象ファイルパス・使用するAPIや型・完了条件（実行する型チェック/テストコマンド）を明示する。
 - ワーカーは編集前に対象ファイルと関連する型定義・テストを読み、推測でAPI名を書かない。指定コマンドがすべて通るまで完了報告しない。
@@ -54,5 +56,5 @@ Use only guides explicitly listed here or by a triggered guide, and only at thei
 ## Pstack
 
 - Pstack のスキルは、ユーザーが指定したとき、または指定されたスキルの手順内でだけ使う。自動では起動しない。
-- Pstack の使用中も、実装・コード探索・テスト修正は上の Orca Orchestration に従ってワーカーに委譲する。設計案の比較とレビューは Pstack のサブエージェントが担当する。
+- Pstack の使用中も、委譲するかどうかとその手順は上の Orca Orchestration に従う。設計案の比較とレビューは Pstack のサブエージェントが担当する。
 - Pstack の手順より、このファイルの Guardrails を優先する。PR の作成・更新、チャットへの投稿、チケットの更新など外部への書き込みは、ユーザーの明示的な依頼がある場合だけ行う。
