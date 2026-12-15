@@ -171,6 +171,25 @@
       },
       "subdir": "."
     },
+    "orca": {
+      "filter": {
+        "maxDepth": null,
+        "nameRegex": null
+      },
+      "idPrefix": null,
+      "pin": {
+        "at": "793dd75aa78902f328be633ec0dff17550b74cb3",
+        "branch": "main",
+        "owner": "stablyai",
+        "preReleases": false,
+        "releasePrefix": null,
+        "repo": "orca",
+        "submodules": false,
+        "type": "github",
+        "versionUpperBound": null
+      },
+      "subdir": "skills"
+    },
     "ponytail": {
       "filter": {
         "maxDepth": null,
@@ -284,25 +303,6 @@
         "versionUpperBound": null
       },
       "subdir": "skills"
-    },
-    "orca": {
-      "filter": {
-        "maxDepth": null,
-        "nameRegex": null
-      },
-      "idPrefix": null,
-      "pin": {
-        "at": "793dd75aa78902f328be633ec0dff17550b74cb3",
-        "branch": "main",
-        "owner": "stablyai",
-        "preReleases": false,
-        "releasePrefix": null,
-        "repo": "orca",
-        "submodules": false,
-        "type": "github",
-        "versionUpperBound": null
-      },
-      "subdir": "skills"
     }
   },
   "npins": {
@@ -398,16 +398,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-TQ9u761p/w+030/ALl6zd4IPZ/LRiMHJ8NQYOMSLBE0=",
+        "hash": "sha256-/aJNh5rrVPbC1J7c5/dGA9aVjj67GqoTtAAJBsYvIYE=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+        "revision": "295a2de07ad67c3a37665d2784377a030dcffac4",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/295a2de07ad67c3a37665d2784377a030dcffac4.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -422,31 +422,44 @@
         "type": "Git",
         "url": "https://github.com/mizchi/skills/archive/89c1b34018ba0d85a770c065ba22f83a8d004d34.tar.gz"
       },
+      "orca": {
+        "branch": "main",
+        "hash": "sha256-RMl47rp8n8X/un3et/+A+mhzLlwPWIktyzf7wqywOi0=",
+        "repository": {
+          "owner": "stablyai",
+          "repo": "orca",
+          "type": "GitHub"
+        },
+        "revision": "793dd75aa78902f328be633ec0dff17550b74cb3",
+        "submodules": false,
+        "type": "Git",
+        "url": "https://github.com/stablyai/orca/archive/793dd75aa78902f328be633ec0dff17550b74cb3.tar.gz"
+      },
       "ponytail": {
         "branch": "main",
-        "hash": "sha256-W8ZTj0LUwS7uv8r2GUtgIO2d1Hiy4k73jCicv8aNMQE=",
+        "hash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8=",
         "repository": {
           "owner": "DietrichGebert",
           "repo": "ponytail",
           "type": "GitHub"
         },
-        "revision": "5cc61361772831d090f2f4c37129580d3be692ff",
+        "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/DietrichGebert/ponytail/archive/5cc61361772831d090f2f4c37129580d3be692ff.tar.gz"
+        "url": "https://github.com/DietrichGebert/ponytail/archive/c01848810e995f356b91dfcf5d1d24fa8c5dda67.tar.gz"
       },
       "pstack": {
         "branch": "main",
-        "hash": "sha256-TJmhhwCZY0mSU7qlrCHTvHj6xDTx1+iZScq8BTFdHks=",
+        "hash": "sha256-+d8hUNiAPdtQWZeeBojYY+17E5maMX9BO0FxYMTGrtY=",
         "repository": {
           "owner": "michael-denyer",
           "repo": "pstack-claude",
           "type": "GitHub"
         },
-        "revision": "98f4ce56eda63d296d038ad96fae152d62b5ee71",
+        "revision": "843f044e93e711ab78a4dbbf617570ca0873f676",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/98f4ce56eda63d296d038ad96fae152d62b5ee71.tar.gz"
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/843f044e93e711ab78a4dbbf617570ca0873f676.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
@@ -489,29 +502,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-47CkmTmZz4y48XY4RCTQylELMxalOEHh9jiK1UDfI70=",
+        "hash": "sha256-UCIG0m8Bfa6399RZ64uhC+Q/EMe37D7p7ihG6uZ1XzU=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "5a6667828c196eb777dd1dc55189464b6f08a333",
+        "revision": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/5a6667828c196eb777dd1dc55189464b6f08a333.tar.gz"
-      },
-      "orca": {
-        "branch": "main",
-        "hash": "sha256-RMl47rp8n8X/un3et/+A+mhzLlwPWIktyzf7wqywOi0=",
-        "repository": {
-          "owner": "stablyai",
-          "repo": "orca",
-          "type": "GitHub"
-        },
-        "revision": "793dd75aa78902f328be633ec0dff17550b74cb3",
-        "submodules": false,
-        "type": "Git",
-        "url": "https://github.com/stablyai/orca/archive/793dd75aa78902f328be633ec0dff17550b74cb3.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/589a5553fa12fdb489a2b551c3a289f4db7ad4c4.tar.gz"
       }
     },
     "version": 8
