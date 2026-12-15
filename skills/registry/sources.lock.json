@@ -284,6 +284,25 @@
         "versionUpperBound": null
       },
       "subdir": "skills"
+    },
+    "orca": {
+      "filter": {
+        "maxDepth": null,
+        "nameRegex": null
+      },
+      "idPrefix": null,
+      "pin": {
+        "at": "793dd75aa78902f328be633ec0dff17550b74cb3",
+        "branch": "main",
+        "owner": "stablyai",
+        "preReleases": false,
+        "releasePrefix": null,
+        "repo": "orca",
+        "submodules": false,
+        "type": "github",
+        "versionUpperBound": null
+      },
+      "subdir": "skills"
     }
   },
   "npins": {
@@ -480,6 +499,19 @@
         "submodules": false,
         "type": "Git",
         "url": "https://github.com/vercel-labs/skills/archive/5a6667828c196eb777dd1dc55189464b6f08a333.tar.gz"
+      },
+      "orca": {
+        "branch": "main",
+        "hash": "sha256-RMl47rp8n8X/un3et/+A+mhzLlwPWIktyzf7wqywOi0=",
+        "repository": {
+          "owner": "stablyai",
+          "repo": "orca",
+          "type": "GitHub"
+        },
+        "revision": "793dd75aa78902f328be633ec0dff17550b74cb3",
+        "submodules": false,
+        "type": "Git",
+        "url": "https://github.com/stablyai/orca/archive/793dd75aa78902f328be633ec0dff17550b74cb3.tar.gz"
       }
     },
     "version": 8
