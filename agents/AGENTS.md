@@ -35,10 +35,25 @@ Repository defaults; the current request and closer project instructions take pr
 
 Use only guides explicitly listed here or by a triggered guide, and only at their triggers; never infer, reference, or use others. List trigger and path for additions.
 
-- **Commits:** At the start of every commit workflow explicitly requested by the user, read `~/.codex/guide/core/git-commit.md` once before staging or committing; apply its eligibility, boundary, and subject rules to every commit.
+- **Commits:** At the start of every commit workflow explicitly requested by the user, read `guide/core/git-commit.md` next to this file (`~/.claude/guide/` or `~/.codex/guide/`) once before staging or committing; apply its eligibility, boundary, and subject rules to every commit.
+
+## Orca Orchestration
+
+- ワーカーへの委譲は、互いに独立した大きめの作業（複数モジュールにまたがる実装、広いファイル調査）で、ブリーフ作成と結果確認を足しても自分でやるより安く済むときに限る。委譲には Orca の orchestration スキルを使う。
+- 数回のファイル読み取りや編集で終わる作業、検証やレビューは委譲せず自分で行う。
+- 委譲したら任せきる。ワーカーの作業をやり直したり、報告を自分で再調査したりしない。
+- ワーカーには常に `--agent opencode2` を指定し、`--model` と `--effort` フラグは付けない（`opencode2` 側の既定設定を使う）。
+- 親エージェントは委譲前に、対象ファイルパス・使用するAPIや型・完了条件（実行する型チェック/テストコマンド）を明示する。
+- UI デザインを伴う作業を委譲するときは、ワーカーが既定のありがちなスタイルで埋めないよう、見た目を詳細に指定する。使う既存コンポーネントとデザイントークン、レイアウトと余白、色とタイポグラフィ、状態（hover・focus・空・エラー・読み込み中）、レスポンシブの挙動、避けるスタイルを具体名で伝える。
+- ワーカーは編集前に対象ファイルと関連する型定義・テストを読み、推測でAPI名を書かない。指定コマンドがすべて通るまで完了報告しない。
+- 以下の場合は作業を止めて親エージェントが引き取る：
+  - 同じエラーが2回連続で解消しないとき
+  - テストの期待値変更が必要なとき
+  - 無料枠上限・レート制限エラーが出たとき（リトライしない）
+- 設計判断とワーカー完了後の最終 `git diff` レビューは親エージェントが行う。
 
 ## Pstack
 
 - Pstack のスキルは、ユーザーが指定したとき、または指定されたスキルの手順内でだけ使う。自動では起動しない。
-- Pstack の使用中も、実装・コード探索・テスト修正は上の Orca Orchestration に従ってワーカーに委譲する。設計案の比較とレビューは Pstack のサブエージェントが担当する。
+- Pstack の使用中も、委譲するかどうかとその手順は上の Orca Orchestration に従う。設計案の比較とレビューは Pstack のサブエージェントが担当する。
 - Pstack の手順より、このファイルの Guardrails を優先する。PR の作成・更新、チャットへの投稿、チケットの更新など外部への書き込みは、ユーザーの明示的な依頼がある場合だけ行う。

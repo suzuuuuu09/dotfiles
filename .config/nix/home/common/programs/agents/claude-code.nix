@@ -25,8 +25,8 @@ in
 
     # Codex と同じガイドラインを共有する
     file = {
-      ".claude/CLAUDE.md".source = mkLink "codex/AGENTS.md";
-      ".claude/guide".source = mkLink "codex/guide";
+      ".claude/CLAUDE.md".source = mkLink "agents/AGENTS.md";
+      ".claude/guide".source = mkLink "agents/guide";
 
       # 自動起動を止め、明示的に呼んだときだけ使う
       ".claude/pstack-models.md".text = "session hook: off\n";

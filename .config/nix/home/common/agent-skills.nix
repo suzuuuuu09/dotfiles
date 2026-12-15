@@ -145,6 +145,11 @@ in
           from = "herdr";
           path = "herdr";
         };
+        # Orca の `skills install` は Nix 管理の ~/.agents/skills に書くため適用で消える
+        orchestration = {
+          from = "orca";
+          path = "orchestration";
+        };
         agent-browser = {
           from = "agent-browser";
           path = "agent-browser";
