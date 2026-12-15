@@ -1,19 +1,19 @@
 ---
 name: deepseek-delegate
-description: Delegate a bounded implementation, bug fix, or mechanical refactor to OpenCode with DeepSeek Free via Nix. Use when the user asks Codex to delegate coding to DeepSeek/OpenCode, or explicitly invokes $deepseek-delegate. Codex owns planning, diff review, tests, and final delivery; OpenCode only implements. Do not use for trivial edits or tasks the user wants Codex to implement directly.
-compatibility: Requires Nix with flakes, git, bash, and authenticated OpenCode. Designed for Codex on macOS or Linux/WSL.
+description: Delegate a bounded implementation, bug fix, or mechanical refactor to OpenCode with DeepSeek Free via Nix. Use when the user asks the agent to delegate coding to DeepSeek/OpenCode, or explicitly invokes $deepseek-delegate. The calling agent owns planning, diff review, tests, and final delivery; OpenCode only implements. Do not use for trivial edits or tasks the user wants the agent to implement directly.
+compatibility: Requires Nix with flakes, git, bash, and authenticated OpenCode. Designed for a coding agent such as Claude Code on macOS or Linux/WSL.
 metadata:
   version: "1.0.0"
 ---
 
 # DeepSeek Delegate (Nix + OpenCode)
 
-Codex is the orchestrator and reviewer. OpenCode is a **separate implementer**, using only explicitly allowed free models. This skill follows the brief -> dispatch -> inspect diff -> independently verify pattern used by `amElnagdy/delegate-skills` (https://github.com/amElnagdy/delegate-skills/tree/master/skills/opencode-delegate), adapted to the user's Nix workflow.
+The calling agent is the orchestrator and reviewer. OpenCode is a **separate implementer**, using only explicitly allowed free models. This skill follows the brief -> dispatch -> inspect diff -> independently verify pattern used by `amElnagdy/delegate-skills` (https://github.com/amElnagdy/delegate-skills/tree/master/skills/opencode-delegate), adapted to the user's Nix workflow.
 
 ## Boundaries
 
 - Prefer direct implementation when writing the brief and reviewing the result would cost more than implementing the change. If the user explicitly requests delegation, honor it and keep overhead small. Delegate one coherent, independently testable task at a time.
-- Never delegate planning, approval, review, or final acceptance. Codex owns those decisions.
+- Never delegate planning, approval, review, or final acceptance. The calling agent owns those decisions.
 - Never allow OpenCode to commit, push, amend commits, change remotes, reset/clean the repository, or call another coding agent.
 - Never silently change models to paid ones. The only permitted models are:
   - Default: `opencode/deepseek-v4.1-flash-free`
@@ -31,7 +31,7 @@ Codex is the orchestrator and reviewer. OpenCode is a **separate implementer**, 
 
 ## 2. Write a self-contained task brief
 
-OpenCode does not have Codex's conversation history. Write a brief into a temporary UTF-8 file outside the repository (`mktemp`), using the structure in `references/brief-template.md`:
+OpenCode does not have the calling agent's conversation history. Write a brief into a temporary UTF-8 file outside the repository (`mktemp`), using the structure in `references/brief-template.md`:
 
 - Goal, relevant context, affected paths, specific requirements, and non-goals.
 - Acceptance criteria and **actual project-specific** build/typecheck/test commands.
@@ -58,7 +58,7 @@ If the skill is installed in a repository rather than globally, resolve `scripts
 - It does **not** use `--auto` by default. If the run cannot proceed because of a permission prompt, review and configure safe permission rules. Only pass `--auto` after the user explicitly approves unattended tool execution, understanding its local-system access.
 - An optional fallback may be specified with `--model opencode/glm-5.3-flash-free` **only** after confirming it is free and appropriate. Never use arbitrary model IDs.
 - If the tree was dirty and delegation remains safe after review, pass `--allow-dirty` intentionally. Capture the preexisting diff first so changes can be distinguished.
-- Keep verbose output in the dispatch log rather than loading tool-by-tool progress into Codex context. If the command yields a running session, wait for completion with empty polls and a small output budget; give brief user updates without repeatedly reading the log.
+- Keep verbose output in the dispatch log rather than loading tool-by-tool progress into your context. The command blocks until OpenCode exits; if your shell tool times out on long commands, run it in the background and wait for it to finish instead of polling the log. Give brief user updates without repeatedly reading the log.
 - After completion, extract the authoritative output directory and exit code from the dispatch log, then read only the short final report. On failure, timeout, or a permission prompt, read the relevant log excerpt; expand only as needed to diagnose it. Keep the full log available as evidence.
 - Do not claim completion merely because dispatch started. Read its exit code and inspect actual files.
 
@@ -69,7 +69,7 @@ If the skill is installed in a repository rather than globally, resolve `scripts
 3. Run the actual repository validation commands yourself (e.g. `bun run lint`, `bun run typecheck`, `bun test` only where they exist). Do not rely on OpenCode's report.
 4. If changes are insufficient, produce a **new bounded brief** and delegate again only if safe. Do not automatically trust or merge the result.
 5. Report the files changed, checks run/results, unresolved risks, and that no commit/push was performed. Do not commit/push unless the user explicitly asks.
-6. When comparing token savings, use matching task and validation scope. Report cached input, uncached input, and output separately; keep free OpenCode usage separate from Codex usage. Claim savings only with measured comparable runs, and disclose extra benchmarks or checks rather than attributing their cost to delegation.
+6. When comparing token savings, use matching task and validation scope. Report cached input, uncached input, and output separately; keep free OpenCode usage separate from the calling agent's usage. Claim savings only with measured comparable runs, and disclose extra benchmarks or checks rather than attributing their cost to delegation.
 
 ## Troubleshooting
 
