@@ -39,8 +39,6 @@ Use only guides explicitly listed here or by a triggered guide, and only at thei
 
 ## Orca Orchestration
 
-<!-- 運用メモ: ~/.config/opencode/opencode.jsonc の agent.build で muse-ember-1.1-free + variant max 固定中。12/16 17:00 JST の無料終了後に variant とモデルを見直す -->
-
 - ワーカーへの委譲は、互いに独立した大きめの作業（複数モジュールにまたがる実装、広いファイル調査）で、ブリーフ作成と結果確認を足しても自分でやるより安く済むときに限る。委譲には Orca の orchestration スキルを使う。
 - 数回のファイル読み取りや編集で終わる作業、検証やレビューは委譲せず自分で行う。
 - 委譲したら任せきる。ワーカーの作業をやり直したり、報告を自分で再調査したりしない。
