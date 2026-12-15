@@ -35,7 +35,21 @@ Repository defaults; the current request and closer project instructions take pr
 
 Use only guides explicitly listed here or by a triggered guide, and only at their triggers; never infer, reference, or use others. List trigger and path for additions.
 
-- **Commits:** At the start of every commit workflow explicitly requested by the user, read `~/.codex/guide/core/git-commit.md` once before staging or committing; apply its eligibility, boundary, and subject rules to every commit.
+- **Commits:** At the start of every commit workflow explicitly requested by the user, read `guide/core/git-commit.md` next to this file (`~/.claude/guide/` or `~/.codex/guide/`) once before staging or committing; apply its eligibility, boundary, and subject rules to every commit.
+
+## Orca Orchestration
+
+<!-- 運用メモ: ~/.config/opencode/opencode.jsonc の agent.build で muse-ember-1.1-free + variant max 固定中。12/16 17:00 JST の無料終了後に variant とモデルを見直す -->
+
+- 実装・コード探索・テスト修正は Orca の orchestration スキルでワーカーに委譲する。
+- ワーカーには常に `--agent opencode2` を指定し、`--model` と `--effort` フラグは付けない（`opencode2` 側の既定設定を使う）。
+- 親（Opus 5.5）は委譲前に、対象ファイルパス・使用するAPIや型・完了条件（実行する型チェック/テストコマンド）を明示する。
+- ワーカーは編集前に対象ファイルと関連する型定義・テストを読み、推測でAPI名を書かない。指定コマンドがすべて通るまで完了報告しない。
+- 以下の場合は作業を止めて親（Opus 5.5）が引き取る：
+  - 同じエラーが2回連続で解消しないとき
+  - テストの期待値変更が必要なとき
+  - 無料枠上限・レート制限エラーが出たとき（リトライしない）
+- 設計判断とワーカー完了後の最終 `git diff` レビューは親（Opus 5.5）が行う。
 
 ## Pstack
 
