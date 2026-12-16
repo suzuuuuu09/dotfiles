@@ -309,16 +309,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-sPJfYU7CjBs7uht/Ss2wLUjhLUXYbyR5STBf1lSZ0K4=",
+        "hash": "sha256-rMy3xPibcv0HoIghOxT2fcIkNqwVIhviPXsLfUA8k48=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "d0f06133e8e30f699c6ac7d435e4dd04c899beea",
+        "revision": "d6336111ab1d60fc0db0dad31ab05731f973c47e",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/d0f06133e8e30f699c6ac7d435e4dd04c899beea.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/d6336111ab1d60fc0db0dad31ab05731f973c47e.tar.gz"
       },
       "anthropics": {
         "branch": "main",
@@ -398,16 +398,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-RnswR7dGj+dhw03kHQPl9uui7PN6b7phwArxdFLxOe4=",
+        "hash": "sha256-V1gRjNynwS7h9vvNZFKvV4q9OqxQ4WM87QyYiLeGOP8=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "4cf254eb8ad1036500595515332f8b3030c25cce",
+        "revision": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/4cf254eb8ad1036500595515332f8b3030c25cce.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -450,16 +450,16 @@
       },
       "pstack": {
         "branch": "main",
-        "hash": "sha256-+d8hUNiAPdtQWZeeBojYY+17E5maMX9BO0FxYMTGrtY=",
+        "hash": "sha256-zBrowlRJ9f0DJRCvjpGKrhSAJ0LJ5KDqicfMpzNUqQw=",
         "repository": {
           "owner": "michael-denyer",
           "repo": "pstack-claude",
           "type": "GitHub"
         },
-        "revision": "843f044e93e711ab78a4dbbf617570ca0873f676",
+        "revision": "0a79310ec96875cba43e870789e3709a64f81ce1",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/843f044e93e711ab78a4dbbf617570ca0873f676.tar.gz"
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/0a79310ec96875cba43e870789e3709a64f81ce1.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
