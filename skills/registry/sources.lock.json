@@ -398,16 +398,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-/aJNh5rrVPbC1J7c5/dGA9aVjj67GqoTtAAJBsYvIYE=",
+        "hash": "sha256-RnswR7dGj+dhw03kHQPl9uui7PN6b7phwArxdFLxOe4=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "295a2de07ad67c3a37665d2784377a030dcffac4",
+        "revision": "4cf254eb8ad1036500595515332f8b3030c25cce",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/295a2de07ad67c3a37665d2784377a030dcffac4.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/4cf254eb8ad1036500595515332f8b3030c25cce.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -502,16 +502,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-UCIG0m8Bfa6399RZ64uhC+Q/EMe37D7p7ihG6uZ1XzU=",
+        "hash": "sha256-wnoAUTvN/0h9M6hHdcv4Oq4uuER4YFK7S5kkB5itOgQ=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
+        "revision": "aa68c188ed117887708f51c7cc051a837e2f955f",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/589a5553fa12fdb489a2b551c3a289f4db7ad4c4.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/aa68c188ed117887708f51c7cc051a837e2f955f.tar.gz"
       }
     },
     "version": 8
