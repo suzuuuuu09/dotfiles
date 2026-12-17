@@ -309,16 +309,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-rMy3xPibcv0HoIghOxT2fcIkNqwVIhviPXsLfUA8k48=",
+        "hash": "sha256-qevj5kxEm03qKLQv529nMS5EHclRifB0jdN/trvebuQ=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "d6336111ab1d60fc0db0dad31ab05731f973c47e",
+        "revision": "6ae27c024db71c8a597b78c4591a2c1d5e635e72",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/d6336111ab1d60fc0db0dad31ab05731f973c47e.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/6ae27c024db71c8a597b78c4591a2c1d5e635e72.tar.gz"
       },
       "anthropics": {
         "branch": "main",
@@ -398,16 +398,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-V1gRjNynwS7h9vvNZFKvV4q9OqxQ4WM87QyYiLeGOP8=",
+        "hash": "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+        "revision": "61703f8f71d668e40369940cc95e0d758d02e67b",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/61703f8f71d668e40369940cc95e0d758d02e67b.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -450,16 +450,16 @@
       },
       "pstack": {
         "branch": "main",
-        "hash": "sha256-zBrowlRJ9f0DJRCvjpGKrhSAJ0LJ5KDqicfMpzNUqQw=",
+        "hash": "sha256-wCdKkJOfRiCn722fEd3nIZEskmRhAU5FUNbowZYWAIk=",
         "repository": {
           "owner": "michael-denyer",
           "repo": "pstack-claude",
           "type": "GitHub"
         },
-        "revision": "0a79310ec96875cba43e870789e3709a64f81ce1",
+        "revision": "e7a33843782be4657b28b1207c24a51cb722d96e",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/0a79310ec96875cba43e870789e3709a64f81ce1.tar.gz"
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/e7a33843782be4657b28b1207c24a51cb722d96e.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
@@ -502,16 +502,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-wnoAUTvN/0h9M6hHdcv4Oq4uuER4YFK7S5kkB5itOgQ=",
+        "hash": "sha256-hP0nOz+8+0mUSitm4IMroNaSDjdJkxFfe4eko9CtU8c=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "aa68c188ed117887708f51c7cc051a837e2f955f",
+        "revision": "97dc068369c333513f644050f39315cb745d73d4",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/aa68c188ed117887708f51c7cc051a837e2f955f.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/97dc068369c333513f644050f39315cb745d73d4.tar.gz"
       }
     },
     "version": 8
