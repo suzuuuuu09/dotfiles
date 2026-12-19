@@ -79,6 +79,7 @@ abbr -a gg "ghq get"
 # |                           Nix                            |
 # +----------------------------------------------------------+
 abbr -a nix-clean "nix-collect-garbage -d && nix-store --optimize"
+abbr -a nh-clean "nh clean all --keep-since 7d --keep 3 --optimise"
 abbr -a nfu "nix flake update"
 abbr -a nfc "nix flake check"
 set -q __fish_os; or set -g __fish_os (uname)
@@ -87,12 +88,16 @@ switch "$__fish_os"
         abbr -a nix-switch 'sudo darwin-rebuild switch --flake ~/dotfiles#(scutil --get LocalHostName)'
         abbr -a nix-build 'darwin-rebuild build --flake ~/dotfiles#(scutil --get LocalHostName)'
         abbr -a nix-check 'darwin-rebuild check --flake ~/dotfiles#(scutil --get LocalHostName)'
+        abbr -a nh-switch "nh darwin switch"
+        abbr -a nh-build "nh darwin build"
     case Linux
         # Use the NixOS wrapper paths directly so these commands do not depend
         # on direnv adding /run/wrappers/bin to PATH.
         abbr -a nix-switch "/run/wrappers/bin/sudo /run/current-system/sw/bin/nixos-rebuild switch --flake ~/dotfiles#suzuWsl"
         abbr -a nix-build "/run/wrappers/bin/sudo /run/current-system/sw/bin/nixos-rebuild build --flake ~/dotfiles#suzuWsl"
         abbr -a nix-check "/run/wrappers/bin/sudo /run/current-system/sw/bin/nixos-rebuild check --flake ~/dotfiles#suzuWsl"
+        abbr -a nh-switch "nh os switch"
+        abbr -a nh-build "nh os build"
         alias open explorer.exe
         alias xdg-open explorer.exe
         alias pbcopy clip.exe
