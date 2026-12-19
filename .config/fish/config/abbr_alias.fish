@@ -81,11 +81,12 @@ abbr -a gg "ghq get"
 abbr -a nix-clean "nix-collect-garbage -d && nix-store --optimize"
 abbr -a nfu "nix flake update"
 abbr -a nfc "nix flake check"
-switch (uname)
+set -q __fish_os; or set -g __fish_os (uname)
+switch "$__fish_os"
     case Darwin
-        abbr -a nix-switch "sudo darwin-rebuild switch --flake ~/dotfiles#(scutil --get LocalHostName)"
-        abbr -a nix-build "darwin-rebuild build --flake ~/dotfiles#(scutil --get LocalHostName)"
-        abbr -a nix-check "darwin-rebuild check --flake ~/dotfiles#(scutil --get LocalHostName)"
+        abbr -a nix-switch 'sudo darwin-rebuild switch --flake ~/dotfiles#(scutil --get LocalHostName)'
+        abbr -a nix-build 'darwin-rebuild build --flake ~/dotfiles#(scutil --get LocalHostName)'
+        abbr -a nix-check 'darwin-rebuild check --flake ~/dotfiles#(scutil --get LocalHostName)'
     case Linux
         # Use the NixOS wrapper paths directly so these commands do not depend
         # on direnv adding /run/wrappers/bin to PATH.

@@ -1,9 +1,42 @@
-set -g __fish_git_prompt_showdirtystate no
-set -g __fish_git_prompt_showuntrackedfiles no
-set -g __fish_git_prompt_showstashstate no
-set -g __fish_git_prompt_show_informative_status no
-set -g __fish_git_prompt_showcolorhints no
-set -e __fish_git_prompt_showupstream
+function __fish_prompt_git_branch --description 'Read the current Git branch and operation state without spawning git.'
+    if test -z "$__fish_prompt_context_git_dir"; and test -e "$PWD/.git"
+        __fish_prompt_refresh_context
+    else if test -n "$__fish_prompt_context_git_dir"; and not test -f "$__fish_prompt_context_git_dir/HEAD"
+        __fish_prompt_refresh_context
+    end
+
+    set -l git_dir "$__fish_prompt_context_git_dir"
+    if test -z "$git_dir"; or not test -f "$git_dir/HEAD"
+        return 1
+    end
+
+    set -l head
+    read -l head <"$git_dir/HEAD"; or return 1
+
+    set -l branch
+    if string match -q 'ref: refs/heads/*' -- "$head"
+        set branch (string replace 'ref: refs/heads/' '' -- "$head")
+    else if string match -q 'ref: *' -- "$head"
+        set branch (string replace 'ref: ' '' -- "$head")
+    else if test -n "$head"
+        set branch (string sub -l 7 -- "$head")
+    else
+        return 1
+    end
+
+    set -l state ''
+    if test -d "$git_dir/rebase-merge"; or test -d "$git_dir/rebase-apply"
+        set state '|REBASE'
+    else if test -f "$git_dir/MERGE_HEAD"
+        set state '|MERGING'
+    else if test -f "$git_dir/CHERRY_PICK_HEAD"
+        set state '|CHERRY-PICKING'
+    else if test -f "$git_dir/BISECT_LOG"
+        set state '|BISECTING'
+    end
+
+    printf '%s%s' "$branch" "$state"
+end
 
 function __fish_prompt_segment --argument-names previous_background background foreground text padding
     set -l prefix ' '
@@ -141,7 +174,7 @@ function fish_prompt --description 'Render the native Nord prompt.'
         end
     end
 
-    set -l git_value (fish_git_prompt '%s')
+    set -l git_value (__fish_prompt_git_branch)
     if test -n "$git_value"
         set segment_background '#A3BE8C'
         set -l git_icon ' '
