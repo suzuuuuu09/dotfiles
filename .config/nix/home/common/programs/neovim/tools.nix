@@ -6,8 +6,8 @@
 {
   programs.neovim = {
     enable = true;
-    withPython3 = true;
-    withRuby = true;
+    withPython3 = false;
+    withRuby = false;
     extraPackages = with pkgs; [
       bash-language-server
       biome
