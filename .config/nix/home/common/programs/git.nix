@@ -1,4 +1,10 @@
-{ config, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
   programs.git = {
     enable = true;
     lfs.enable = true;
@@ -21,6 +27,10 @@
         pager = "delta";
         editor = "nvim";
         hooksPath = "${config.xdg.configHome}/git/hooks";
+        untrackedCache = true;
+      }
+      // lib.optionalAttrs pkgs.stdenv.isDarwin {
+        fsmonitor = true;
       };
 
       merge.conflictStyle = "zdiff3";
