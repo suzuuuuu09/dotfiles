@@ -309,16 +309,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-E/u+ic8wKileXEap/GPxYoI+lFiqKqxiUkt2u3k0src=",
+        "hash": "sha256-yn5SlloLG5jkklWIHc5tiipRsye3RayFo742Gd7A/Zg=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "bc164e7293773c52daa7444d79984543099a5c2f",
+        "revision": "bd5d91b1a0c56ea784a2198fb2e55b228d1c2559",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/bc164e7293773c52daa7444d79984543099a5c2f.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/bd5d91b1a0c56ea784a2198fb2e55b228d1c2559.tar.gz"
       },
       "anthropics": {
         "branch": "main",
