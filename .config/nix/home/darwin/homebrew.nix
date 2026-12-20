@@ -9,6 +9,7 @@ let
     "nikitabobko/tap"
     "mtgto/macskk"
     "fayazara/tap"
+    "anomalyco/tap"
   ];
 
   # Installed by nix-darwin / Homebrew.
@@ -18,21 +19,18 @@ let
   ];
 
   managedCasks = [
-    "nikitabobko/tap/aerospace"
     "omniwm"
     "fayazara/tap/screendrop"
     # "stablyai/orca/orca"
     "battery"
     "ghostty"
     "figma"
-    "macskk"
+    "hex"
     "jordanbaird-ice" # Ice
     "localsend"
-    "shottr"
     "t3-code"
     "tailscale-app"
     "parsec"
-    "eqmac"
     "thunderbird"
     "raycast"
     "1password"
@@ -47,6 +45,7 @@ let
     "discord"
     "slack"
     "zoom"
+    "macskk"
     "karabiner-elements"
     "obsidian"
   ];
