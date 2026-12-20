@@ -33,7 +33,7 @@ in
     };
 
     # settings.json は Claude Code 自身も書き換えるので、リンクせず必要なキーだけマージする
-    # ponytail のスキル本体は agent-skills.nix、ここはプラグイン (hook) 側
+    # ponytail / caveman のスキル本体は agent-skills.nix、ここはプラグイン (hook) 側
     activation.claudeCodeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       settings="$HOME/.claude/settings.json"
       run mkdir -p "$HOME/.claude"
@@ -45,12 +45,14 @@ in
         .hooks.Stop = ((.hooks.Stop // []) | strip) + [ guard({}) ]
         | .hooks.PreToolUse = ((.hooks.PreToolUse // []) | strip) + [ guard({ matcher: "mcp__.*__wrap_up" }) ]
         | .extraKnownMarketplaces.ponytail.source = { source: "github", repo: "DietrichGebert/ponytail" }
+        | .extraKnownMarketplaces.caveman.source = { source: "github", repo: "JuliusBrussee/caveman" }
         | .extraKnownMarketplaces."i-have-adhd".source = { source: "github", repo: "ayghri/i-have-adhd" }
         | .extraKnownMarketplaces.trailofbits.source = { source: "github", repo: "trailofbits/skills" }
         | .extraKnownMarketplaces."pstack-claude".source = { source: "github", repo: "michael-denyer/pstack-claude" }
         | .enabledPlugins += {
             "pstack@pstack-claude": true,
             "ponytail@ponytail": true,
+            "caveman@caveman": true,
             "i-have-adhd@i-have-adhd": true,
             "static-analysis@trailofbits": true,
             "audit-context-building@trailofbits": true,
@@ -61,7 +63,7 @@ in
 
     # agent-skills の claude ターゲットは ~/.claude/skills 全体を引き取り、Claude Code が
     # 書く synced/ と衝突するので使わない。~/.agents/skills のスキルを1つずつリンクする
-    # ponytail はプラグイン側が同じスキルを持つので除く
+    # ponytail / caveman はプラグイン側が同じスキルを持つので除く
     activation.claudeCodeSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       skills="$HOME/.claude/skills"
       run mkdir -p "$skills"
@@ -77,7 +79,7 @@ in
         dir=''${skill%/SKILL.md}
         name=''${dir##*/}
         link="$skills/$name"
-        case "$name" in ponytail*) continue ;; esac
+        case "$name" in ponytail* | caveman*) continue ;; esac
         if [ -L "$link" ] || [ ! -e "$link" ]; then
           run ln -sfn -- "$dir" "$link"
         fi

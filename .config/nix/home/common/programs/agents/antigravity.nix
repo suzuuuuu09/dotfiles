@@ -16,6 +16,7 @@ let
   plugins =
     map (name: skillSources.${name}.path) [
       "ponytail"
+      "caveman"
       "i-have-adhd"
     ]
     ++ [ "${skillSources.pstack.path}/plugins/pstack" ];
