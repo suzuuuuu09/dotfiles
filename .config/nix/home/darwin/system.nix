@@ -73,7 +73,7 @@
         # ウィンドウをアプリアイコンにしまう
         minimize-to-application = false;
         # しまうときのエフェクト ("genie", "scale")
-        mineffect = "genie";
+        mineffect = "scale";
         # スタックにマウスオーバーでハイライト
         mouse-over-hilite-stack = true;
         # 静的なアプリのみ表示 (実行中のアプリを非表示)
@@ -135,6 +135,7 @@
 
         NSGlobalDomain = {
           AppleMenuBarVisibleInFullscreen = true;
+          NSAutomaticWindowAnimationsEnabled = false;
         };
 
         "com.apple.finder" = {
