@@ -11,10 +11,11 @@ set -gx pnpm_config_pm_on_fail ignore
 
 set -g FISH_CONFIG_DIR $HOME/.config/fish
 
+source "$FISH_CONFIG_DIR/config/path.fish"
+
 # Non-interactive fish is used by scripts and tools that do not need prompt
 # rendering, aliases, bindings, or shell hooks.
 if not status is-interactive
-    source "$FISH_CONFIG_DIR/config/path.fish"
     return
 end
 
@@ -22,9 +23,8 @@ set fish_greeting
 set -g fish_handle_reflow 0
 set -g fish_transient_prompt 1
 
-fish_config theme choose nord
-
-# config/*.fish を読み込む
+# config/*.fish を読み込む (path.fish は上で読み込み済み)
 for file in $FISH_CONFIG_DIR/config/*.fish
+    test "$file" = "$FISH_CONFIG_DIR/config/path.fish"; and continue
     source $file
 end

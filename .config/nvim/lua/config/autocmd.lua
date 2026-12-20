@@ -129,7 +129,7 @@ if vim.fn.executable("macism") == 1 then
 	vim.api.nvim_create_autocmd("FocusGained", {
 		callback = function()
 			vim.defer_fn(function()
-				vim.fn.system("macism net.mtgto.inputmethod.macSKK.ascii")
+				vim.system({ "macism", "net.mtgto.inputmethod.macSKK.ascii" })
 			end, 300)
 		end,
 	})

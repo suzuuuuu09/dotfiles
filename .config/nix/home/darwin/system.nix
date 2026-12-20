@@ -236,8 +236,8 @@
         username
       ];
 
-      # 容量節約のための設定
-      auto-optimise-store = true;
+      # 容量節約のための設定 (ストア最適化は nh clean --optimise に集約)
+      auto-optimise-store = false;
       keep-outputs = false;
       keep-derivations = false;
       min-free = 5 * 1024 * 1024 * 1024;
@@ -250,6 +250,12 @@
     flake = "/Users/${username}/dotfiles";
     clean = {
       enable = true;
+      interval = [
+        {
+          Hour = 13;
+          Minute = 0;
+        }
+      ];
       extraArgs = "--keep-since 7d --keep 3 --optimise";
     };
   };
