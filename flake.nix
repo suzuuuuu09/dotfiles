@@ -240,7 +240,8 @@
               ''
                 shellcheck \
                   ${self}/scripts/*.sh \
-                  ${self}/.config/aerospace/scripts/*.sh
+                  ${self}/.config/aerospace/scripts/*.sh \
+                  ${self}/.config/git/hooks/_lfs-hook
 
                 touch "$out"
               '';
