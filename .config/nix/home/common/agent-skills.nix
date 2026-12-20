@@ -85,7 +85,7 @@ in
       ];
 
       enable = [
-        "engineering/code-review"
+        # "engineering/code-review"
         "engineering/codebase-design"
         "engineering/diagnosing-bugs"
         "engineering/domain-modeling"
