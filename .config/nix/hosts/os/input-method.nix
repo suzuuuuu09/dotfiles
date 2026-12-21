@@ -7,9 +7,14 @@
       # Use the native Wayland frontend in Plasma's Wayland session.
       waylandFrontend = true;
 
+      # ~/.config/fcitx5 の設定より NixOS 側を優先
+      ignoreUserConfig = true;
+
       addons = with pkgs; [
         fcitx5-mozc
         fcitx5-gtk
+        fcitx5-skk
+        qt6Packages.fcitx5-skk-qt
       ];
 
       settings = {
@@ -29,11 +34,12 @@
           "Groups/0" = {
             Name = "Default";
             "Default Layout" = "jp";
-            DefaultIM = "mozc";
+            DefaultIM = "skk";
           };
 
           "Groups/0/Items/0".Name = "keyboard-jp";
-          "Groups/0/Items/1".Name = "mozc";
+          "Groups/0/Items/1".Name = "skk";
+          "Groups/0/Items/2".Name = "mozc";
         };
       };
     };
