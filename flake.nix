@@ -341,6 +341,7 @@
 
                 trusted-users = [
                   "root"
+                  "@wheel"
                   username
                 ];
               };
