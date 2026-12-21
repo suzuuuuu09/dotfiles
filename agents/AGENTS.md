@@ -37,12 +37,17 @@ Use only guides explicitly listed here or by a triggered guide, and only at thei
 
 - **Commits:** At the start of every commit workflow explicitly requested by the user, read `guide/core/git-commit.md` next to this file (`~/.claude/guide/` or `~/.codex/guide/`) once before staging or committing; apply its eligibility, boundary, and subject rules to every commit.
 
-## Orca Orchestration
+## Orchestration
 
-- ワーカーへの委譲は、互いに独立した大きめの作業（複数モジュールにまたがる実装、広いファイル調査）で、ブリーフ作成と結果確認を足しても自分でやるより安く済むときに限る。委譲には Orca の orchestration スキルを使う。
-- 数回のファイル読み取りや編集で終わる作業、検証やレビューは委譲せず自分で行う。
-- 委譲したら任せきる。ワーカーの作業をやり直したり、報告を自分で再調査したりしない。
-- ワーカーには常に `--agent opencode2` を指定し、`--model` と `--effort` フラグは付けない（`opencode2` 側の既定設定を使う）。
+- 着手前に作業を見渡し、親とワーカーの分担を決める。
+  - **自分で行う：** 設計判断とそのための調査（範囲が広くても）、検証、レビュー、1つのモジュール内の小さな修正（そのテストと文書を含む）、モジュールをまたぐ文言などの数か所の機械的な置き換え。
+  - **委譲する：** 設計が決まっていて、複数のモジュール（パッケージや、サーバー・画面・CLI などの層）にまたがる実装。テストと文書の更新も含めて渡す。設計とは別に、結論だけが必要な広いファイル調査も委譲する。
+  - 「自分で行う」に当てはまらず迷ったら委譲する。複数のモジュールにまたがる実装は、差分の行数が少ない、変更どうしがつながっている、設計やコードをすでに把握している、という理由で自分で行わない。つながった変更は分割せず、まとめて1人のワーカーに渡す。
+- 委譲は、ユーザーの指示や確認を待たずに自動で行う。この規定を、委譲についてのユーザーの明示的な依頼とみなす。ワーカー自身は再委譲しない。
+- 複数のモジュールにまたがる実装を始める直前に、委譲するかどうかとその理由をユーザーに一言伝える。
+- 委譲には、T3 Code 上では `delegate_task`、Orca 上では orchestration スキルを使う。
+- 委譲したら任せきる。ワーカーの作業をやり直したり、報告を自分で再調査したりしない。レビューで見つけた小さな問題は親が直し、大きな直しは指摘を添えて委譲し直す。
+- ワーカーには常に Antigravity の Gemini Helium を使う（`delegate_task` ではプロバイダー `antigravity`、モデル `gemini-helium`）。effort などのオプションは指定せず、既定設定を使う。
 - 親エージェントは委譲前に、対象ファイルパス・使用するAPIや型・完了条件（実行する型チェック/テストコマンド）を明示する。
 - UI デザインを伴う作業を委譲するときは、ワーカーが既定のありがちなスタイルで埋めないよう、見た目を詳細に指定する。使う既存コンポーネントとデザイントークン、レイアウトと余白、色とタイポグラフィ、状態（hover・focus・空・エラー・読み込み中）、レスポンシブの挙動、避けるスタイルを具体名で伝える。
 - ワーカーは編集前に対象ファイルと関連する型定義・テストを読み、推測でAPI名を書かない。指定コマンドがすべて通るまで完了報告しない。
@@ -55,5 +60,5 @@ Use only guides explicitly listed here or by a triggered guide, and only at thei
 ## Pstack
 
 - Pstack のスキルは、ユーザーが指定したとき、または指定されたスキルの手順内でだけ使う。自動では起動しない。
-- Pstack の使用中も、委譲するかどうかとその手順は上の Orca Orchestration に従う。設計案の比較とレビューは Pstack のサブエージェントが担当する。
+- Pstack の使用中も、委譲するかどうかとその手順は上の Orchestration に従う。設計案の比較とレビューは Pstack のサブエージェントが担当する。
 - Pstack の手順より、このファイルの Guardrails を優先する。PR の作成・更新、チャットへの投稿、チケットの更新など外部への書き込みは、ユーザーの明示的な依頼がある場合だけ行う。
