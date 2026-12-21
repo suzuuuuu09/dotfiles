@@ -3,5 +3,6 @@ _: {
     ./plasma.nix
     ./obsidian.nix
     ./nh.nix
+    ./bonsai.nix
   ];
 }
