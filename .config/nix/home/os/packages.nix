@@ -16,5 +16,8 @@
     slurp
     pavucontrol
     kitty
+    # Provide secret-tool and gdbus for Orca's Antigravity usage lookup on Linux
+    libsecret
+    glib
   ];
 }
