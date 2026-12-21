@@ -1,4 +1,5 @@
 {
+  options,
   pkgs,
   username,
   ...
@@ -95,6 +96,39 @@
   };
 
   programs = {
+    # npm配布のworkerdなど、汎用Linux向けバイナリを実行するため
+    nix-ld = {
+      enable = true;
+      # Playwright の Chromium（rehype-mermaid）が読み込む共有ライブラリ。既定の一覧に追記する
+      libraries =
+        options.programs.nix-ld.libraries.default
+        ++ (with pkgs; [
+          glib
+          nspr
+          nss
+          atk
+          at-spi2-atk
+          at-spi2-core
+          cups
+          libdrm
+          dbus
+          expat
+          libxkbcommon
+          libgbm
+          pango
+          cairo
+          alsa-lib
+          systemd
+          libx11
+          libxcomposite
+          libxdamage
+          libxext
+          libxfixes
+          libxrandr
+          libxcb
+        ]);
+    };
+
     hyprland.enable = true;
     fish = {
       enable = true;
