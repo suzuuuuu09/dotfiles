@@ -430,7 +430,7 @@
 
         modules = [
           ./.config/nix/hosts/os
-          ./.config/nix/hosts/os/onepassword.nix
+          ./.config/nix/hosts/os/programs/onepassword.nix
           home-manager.nixosModules.home-manager
 
           ({ username, ... }: {
