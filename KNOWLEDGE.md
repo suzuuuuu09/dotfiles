@@ -14,6 +14,17 @@ Place Darwin-only packages such as `pngpaste` in `.config/nix/home/darwin/`, and
 This flake treats `self` as a Git source tree, so a newly created untracked file may not be visible to `nix build`.
 When a new module is reported as missing, check `git status` and the file's tracking state before investigating Nix syntax or the import path.
 
+**Migrate whole-directory Home Manager links before managing child files**
+When replacing an out-of-store directory link such as `xdg.configFile."gh"` with module-managed child files such as `.config/gh/config.yml`, remove the old managed link in an intermediate activation or unlink that exact Home Manager-owned link before the first switch.
+If the source directory disappears first, the old link becomes dangling; Home Manager retains it because the new generation still contains the same path as a directory, then fails while creating the child link.
+
+*Avoid*: removing the source directory and changing from directory ownership to child-file ownership in one activation.
+
+**Keep privileged NixOS commands independent of direnv PATH changes**
+NixOS login profiles prepend `/run/wrappers/bin`, but non-login shells and `nix-direnv` environments are not a reliable source for the setuid `sudo` wrapper. Linux Fish abbreviations that invoke `nixos-rebuild` use `/run/wrappers/bin/sudo` and `/run/current-system/sw/bin/nixos-rebuild` directly.
+
+*Avoid*: assuming that `sudo` resolves to the setuid wrapper in every shell environment.
+
 ## Pinned external dependencies
 
 **Keep Hunk's nixpkgs independent from the root input**
