@@ -63,8 +63,8 @@ in
     ];
 
     file = {
-      ".codex/AGENTS.md".source = mkLink "codex/AGENTS.md";
-      ".codex/guide".source = mkLink "codex/guide";
+      ".codex/AGENTS.md".source = mkLink "agents/AGENTS.md";
+      ".codex/guide".source = mkLink "agents/guide";
 
       # Codex personal plugin
       "plugins/ponytail".source = ponytailRuntime;

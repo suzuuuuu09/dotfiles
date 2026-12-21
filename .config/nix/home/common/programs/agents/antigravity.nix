@@ -28,7 +28,7 @@ in
     ];
 
     file = {
-      ".gemini/config/AGENTS.md".source = mkLink "codex/AGENTS.md";
+      ".gemini/config/AGENTS.md".source = mkLink "agents/AGENTS.md";
 
       # 自動起動を止め、明示的に呼んだときだけ使う
       ".gemini/config/pstack-models.md".text = "session hook: off\n";
