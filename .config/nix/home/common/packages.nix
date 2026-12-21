@@ -44,6 +44,7 @@
     cxr
     pnpm
     nodejs_24
+    bun # cms CLI の画像変換（Bun.Image）
     python3
     comma
 
