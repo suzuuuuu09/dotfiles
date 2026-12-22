@@ -104,6 +104,11 @@ in
         ponytail = {
           from = "ponytail";
           path = "ponytail";
+          # Claude Code ではプラグイン側の同じスキルを使う
+          agents = [
+            "agents"
+            "antigravity"
+          ];
         };
         caveman = {
           from = "caveman";
