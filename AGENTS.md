@@ -6,7 +6,7 @@ This repository stores macOS, native NixOS, and NixOS-WSL dotfiles and agent-rel
 - `.config/nix/`: nix-darwin/NixOS and Home Manager modules, overlays, and secrets wiring.
 - `.config/nvim/`: Neovim configuration, plugins, LSP setup, snippets, and `lazy-lock.json`.
 - `.config/wezterm/`, `.config/fish/`, `.config/ghostty/`, `.config/yazi/`: per-app configuration.
-- `skills/`: local Codex skills and scripts.
+- `skills/`: local agent skills and scripts, shared by Claude Code, Codex, and other agents.
 - `.github/`: CI workflows and repo automation.
 - `scripts/`: standalone helper scripts such as `scripts/nvim-restore.sh`.
 
@@ -24,7 +24,7 @@ This repo is validated through Nix and a few config-specific checks.
 ## Coding Style & Naming Conventions
 - Prefer existing Nix and Lua style in the file being edited.
 - Use 2-space indentation in Nix and Lua files unless the surrounding code already differs.
-- Name new modules by tool or feature, for example `home-manager/programs/direnv.nix` or `.config/nvim/lua/plugins/git/gitsigns.lua`.
+- Name new modules by tool or feature, for example `.config/nix/home/common/programs/direnv.nix` or `.config/nvim/lua/plugins/git/gitsigns.lua`.
 - Keep comments brief and practical. Avoid broad refactors or unrelated cleanup.
 
 ## Testing Guidelines

@@ -18,7 +18,7 @@ This repo is usually applied through the parent dotfiles flake.
 
 - `nix flake check`: evaluate the flake and run available checks.
 - `nix build .#nixosConfigurations.suzu.config.system.build.toplevel`: build the native NixOS system target.
-- `nh home switch` or `nh os switch`: activate Home Manager or nix-darwin, depending on the target.
+- `nh home switch`, `nh darwin switch`, or `nh os switch`: activate Home Manager, nix-darwin, or NixOS, depending on the target.
 - `darwin-rebuild switch`: apply macOS system changes when not using `nh`.
 
 Use the smallest command that exercises the area you changed.
@@ -31,13 +31,13 @@ Use the smallest command that exercises the area you changed.
 - Keep comments brief and practical; existing Japanese comments may be preserved.
 
 ## Testing Guidelines
-There is no dedicated unit-test suite here. Verify changes by evaluating the affected Nix modules and, when safe, switching the target configuration.
+There is no dedicated unit-test suite here. Verify changes by evaluating the affected Nix modules and building the target configuration.
 
 - Prefer `nix flake check` for broad validation.
-- For targeted changes, run the relevant activation command after evaluation succeeds.
+- For targeted changes, build the affected target. Run an activation command only when the user explicitly asks, because it changes the running system.
 
 ## Commit & Pull Request Guidelines
-Recent commits use short, emoji-prefixed Japanese summaries, often with a scope in parentheses, for example `⚡️ ... (nix)` or `🩹 ... (workflow)`.
+Recent commits use emoji-prefixed Conventional Commit style with short Japanese summaries, often with a scope, for example `✨ feat(nix): ...` or `🔧 chore(nix): ...`.
 
 - Keep commits focused and descriptive.
 - PRs should explain what changed, why it changed, and any activation or migration steps.
