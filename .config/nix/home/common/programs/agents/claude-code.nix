@@ -52,7 +52,7 @@ in
         | .enabledPlugins += {
             "pstack@pstack-claude": true,
             "ponytail@ponytail": true,
-            "caveman@caveman": true,
+            "caveman@caveman": false,
             "i-have-adhd@i-have-adhd": true,
             "static-analysis@trailofbits": true,
             "audit-context-building@trailofbits": true,

@@ -113,6 +113,11 @@ in
         caveman = {
           from = "caveman";
           path = "caveman";
+          # Opus 5.6 では返答が読みにくくなるため、Claude Code には配らない
+          agents = [
+            "agents"
+            "antigravity"
+          ];
         };
         frontend-design = {
           from = "anthropics";
