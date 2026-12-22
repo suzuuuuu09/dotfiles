@@ -53,6 +53,18 @@ let
           LC_ALL=C sort -u |
           jq -R -s 'split("\n") | map(select(length > 0)) | { entries: map({ path: . }) }' > "$out"
       '';
+
+  # 上流の更新で置換対象が消えたとき、元の指示へ黙って戻らないよう評価を失敗させる
+  replaceInSkill =
+    replacements:
+    { original, ... }:
+    lib.foldl' (
+      text:
+      { from, to }:
+      lib.throwIfNot (lib.hasInfix from text) "agent-skills: 置換対象が見つかりません: ${from}" (
+        lib.replaceStrings [ from ] [ to ] text
+      )
+    ) original replacements;
 in
 {
   imports = [
@@ -90,12 +102,9 @@ in
         "engineering/diagnosing-bugs"
         "engineering/domain-modeling"
         "engineering/grill-with-docs"
-        "engineering/implement"
         "engineering/pr"
-        "engineering/research"
         "engineering/tdd"
         "productivity/grill-me"
-        "productivity/grilling"
         "productivity/writing-for-agents"
       ];
 
@@ -126,6 +135,21 @@ in
         find-skills = {
           from = "vercel";
           path = "find-skills";
+          # スキルは Nix で管理しており、CLI で入れると宣言とずれる
+          transform = replaceInSkill [
+            {
+              from = "If the user wants to proceed, you can install the skill for them:\n\n```bash\nnpx skills add <owner/repo@skill> -g -y\n```\n\nThe `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.";
+              to = "Global skills on this machine are managed by Nix, so do not run `npx skills add -g`. If the user wants to proceed, add the source under `skills/registry/sources/` and select the skill in `.config/nix/home/common/agent-skills.nix`, both in `~/dotfiles`.";
+            }
+            {
+              from = "To install it:\nnpx skills add vercel-labs/agent-skills@react-best-practices\n";
+              to = "To install it, I can add it to the Nix configuration in ~/dotfiles.\n";
+            }
+            {
+              from = "3. The install command they can run";
+              to = "3. The Nix configuration change that would install it";
+            }
+          ];
         };
         web-design-guidelines = {
           from = "v-agent";
@@ -138,6 +162,13 @@ in
         ui-ux-pro-max = {
           from = "ui-ux-pro-max";
           path = ".claude/skills/ui-ux-pro-max";
+          # 上流のパスはスキルのリポジトリ直下で実行する前提になっている
+          transform = replaceInSkill [
+            {
+              from = "python3 skills/ui-ux-pro-max/scripts/search.py";
+              to = "python3 \"$HOME/.agents/skills/ui-ux-pro-max/scripts/search.py\"";
+            }
+          ];
         };
         stop-ai-slop-jp = {
           from = "stop-ai-slop-jp";
@@ -159,6 +190,39 @@ in
         orchestration = {
           from = "orca";
           path = "orchestration";
+        };
+        "engineering/implement" = {
+          from = "mattpocock";
+          # コミットには明示的な依頼が必要という AGENTS.md の規定に合わせる
+          transform = replaceInSkill [
+            {
+              from = "Once done, commit your work to the current branch.";
+              to = "Once done, commit to the current branch only if the user asked for a commit. Otherwise leave the changes uncommitted.";
+            }
+            {
+              from = "to review all commits made in this session. Commit any fixes on top.";
+              to = "to review all changes made in this session. Commit fixes only if the user asked for commits.";
+            }
+          ];
+        };
+        "engineering/research" = {
+          from = "mattpocock";
+          # 小さな調査まで委譲すると、説明と報告の読み直しの分だけ割高になる
+          transform = replaceInSkill [
+            {
+              from = "Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.\n\nIts job:";
+              to = "Do the research yourself when a few reads can answer the question. Spin up a **background agent** with a fresh context window when the question spans many sources and you have other work to do meanwhile.\n\nThe job:";
+            }
+          ];
+        };
+        "productivity/grilling" = {
+          from = "mattpocock";
+          transform = replaceInSkill [
+            {
+              from = "dispatch a sub-agent with a fresh context window to find it;";
+              to = "look it up yourself, and use a sub-agent only when that takes a wide search;";
+            }
+          ];
         };
         agent-browser = {
           from = "agent-browser";
