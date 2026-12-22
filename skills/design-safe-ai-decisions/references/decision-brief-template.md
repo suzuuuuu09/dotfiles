@@ -1,6 +1,6 @@
 # AI Decision System Brief
 
-Use this six-block format for focused decision and pilot guidance. Keep the brief roughly 900 words or less unless a critical safeguard needs more space. Do not add sections merely because more fields could be discussed.
+Use this six-block format for focused decision and pilot guidance. Keep the brief to what the decision owner needs for the next decision, and state every critical safeguard in full. Do not add sections merely because more fields could be discussed.
 
 Use exact numbers, durations, sample sizes, named owners, and legal requirements only when supplied or supported by evidence. Otherwise state the selection rule and accountable role type. Prefer `Unknown — <evidence or decision needed>` over speculative precision.
 

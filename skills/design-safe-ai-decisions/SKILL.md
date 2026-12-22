@@ -143,7 +143,7 @@ Set a review cadence, name owners, and define when to retrain, revise policy, na
 
 ### 7. Produce an Actionable Brief
 
-Use [decision-brief-template.md](references/decision-brief-template.md) for focused decision, review, pilot, or rollout guidance. Keep a focused brief to its six blocks and roughly 900 words unless a critical safeguard cannot be stated safely within that space. For a comprehensive design or audit, expand only the relevant blocks using [evaluation-playbook.md](references/evaluation-playbook.md). Fill unknowns with clearly labeled assumptions only when they do not materially change the risk posture. Otherwise, identify the blocking evidence or decision.
+Use [decision-brief-template.md](references/decision-brief-template.md) for focused decision, review, pilot, or rollout guidance. Keep a focused brief to its six blocks and to what the decision owner needs for the next decision; never drop a critical safeguard to save space. For a comprehensive design or audit, expand only the relevant blocks using [evaluation-playbook.md](references/evaluation-playbook.md). Fill unknowns with clearly labeled assumptions only when they do not materially change the risk posture. Otherwise, identify the blocking evidence or decision.
 
 Lead with the recommendation and the largest unresolved risk. Produce the minimum sufficient brief for the next decision rather than filling every template field. Do not invent numeric thresholds, durations, sample sizes, named owners, or legal requirements; when evidence is missing, name the decision rule or accountable role type that must supply them. Keep model selection subordinate to the decision, evaluation, and control design.
 
