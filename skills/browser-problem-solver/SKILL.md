@@ -15,7 +15,7 @@ description: Browser-based problem solving for quizzes, confirmation tests, work
 
 If the user explicitly asks for browser entry, use `browser-entry`. Otherwise, prefer the least stateful mode that satisfies the request.
 If the user wants browser entry but only static material is available, ask for a live browser session instead of pretending to enter answers.
-When `browser-entry` is selected and a live browser is available, use Computer Use to perform the actual clicks, typing, saving, and page changes instead of leaving the work in chat.
+When `browser-entry` is selected and a live browser is available, perform the actual clicks, typing, saving, and page changes in that browser instead of leaving the work in chat. Choose the control surface as described under Live Browser Access.
 
 ## Live Browser Access
 
@@ -32,7 +32,7 @@ When `browser-entry` is selected and a live browser is available, use Computer U
 - In `answer-only`, do not change page state, trigger auto-save, or submit anything.
 - Never final-submit, hand in, send, or confirm a step that transmits work to a third party without explicit user confirmation after reviewing the summary screen.
 - In `browser-entry`, verify that the entered answer is visible and saved before moving to the next page or question.
-- In `browser-entry`, drive the live browser with Computer Use so the answers are actually entered into the session.
+- In `browser-entry`, enter the answers in the live browser session itself.
 - If the needed source is missing or the question is still ambiguous after reading visible instructions, linked materials, and local study files, stop instead of guessing. If a stem, option label, or referenced fact is missing, name the missing piece before stopping.
 - Return answers using the page's visible numbering or labels exactly.
 
