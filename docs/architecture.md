@@ -110,6 +110,8 @@ When an external skill's instructions do not fit local operations, transform it 
 
 Enabled skills are placed in `~/.agents/skills`. Shared agent instructions and guides live in `agents/AGENTS.md` and `agents/guide/`, and each agent module links them into its own home directory. Per-agent configuration lives in `agents/<agent>/`.
 
+T3 Code's `settings.json`, `client-settings.json`, and `keybindings.json` in `~/.t3/userdata/` are linked to `agents/t3code/`. T3 Code writes through these links, so changes made in its GUI appear as repository diffs. Window state and network exposure in `desktop-settings.json`, along with credentials and the thread database, stay machine-local.
+
 ## Secret boundary
 
 Secrets are encrypted with SOPS and materialized into required configuration files during Home Manager activation. The decryption key is stored outside the repository at `~/.config/sops/age/keys.txt`. [ADR 0006](adr/0006-manage-secrets-with-sops.md) records why only encrypted secrets are versioned.

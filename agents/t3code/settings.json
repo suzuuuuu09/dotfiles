@@ -1,0 +1,84 @@
+{
+  "favorites": [
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-pro-orchestrator-neon"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-6"
+    }
+  ],
+  "providerModelPreferences": {
+    "antigravity": {
+      "hiddenModels": [
+        "claude-opus-5-5",
+        "gpt-oss-120b-medium",
+        "claude-sonnet-5-5",
+        "gemini-3.8-flash"
+      ],
+      "modelOrder": []
+    }
+  },
+  "speechModelId": "handy-computer/SenseVoiceSmall-gguf",
+  "defaultModelSelection": {
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon",
+    "options": [
+      {
+        "id": "thought_level",
+        "value": "medium"
+      }
+    ]
+  },
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "enableDeviceSupport": true,
+  "deviceOnboardingCompleted": true,
+  "githubStarPromptDismissed": true,
+  "idleCompaction": "onReturn",
+  "textGenerationModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-haiku-5-5",
+    "options": [
+      {
+        "id": "effort",
+        "value": "low"
+      }
+    ]
+  },
+  "providerInstances": {
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "opencode": {
+      "driver": "opencode",
+      "displayName": "OpenCode",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "usageAccess": "allowed"
+    },
+    "codex": {
+      "driver": "codex",
+      "usageAccess": "allowed"
+    }
+  }
+}
