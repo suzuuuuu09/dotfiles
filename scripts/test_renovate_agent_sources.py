@@ -19,7 +19,7 @@ class AgentSourceUpdateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             skills = root / "skills/registry/sources.lock.json"
-            plugins = root / "omp/plugins/npins/sources.json"
+            plugins = root / "agents/omp/plugins/npins/sources.json"
             skill_data = {
                 "schemaVersion": 1,
                 "manifests": {"pinned": {"pin": {"at": "fixed"}}},

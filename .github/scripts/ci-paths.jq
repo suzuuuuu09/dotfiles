@@ -6,7 +6,7 @@ def ci_paths:
       "\\.nix$",
       "^flake\\.lock$",
       "^skills/registry/sources\\.lock\\.json$",
-      "^omp/plugins/npins/sources\\.json$",
+      "^agents/omp/plugins/npins/sources\\.json$",
       "^\\.github/workflows/nix-build\\.yaml$",
       "^\\.github/actions/setup-nix/action\\.yaml$"
     ]),

@@ -10,7 +10,7 @@ OMPから保存した設定変更もdotfilesの差分になります。
 
 Jev拡張のリンク保存修正とテストは`omp-jev-auto-mode`リポジトリで管理します。
 ソースは `plugins/npins/sources.json` にリビジョンとハッシュを固定します。
-`npins -d omp/plugins/npins update omp-jev-auto-mode` で個別更新できます
+`npins -d agents/omp/plugins/npins update omp-jev-auto-mode` で個別更新できます
 （リポジトリルートで `nix shell --inputs-from . nixpkgs#npins` を使用）。
 `omp-ponytail-caveman` も同じロックで管理します。
 

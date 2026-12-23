@@ -9,7 +9,7 @@ let
   dotfilesPath = "${config.home.homeDirectory}/dotfiles";
   mkLink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
   llmAgentsPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-  pluginSources = import ../../../../../../omp/plugins/npins;
+  pluginSources = import ../../../../../../agents/omp/plugins/npins;
   typesafeSdk = pkgs.fetchzip {
     url = "https://registry.npmjs.org/@typesafe-ai/sdk/-/sdk-0.6.0.tgz";
     hash = "sha256-m3hDKvBe3BC9dXLxS4VtwXLLXfIhEYQKKaSOxV2daik=";
@@ -35,8 +35,8 @@ in
 
     file = {
       ".omp/agent/extensions/omp-jev-auto-mode".source = jevAutoMode;
-      ".omp/agent/config.yml".source = mkLink "omp/agent/config.yml";
-      ".omp/agent/jev-auto-mode.json".source = mkLink "omp/agent/jev-auto-mode.json";
+      ".omp/agent/config.yml".source = mkLink "agents/omp/agent/config.yml";
+      ".omp/agent/jev-auto-mode.json".source = mkLink "agents/omp/agent/jev-auto-mode.json";
     };
   };
 

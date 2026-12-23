@@ -5,7 +5,7 @@ Pin Nix inputs in `flake.lock`, Neovim plugins in `lazy-lock.json`, and GitHub A
 
 Agent Skill Sources use the official agent-skills-nix Source Registry manifests
 under `skills/registry/sources/` and `skills/registry/sources.lock.json`. OMP plugin
-sources use `omp/plugins/npins/sources.json` with the generated npins importer.
+sources use `agents/omp/plugins/npins/sources.json` with the generated npins importer.
 These repositories no longer belong in the root flake inputs; the agent-skills-nix
 library itself remains a flake input. Both locks preserve resolved revisions and
 hashes, and evaluation never resolves a branch to its latest revision.

@@ -6,6 +6,7 @@ This repository stores macOS, native NixOS, and NixOS-WSL dotfiles and agent-rel
 - `.config/nix/`: nix-darwin/NixOS and Home Manager modules, overlays, and secrets wiring.
 - `.config/nvim/`: Neovim configuration, plugins, LSP setup, snippets, and `lazy-lock.json`.
 - `.config/wezterm/`, `.config/fish/`, `.config/ghostty/`, `.config/yazi/`: per-app configuration.
+- `agents/`: shared agent instructions and guides, plus per-agent configuration (`omp/`, `codex/`).
 - `skills/`: local agent skills and scripts, shared by Claude Code, Codex, and other agents.
 - `.github/`: CI workflows and repo automation.
 - `scripts/`: standalone helper scripts such as `scripts/nvim-restore.sh`.

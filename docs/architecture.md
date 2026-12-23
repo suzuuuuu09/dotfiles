@@ -108,7 +108,7 @@ Managing this with Nix reproduces the same agent environment on macOS and WSL an
 
 When an external skill's instructions do not fit local operations, transform it in the Home Manager module. The current transforms include a policy to run CLIs through `npx` rather than installing them globally.
 
-Enabled skills are placed in `~/.agents/skills`. Codex-wide instructions and its question guide are managed separately, with `codex/` linked to `~/.codex/`.
+Enabled skills are placed in `~/.agents/skills`. Shared agent instructions and guides live in `agents/AGENTS.md` and `agents/guide/`, and each agent module links them into its own home directory. Per-agent configuration lives in `agents/<agent>/`.
 
 ## Secret boundary
 

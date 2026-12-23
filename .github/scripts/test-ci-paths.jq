@@ -13,7 +13,7 @@ def check($files; $expected):
   check(["flake.nix"]; ["nix", "nvim"]),
   check([".config/nix/home-manager/programs/fish.nix"]; ["nix"]),
   check(["skills/registry/sources.lock.json"]; ["nix"]),
-  check(["omp/plugins/npins/sources.json"]; ["nix"]),
+  check(["agents/omp/plugins/npins/sources.json"]; ["nix"]),
   check([".config/nvim/lazy-lock.json"]; ["nvim"]),
   check(["scripts/nvim-restore.sh"]; ["nvim"]),
   check([".config/wezterm/wezterm.lua"]; ["wezterm"]),

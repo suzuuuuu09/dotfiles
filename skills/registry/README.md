@@ -10,7 +10,7 @@
 
 ```sh
 nix run .#skills-sources-lock
-nix shell --inputs-from . nixpkgs#npins -c npins -d omp/plugins/npins update
+nix shell --inputs-from . nixpkgs#npins -c npins -d agents/omp/plugins/npins update
 ```
 
 マニフェストの `pin.branch` は更新時に追従するブランチです。
@@ -49,7 +49,7 @@ OMP Pluginの個別更新はnpinsの公式CLIを使います。
 
 ```sh
 nix shell --inputs-from . nixpkgs#npins -c \
-  npins -d omp/plugins/npins update omp-jev-auto-mode
+  npins -d agents/omp/plugins/npins update omp-jev-auto-mode
 ```
 
 自動更新は既存の日次・手動のRenovateで行います。2種類のlockをカスタム

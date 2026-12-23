@@ -13,4 +13,4 @@ jq --sort-keys --slurpfile pins "$pin_lock" '.npins = $pins[0]' "$skills_lock" >
 chmod 644 "$candidate"
 mv -- "$candidate" "$skills_lock"
 
-npins -d omp/plugins/npins update --partial
+npins -d agents/omp/plugins/npins update --partial

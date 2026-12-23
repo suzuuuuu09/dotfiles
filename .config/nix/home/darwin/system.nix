@@ -12,7 +12,7 @@
     tern # .app を /Applications/Nix Apps に置くため system 側に入れる
   ];
 
-  environment.etc."codex/config.toml".source = self + /codex/config.toml;
+  environment.etc."codex/config.toml".source = self + /agents/codex/config.toml;
 
   # Homebrew API からのインストールを無効化
   # environment.variables.HOMEBREW_NO_INSTALL_FROM_API = "1";

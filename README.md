@@ -31,7 +31,7 @@ nix-darwinとHome Managerを中心に、アプリ設定、開発ツール、Code
 - `.config/nix/home/wsl/`: WSL固有のHome Manager設定
 - `.config/nix/overlays/`: ローカルパッケージのoverlay
 - `.config/{fish,nvim,wezterm,...}/`: 各アプリの設定
-- `codex/`: Codexの共通指示とガイド
+- `agents/`: エージェント共通の指示とガイド、各エージェントの設定（`omp/`、`codex/`）
 - `skills/`: ローカルのエージェントスキル
 - `scripts/`: Neovimプラグイン復元などの補助スクリプト
 - `.github/`: CI、Renovate、共通Action
