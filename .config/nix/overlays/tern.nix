@@ -13,7 +13,7 @@
   pam,
   vulkan-loader,
   wayland,
-  xorg,
+  libxcb,
 }:
 let
   version = "1.0.2";
@@ -49,7 +49,7 @@ let
     pam
     vulkan-loader
     wayland
-    xorg.libxcb
+    libxcb
   ];
 in
 stdenvNoCC.mkDerivation {
