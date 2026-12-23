@@ -335,16 +335,16 @@
       },
       "caveman": {
         "branch": "main",
-        "hash": "sha256-Hra/NLY0SHebQ/UtflCmbmQ2+jGlYnNFcRpi0lqNTpE=",
+        "hash": "sha256-I+2vZbJu/HXtbxy3pHch7eIymKoi3QxZ5zzUNmxBcTQ=",
         "repository": {
           "owner": "juliusbrussee",
           "repo": "caveman",
           "type": "GitHub"
         },
-        "revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+        "revision": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/juliusbrussee/caveman/archive/c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97.tar.gz"
+        "url": "https://github.com/juliusbrussee/caveman/archive/95227c7c981aa64e97c2398cb3d704e2612fe4b7.tar.gz"
       },
       "handoff": {
         "branch": "main",
@@ -398,16 +398,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=",
+        "hash": "sha256-6LKGlpmcH/1X2MkIOZfB/ci5cYgE/e95X3APNMeR3zQ=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "revision": "9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/6634aff3416b6cd9cc6ac825ab68349096ff35eb.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -450,16 +450,16 @@
       },
       "pstack": {
         "branch": "main",
-        "hash": "sha256-k4tpor5mczhDb3emeQ3/Aq2qyDqCr2TZN9gZfsZNS3A=",
+        "hash": "sha256-nyS0yXXPyltJ0KErw1bJw/3q6I5C1p05JED+RRt7kJk=",
         "repository": {
           "owner": "michael-denyer",
           "repo": "pstack-claude",
           "type": "GitHub"
         },
-        "revision": "0175c687995fc969266c5d96357521820758a22f",
+        "revision": "fdb8fefedc4c20103eb7465a07aff815188bbee0",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/0175c687995fc969266c5d96357521820758a22f.tar.gz"
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/fdb8fefedc4c20103eb7465a07aff815188bbee0.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
@@ -502,16 +502,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-fQuCFg99ad0lXPYtwUW8mtLqEOwJk3AzcC83uXc89nw=",
+        "hash": "sha256-KCy9dgiBi7Bi0sVlEYSzTZhrKg3Ign34QrLUkM1PJZs=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "248fea646fa7fdc2ebee05b7c083550047bc884b",
+        "revision": "cf40f6eb937e8ec9212250622e95d59b276f6802",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/248fea646fa7fdc2ebee05b7c083550047bc884b.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/cf40f6eb937e8ec9212250622e95d59b276f6802.tar.gz"
       }
     },
     "version": 8
