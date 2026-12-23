@@ -398,16 +398,16 @@
       },
       "mattpocock": {
         "branch": "main",
-        "hash": "sha256-6LKGlpmcH/1X2MkIOZfB/ci5cYgE/e95X3APNMeR3zQ=",
+        "hash": "sha256-UxnLdzz4tYBNmHkEO561veiUpxpR4iMlgHQL5dLLuTw=",
         "repository": {
           "owner": "mattpocock",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280",
+        "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/mattpocock/skills/archive/9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280.tar.gz"
+        "url": "https://github.com/mattpocock/skills/archive/688f28b1fffc493a91d0d92f4a41ec1a8a853194.tar.gz"
       },
       "mizchi": {
         "branch": "main",
@@ -450,16 +450,16 @@
       },
       "pstack": {
         "branch": "main",
-        "hash": "sha256-nyS0yXXPyltJ0KErw1bJw/3q6I5C1p05JED+RRt7kJk=",
+        "hash": "sha256-XjT1Ult9cEYnrW7kfzb6uUfoLgCBxNg9tMfXmZrZhjQ=",
         "repository": {
           "owner": "michael-denyer",
           "repo": "pstack-claude",
           "type": "GitHub"
         },
-        "revision": "fdb8fefedc4c20103eb7465a07aff815188bbee0",
+        "revision": "bc412c4a49144202abf69a9c51abc3b85829abca",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/fdb8fefedc4c20103eb7465a07aff815188bbee0.tar.gz"
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/bc412c4a49144202abf69a9c51abc3b85829abca.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
