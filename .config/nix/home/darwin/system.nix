@@ -9,6 +9,7 @@
 {
   environment.systemPackages = with pkgs; [
     git
+    tern # .app を /Applications/Nix Apps に置くため system 側に入れる
   ];
 
   environment.etc."codex/config.toml".source = self + /codex/config.toml;

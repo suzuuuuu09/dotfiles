@@ -140,6 +140,7 @@
               });
           czg = prev.callPackage ./.config/nix/overlays/czg.nix { };
           cxr = prev.callPackage ./.config/nix/overlays/cxr.nix { };
+          tern = prev.callPackage ./.config/nix/overlays/tern.nix { };
         })
       ];
 

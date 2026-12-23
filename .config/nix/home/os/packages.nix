@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
     wezterm
+    tern
     slack
     discord
     #Hyprland
