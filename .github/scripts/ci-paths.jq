@@ -9,8 +9,14 @@ def ci_paths:
       "^agents/omp/plugins/npins/sources\\.json$",
       "^\\.github/workflows/nix-build\\.yaml$",
       "^\\.github/actions/setup-nix/action\\.yaml$",
-      "^\\.github/scripts/prefetch-sources\\.sh$"
+      "^\\.github/scripts/(prefetch-sources|uncached-packages|build-uncached)\\.sh$"
     ]),
+    nix_locks_only: (length > 0 and all(.[]; test([
+      "^flake\\.lock$",
+      "^skills/registry/sources\\.lock\\.json$",
+      "^agents/omp/plugins/npins/sources\\.json$"
+    ] | join("|")))),
+    flake_lock: affected(["^flake\\.lock$"]),
     nvim: affected([
       "^\\.config/nvim/",
       "^scripts/nvim-restore\\.sh$",

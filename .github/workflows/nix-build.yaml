@@ -12,7 +12,18 @@ on:
       - ".github/workflows/nix-build.yaml"
       - ".github/actions/setup-nix/action.yaml"
       - ".github/scripts/prefetch-sources.sh"
+      - ".github/scripts/uncached-packages.sh"
+      - ".github/scripts/build-uncached.sh"
   workflow_call:
+    inputs:
+      locks_only:
+        description: 依存の更新だけなので、評価と未キャッシュのパッケージだけを検査する
+        type: boolean
+        default: false
+      flake_lock:
+        description: flake.lockが変わっている
+        type: boolean
+        default: false
   workflow_dispatch:
 
 concurrency:
@@ -23,7 +34,97 @@ permissions:
   contents: read
 
 jobs:
+  # 依存の更新だけのPRでは、約30GiBのクロージャを取得して組み立て直さない。
+  # 完全なビルドはマージ後のmainで行う。
+  check-locks-linux:
+    if: inputs.locks_only
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Nix
+        uses: ./.github/actions/setup-nix
+        with:
+          skipPush: "true"
+
+      - name: Prefetch sources
+        run: bash .github/scripts/prefetch-sources.sh
+
+      - name: Build uncached packages of nixosConfigurations
+        run: bash .github/scripts/build-uncached.sh nixosConfigurations.suzu.config.system.build.toplevel
+
+  # スキルなどのソース更新は両OS共通のモジュールで使うため、Linuxの検査だけで足りる。
+  check-locks-darwin:
+    if: inputs.locks_only && inputs.flake_lock
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      needs_macos: ${{ steps.uncached.outputs.needs_macos }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Nix
+        uses: ./.github/actions/setup-nix
+        with:
+          skipPush: "true"
+
+      - name: Prefetch sources
+        run: bash .github/scripts/prefetch-sources.sh
+
+      - name: Build checks
+        run: |
+          nix build --show-trace --keep-going --no-link \
+            .#checks.x86_64-linux.formatting \
+            .#checks.x86_64-linux.statix \
+            .#checks.x86_64-linux.deadnix
+
+      - name: Check whether macOS is needed
+        id: uncached
+        run: |
+          # macOS用の派生を必要とする評価はLinuxでは失敗するので、macOSで評価し直す。
+          # 文書の生成だけなら、macOSに固有の失敗はない。
+          if ! bash .github/scripts/uncached-packages.sh darwinConfigurations.suzuMac.system > "$RUNNER_TEMP/uncached" ||
+            grep -vE -- '-(options\.json|darwin-manpages|darwin-manual-html|home-configuration-reference-manpage)\.drv$' "$RUNNER_TEMP/uncached"; then
+            echo "needs_macos=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  check-locks-macos:
+    needs: check-locks-darwin
+    if: needs.check-locks-darwin.outputs.needs_macos == 'true'
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Nix
+        uses: ./.github/actions/setup-nix
+        with:
+          skipPush: "true"
+
+      - name: Prefetch sources
+        run: bash .github/scripts/prefetch-sources.sh
+
+      - name: Build uncached packages of darwinConfigurations
+        run: bash .github/scripts/build-uncached.sh darwinConfigurations.suzuMac.system
+
   build-macos:
+    if: ${{ !inputs.locks_only }}
     runs-on: macos-26
     timeout-minutes: 45
     permissions:
@@ -57,6 +158,7 @@ jobs:
         run: df -h
 
   build-linux:
+    if: ${{ !inputs.locks_only }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
