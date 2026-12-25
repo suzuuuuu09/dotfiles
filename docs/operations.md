@@ -109,10 +109,10 @@ darwin-rebuild switch --flake .#suzuMac
 Neovim plugin resolution is pinned in `.config/nvim/lazy-lock.json`. The CI-equivalent restoration procedure is:
 
 ```bash
-nix shell nixpkgs#neovim nixpkgs#git -c \
+nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c \
   ./scripts/nvim-restore.sh
 
-nix shell nixpkgs#neovim nixpkgs#git -c \
+nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c \
   nvim --headless "+qa"
 ```
 
