@@ -17,6 +17,8 @@ jobs:
       contents: read
     outputs:
       nix: ${{ steps.paths.outputs.nix }}
+      nix_locks_only: ${{ steps.paths.outputs.nix_locks_only }}
+      flake_lock: ${{ steps.paths.outputs.flake_lock }}
       nvim: ${{ steps.paths.outputs.nvim }}
       wezterm: ${{ steps.paths.outputs.wezterm }}
       renovate: ${{ steps.paths.outputs.renovate }}
@@ -30,6 +32,9 @@ jobs:
 
       - name: Test CI path selection
         run: jq -en -L .github/scripts -f .github/scripts/test-ci-paths.jq
+
+      - name: Test uncached package selection
+        run: jq -en -L .github/scripts -f .github/scripts/test-uncached.jq
 
       - name: Test merge command
         run: bash .github/scripts/test-renovate-merge.sh
@@ -50,6 +55,9 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/nix-build.yaml
+    with:
+      locks_only: ${{ needs.changes.outputs.nix_locks_only == 'true' }}
+      flake_lock: ${{ needs.changes.outputs.flake_lock == 'true' }}
 
   nvim:
     needs: changes

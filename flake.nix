@@ -198,9 +198,10 @@
 
       formatter = forAllSystems (system: perSystem.${system}.treefmtEval.config.build.wrapper);
 
-      checks.${targetSystem} =
+      checks = forAllSystems (
+        system:
         let
-          inherit (perSystem.${targetSystem}) pkgs treefmtEval;
+          inherit (perSystem.${system}) pkgs treefmtEval;
         in
         {
           formatting = treefmtEval.config.build.check self;
@@ -278,10 +279,11 @@
                 nativeBuildInputs = [ pkgs.actionlint ];
               }
               ''
-                actionlint ${self}/.github/workflows/*.yaml
+                actionlint -config-file ${self}/.github/actionlint.yaml ${self}/.github/workflows/*.yaml
                 touch "$out"
               '';
-        };
+        }
+      );
 
       devShells = forAllSystems (
         system:
