@@ -1,6 +1,6 @@
 core:
   trash:
-    strategy: legacy
+    strategy: auto
     gomi_dir: ~/.gomi
     home_fallback: true
     forbidden_paths:

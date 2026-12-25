@@ -1,14 +1,17 @@
 # fzfのデフォルトオプション設定
 set -gx FZF_DEFAULT_COMMAND "fd --hidden --strip-cwd-prefix --exclude .git"
+# 候補を移動するたびに fish の設定を読み込まないよう、プレビューは sh で動かす
 set -gx FZF_DEFAULT_OPTS "
   --height=40%
+  --with-shell='sh -c'
   --preview '
-    set -l preview_path (string replace --regex '^~/' \"\$HOME/\" {})
-    if test -d \"\$preview_path\"
-      eza -a --tree --level=1 --icons --group-directories-first --color=always --ignore-glob=.DS_Store,.git \"\$preview_path\"
+    p={}
+    case \"\$p\" in \"~/\"*) p=\"\$HOME/\${p#??}\" ;; esac
+    if [ -d \"\$p\" ]; then
+      eza -a --tree --level=1 --icons --group-directories-first --color=always --ignore-glob=.DS_Store,.git \"\$p\"
     else
-      bat --style=numbers --color=always --line-range :500 \"\$preview_path\"
-    end
+      bat --style=numbers --color=always --line-range :500 \"\$p\"
+    fi
   '
 	--color=fg:#e5e9f0,bg:-1,hl:#81a1c1
   --color=fg+:#e5e9f0,bg+:-1,hl+:#81a1c1
