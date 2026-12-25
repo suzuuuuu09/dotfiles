@@ -1,5 +1,4 @@
 if not set -q __fish_os
-    # Linux では uname を起動せず、同じ値を持つファイルを読む
     if test -r /proc/sys/kernel/ostype
         read -g __fish_os </proc/sys/kernel/ostype
     else
