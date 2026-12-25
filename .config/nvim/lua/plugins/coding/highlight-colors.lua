@@ -13,6 +13,7 @@ return {
 		enable_ansi = true,
 		enable_var_usage = true,
 		enable_tailwind = true,
+		exclude_filetypes = { "bigfile" },
 	},
 	keys = {
 		{ "<leader>Ct", "<CMD>HighlightColors Toggle<CR>", desc = "Toggle highlight colors" },
