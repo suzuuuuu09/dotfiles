@@ -1,14 +1,14 @@
-function __fish_prompt_has_marker --description 'Check whether the current directory matches a prompt marker.'
-    set -l entries *
+function __fish_prompt_has_marker --description 'Check whether the current directory contains one of these paths.'
+    for marker in $argv
+        test -e "$marker"; and return 0
+    end
 
-    for pattern in $argv
-        if string match --quiet --regex '[*?\[]' -- "$pattern"
-            if string match --quiet -- "$pattern" $entries
-                return 0
-            end
-        else if test -e "$pattern"
-            return 0
-        end
+    return 1
+end
+
+function __fish_prompt_has_extension --description 'Check whether the current directory contains a file with one of these extensions.'
+    for extension in $argv
+        contains -- "$extension" $__fish_prompt_context_extensions; and return 0
     end
 
     return 1
@@ -205,11 +205,14 @@ function __fish_prompt_refresh_context --description 'Refresh prompt data that c
     set -g __fish_prompt_context_language_types
     set -g __fish_prompt_context_language_values
 
-    if __fish_prompt_has_marker '*.js' '*.ts' package.json .nvmrc pnpm-workspace.yaml .pnpmfile.cjs .vue
+    set -l entries *
+    set -g __fish_prompt_context_extensions (path extension -- $entries | path sort --unique)
+
+    if __fish_prompt_has_extension .js .ts; or __fish_prompt_has_marker package.json .nvmrc pnpm-workspace.yaml .pnpmfile.cjs .vue
         __fish_prompt_add_language node node --version
     end
 
-    if __fish_prompt_has_marker '*.py' '*.ipynb' pyproject.toml setup.py venv.bak
+    if __fish_prompt_has_extension .py .ipynb; or __fish_prompt_has_marker pyproject.toml setup.py venv.bak
         set -l python_version (__fish_prompt_version python --version)
         if test -n "$python_version"
             set -l virtualenv
@@ -235,36 +238,36 @@ function __fish_prompt_refresh_context --description 'Refresh prompt data that c
         __fish_prompt_add_language cf cf version
     end
 
-    if __fish_prompt_has_marker CMakeLists.txt '*.cmake'
+    if __fish_prompt_has_extension .cmake; or __fish_prompt_has_marker CMakeLists.txt
         __fish_prompt_add_language cmake cmake --version
     end
 
-    if __fish_prompt_has_marker '*.dart' pubspec.yaml pubspec.yml pubspec.lock .dart_tool
+    if __fish_prompt_has_extension .dart; or __fish_prompt_has_marker pubspec.yaml pubspec.yml pubspec.lock .dart_tool
         __fish_prompt_add_language dart dart --version
         __fish_prompt_add_language flutter flutter --version
     end
 
-    if __fish_prompt_has_marker '*.cs' '*.csx' '*.vb' '*.sln' '*.slnx' '*.slnf' '*.csproj' '*.vbproj' '*.fs' '*.fsx' '*.fsproj' global.json
+    if __fish_prompt_has_extension .cs .csx .vb .sln .slnx .slnf .csproj .vbproj .fs .fsx .fsproj; or __fish_prompt_has_marker global.json
         __fish_prompt_add_language dotnet dotnet --version
     end
 
-    if __fish_prompt_has_marker '*.go' go.mod go.sum go.work go.work.sum
+    if __fish_prompt_has_extension .go; or __fish_prompt_has_marker go.mod go.sum go.work go.work.sum
         __fish_prompt_add_language go go version
     end
 
-    if __fish_prompt_has_marker pom.xml build.gradle.kts build.sbt .java-version .deps.edn project.clj build.boot '*.java' '*.class' '*.gradle' '*.jar' '*.clj' '*.cljc'
+    if __fish_prompt_has_extension .java .class .gradle .jar .clj .cljc; or __fish_prompt_has_marker pom.xml build.gradle.kts build.sbt .java-version .deps.edn project.clj build.boot
         __fish_prompt_add_language java java -version
     end
 
-    if __fish_prompt_has_marker '*.kt' '*.kts' '*.ktm'
+    if __fish_prompt_has_extension .kt .kts .ktm
         __fish_prompt_add_language kotlin kotlin -version
     end
 
-    if __fish_prompt_has_marker '*.lua' .luacheckrc '*.rockspec'
+    if __fish_prompt_has_extension .lua .rockspec; or __fish_prompt_has_marker .luacheckrc
         __fish_prompt_add_language lua lua -v
     end
 
-    if __fish_prompt_has_marker Cargo.toml Cargo.lock '*.rs'
+    if __fish_prompt_has_extension .rs; or __fish_prompt_has_marker Cargo.toml Cargo.lock
         __fish_prompt_add_language rust rustc --version
     end
 end
