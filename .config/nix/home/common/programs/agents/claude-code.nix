@@ -10,11 +10,15 @@ let
   mkLink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
   llmAgentsPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # 応答が英語になったら日本語で書き直させる hook
-  japaneseGuard = pkgs.fetchurl {
+  japaneseGuardSrc = pkgs.fetchurl {
     url = "https://raw.githubusercontent.com/minorun365/claude-code-japanese-guard/4434ef4b65f87959a3d0fb0dd8ed584bcfe3cc1c/hooks/japanese-guard.py";
     hash = "sha256-+8K0a+2oOgH9MsPg/cfA1k5FYzw+n4HVeRa3NS5eofE=";
   };
-  japaneseGuardCommand = "${pkgs.python3}/bin/python3 ${japaneseGuard}";
+  japaneseGuard = pkgs.runCommand "japanese-guard.py" { } ''
+    patch --fuzz=0 --output=$out ${japaneseGuardSrc} ${./japanese-guard-tail-read.patch}
+  '';
+  # -P がないと、Python が起動のたびに /nix/store 全体を列挙する
+  japaneseGuardCommand = "${pkgs.python3}/bin/python3 -P ${japaneseGuard}";
   agentsBundle = config.programs.agent-skills.targetBundlePaths.agents;
 in
 {
