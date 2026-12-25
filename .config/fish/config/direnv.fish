@@ -1,6 +1,5 @@
 # Generated from direnv 2.38.2 with `direnv hook fish`.
 # Regenerate this file when the direnv package is updated.
-# __direnv_inputs is a local addition; carry it over when regenerating.
 if not functions -q __direnv_export_eval; and command -sq direnv
     function __direnv_export_eval --on-event fish_prompt
         command direnv export fish | source
@@ -30,9 +29,6 @@ if not functions -q __direnv_export_eval; and command -sq direnv
     end
 
     function __direnv_update_fish_complete_path
-        # Runs on every prompt, and checking each directory takes milliseconds in Nix shells.
-        test "$__direnv_inputs" = "$XDG_DATA_DIRS $fish_complete_path"; and return
-
         set -l desired
         for p in $fish_complete_path
             contains -- $p $__direnv_fish_complete_paths
@@ -55,6 +51,5 @@ if not functions -q __direnv_export_eval; and command -sq direnv
         if test (count $desired) -ne (count $fish_complete_path); or test "$desired" != "$fish_complete_path"
             set -g fish_complete_path $desired
         end
-        set -g __direnv_inputs "$XDG_DATA_DIRS $fish_complete_path"
     end
 end
