@@ -125,7 +125,7 @@ The encrypted `.config/nix/secrets/secrets.yaml` is tracked by Git, but its cont
 | Nix modules and flake | Formatter, Statix, deadnix, macOS build, native NixOS build, and WSL build |
 | Shell scripts and Fish | ShellCheck and Fish syntax checks |
 | Python skill scripts | Ruff |
-| Neovim | Restore from `lazy-lock.json` and headless startup |
+| Neovim | Restore from `lazy-lock.json` and headless startup on a Linux runner; macOS-specific behavior is not covered |
 | WezTerm | Load configuration on a virtual display |
 | GitHub Actions | actionlint and additional security linting |
 | Renovate | Configuration validator |
