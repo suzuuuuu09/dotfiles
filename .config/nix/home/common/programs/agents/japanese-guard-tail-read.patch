@@ -1,0 +1,39 @@
+--- a/japanese-guard.py
++++ b/japanese-guard.py
+@@ -27,6 +27,7 @@
+ """
+ 
+ import json
++import mmap
+ import os
+ import re
+ import sys
+@@ -135,13 +136,24 @@
+ 
+ 
+ def read_entries(transcript_path):
++    """最後のユーザー発言より後だけを、末尾から読む"""
+     entries = []
+-    with open(transcript_path, encoding="utf-8", errors="ignore") as f:
+-        for line in f:
++    if not os.path.getsize(transcript_path):  # 空のファイルは mmap できない
++        return entries
++    with open(transcript_path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as log:
++        end = len(log)
++        while end > 0:
++            start = log.rfind(b"\n", 0, end) + 1
+             try:
+-                entries.append(json.loads(line))
++                entry = json.loads(log[start:end].decode("utf-8", errors="ignore"))
+             except ValueError:
+-                continue
++                pass
++            else:
++                if is_user_turn(entry):
++                    break
++                entries.append(entry)
++            end = start - 1
++    entries.reverse()
+     return entries
+ 
+ 
