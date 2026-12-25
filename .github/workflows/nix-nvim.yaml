@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   check-nvim:
-    runs-on: macos-26
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -44,8 +44,8 @@ jobs:
 
       - name: Restore Neovim plugins
         run: |
-          nix shell nixpkgs#neovim nixpkgs#git -c ./scripts/nvim-restore.sh
+          nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c ./scripts/nvim-restore.sh
 
       - name: Check Neovim configuration
         run: |
-          nix shell nixpkgs#neovim nixpkgs#git -c nvim --headless '+qa'
+          nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c nvim --headless '+qa'
