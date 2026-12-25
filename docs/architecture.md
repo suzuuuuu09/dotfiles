@@ -132,6 +132,8 @@ The encrypted `.config/nix/secrets/secrets.yaml` is tracked by Git, but its cont
 
 Static checks are collected in flake checks for the current primary environment, macOS. The native NixOS and WSL configurations are built separately on a Linux runner to confirm that both Linux target environments can be reconstructed. WSL remains an auxiliary target environment, so this CI arrangement does not guarantee feature parity with macOS.
 
+A pull request that changes only lockfiles (`flake.lock`, the Agent Skills lock, or the omp plugin lock) gets a lighter check. CI evaluates the configurations, builds the packages that no cache provides, and, for `flake.lock`, runs the static checks on Linux. It uses a macOS runner only when the evaluation or an uncached package requires one. The final assembly of configuration files, where errors such as file collisions appear, runs in the full builds on `main` after the merge. Check that the full build succeeded before applying a merged update.
+
 ## Pinning and updates
 
 Nix inputs, Neovim plugins, and GitHub Actions pin their resolved versions through lockfiles or commit SHAs. Renovate proposes Nix and GitHub Actions updates and lockfile maintenance. Verified Nix dependency updates may be merged automatically, while GitHub Actions changes are reviewed by a person because they alter workflow behavior. [ADR 0015](adr/0015-pin-and-automate-dependency-updates.md) records this boundary.
