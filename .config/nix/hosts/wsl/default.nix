@@ -26,7 +26,11 @@
     ];
   };
 
-  programs.fish.enable = true;
+  programs.fish = {
+    enable = true;
+    # fenv による毎回の bash 起動を避けるため、環境初期化を fish 構文へ変換する
+    useBabelfish = true;
+  };
 
   users.users.${username}.shell = pkgs.fish;
 

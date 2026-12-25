@@ -1,4 +1,10 @@
-set -q __fish_os; or set -g __fish_os (uname)
+if not set -q __fish_os
+    if test -r /proc/sys/kernel/ostype
+        read -g __fish_os </proc/sys/kernel/ostype
+    else
+        set -g __fish_os (uname)
+    end
+end
 
 switch "$__fish_os"
     case Darwin
