@@ -1,9 +1,7 @@
 function __fish_prompt_has_marker --description 'Check whether the current directory matches a prompt marker.'
-    set -l entries *
-
     for pattern in $argv
         if string match --quiet --regex '[*?\[]' -- "$pattern"
-            if string match --quiet -- "$pattern" $entries
+            if string match --quiet -- "$pattern" $__fish_prompt_context_extensions
                 return 0
             end
         else if test -e "$pattern"
@@ -204,6 +202,10 @@ function __fish_prompt_refresh_context --description 'Refresh prompt data that c
     set -g __fish_prompt_context_aws (__fish_prompt_aws_text)
     set -g __fish_prompt_context_language_types
     set -g __fish_prompt_context_language_values
+
+    # 言語ごとに全ファイル名を照合すると、巨大なフォルダで cd が1秒近く止まる
+    set -l entries *
+    set -g __fish_prompt_context_extensions (path extension -- $entries | path sort --unique)
 
     if __fish_prompt_has_marker '*.js' '*.ts' package.json .nvmrc pnpm-workspace.yaml .pnpmfile.cjs .vue
         __fish_prompt_add_language node node --version
