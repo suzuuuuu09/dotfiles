@@ -8,7 +8,8 @@ def ci_paths:
       "^skills/registry/sources\\.lock\\.json$",
       "^agents/omp/plugins/npins/sources\\.json$",
       "^\\.github/workflows/nix-build\\.yaml$",
-      "^\\.github/actions/setup-nix/action\\.yaml$"
+      "^\\.github/actions/setup-nix/action\\.yaml$",
+      "^\\.github/scripts/prefetch-sources\\.sh$"
     ]),
     nvim: affected([
       "^\\.config/nvim/",
