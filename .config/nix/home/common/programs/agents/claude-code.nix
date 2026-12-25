@@ -14,7 +14,6 @@ let
     url = "https://raw.githubusercontent.com/minorun365/claude-code-japanese-guard/4434ef4b65f87959a3d0fb0dd8ed584bcfe3cc1c/hooks/japanese-guard.py";
     hash = "sha256-+8K0a+2oOgH9MsPg/cfA1k5FYzw+n4HVeRa3NS5eofE=";
   };
-  # 会話ログ全体を応答のたびに読むと、300MB で2秒以上待たされる
   japaneseGuard = pkgs.runCommand "japanese-guard.py" { } ''
     patch --fuzz=0 --output=$out ${japaneseGuardSrc} ${./japanese-guard-tail-read.patch}
   '';
