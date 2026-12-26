@@ -309,16 +309,16 @@
     "pins": {
       "agent-browser": {
         "branch": "main",
-        "hash": "sha256-hu1s0Kvqe+af3x5oZPZl6NcE2hSN9SlWgjQ+IuH5ZDo=",
+        "hash": "sha256-2kHREYBv02dlqwxHbBMDE82zbyKi37Q296AgF6UdsDI=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "agent-browser",
           "type": "GitHub"
         },
-        "revision": "335ab46ba904ae5f899f7024edbcd93d2464e705",
+        "revision": "e461e8e92fc8b90d1952259f52b0351045ee6594",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/agent-browser/archive/335ab46ba904ae5f899f7024edbcd93d2464e705.tar.gz"
+        "url": "https://github.com/vercel-labs/agent-browser/archive/e461e8e92fc8b90d1952259f52b0351045ee6594.tar.gz"
       },
       "anthropics": {
         "branch": "main",
@@ -450,16 +450,16 @@
       },
       "pstack": {
         "branch": "main",
-        "hash": "sha256-PRD6XLseiWjj5IHMmxhRkXVZY8tIcDAXj824rfstlKc=",
+        "hash": "sha256-OBitQ0upokUsrXP7Y2vLE5rZnMgFNwln3ylQzzc8Qq8=",
         "repository": {
           "owner": "michael-denyer",
           "repo": "pstack-claude",
           "type": "GitHub"
         },
-        "revision": "6c45794659d458f30857cb78880a4f926cda7a75",
+        "revision": "7a08148e166b5a0f1596f831bfb7aa66234489c5",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/6c45794659d458f30857cb78880a4f926cda7a75.tar.gz"
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/7a08148e166b5a0f1596f831bfb7aa66234489c5.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
