@@ -1,18 +1,18 @@
 # Code Comment Rules
 
-Do not write comments by default. If you want to write one outside the exceptions below, **the code you are writing is at fault**. Fix the code instead of compensating with a comment.
+Write no comments by default. Wanting one outside these exceptions means **the code is at fault**: fix the code.
 
-## Allowed Comments
+## Allowed
 
-- **Non-obvious behavior of external factors you cannot change**: handling required by an external library, OS, API, or protocol specification.
-- **Public API contracts**: doc comments on functions, types, and modules used from outside.
-- **Grounds for constraints that code cannot express**: links to issues, pull requests, RFCs, or specifications.
-- **License and legal headers**.
-- **Suppressions for formatters and style-only rules**: `prettier-ignore` and similar. Never suppress lint or type errors related to bug detection or type safety.
+- Non-obvious behavior of externals you cannot change: library, OS, API, protocol.
+- Doc comments for the contract of public functions, types, and modules used from outside.
+- Links to the issue, pull request, RFC, or spec behind a constraint code cannot express. Without a link, use tests instead.
+- License and legal headers.
+- Suppressions of formatter and style-only rules (`prettier-ignore`), never of lint or type errors that catch bugs.
 
-## When You Want Any Other Comment
+## Otherwise
 
-- **Explaining what the code does** → make it self-evident through naming, function extraction, or restructuring.
-- **Constraints and warnings (`IMPORTANT`, `do not remove`, etc.)** → enforce them with types, runtime checks, tests, or lint.
-- **Excusing a workaround** → fix the root cause.
-- **Section banners and old code** → split the file or delete them.
+- What the code does → naming, function extraction, restructuring.
+- Constraints and warnings (`IMPORTANT`, `do not remove`) → types, runtime checks, tests, lint.
+- Excuses for a workaround → fix the root cause.
+- Section banners and old code → split the file or delete.
