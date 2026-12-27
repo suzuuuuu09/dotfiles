@@ -1,6 +1,6 @@
 # Pin external dependencies and update them with Renovate
 
-Pin Nix inputs in `flake.lock`, Neovim plugins in `lazy-lock.json`, and GitHub Actions by commit SHA; do not unconditionally pull the latest external versions at runtime. Updating everything manually would reduce the change rate, but dependencies would be likely to remain outdated for long periods. Therefore, Renovate proposes updates to Nix and GitHub Actions and performs lockfile maintenance. All Renovate PRs, including GitHub Actions updates, are eligible for automatic merging after the required checks pass.
+Pin Nix inputs in `flake.lock`, Neovim plugins in `.config/nvim/nvimx-lock/`, and GitHub Actions by commit SHA; do not unconditionally pull the latest external versions at runtime. Updating everything manually would reduce the change rate, but dependencies would be likely to remain outdated for long periods. Therefore, Renovate proposes updates to Nix and GitHub Actions and performs lockfile maintenance. All Renovate PRs, including GitHub Actions updates, are eligible for automatic merging after the required checks pass.
 
 
 Agent Skill Sources use the official agent-skills-nix Source Registry manifests

@@ -2,7 +2,8 @@
 ---@type LazyPluginSpec
 return {
 	"keaising/im-select.nvim",
-	enabled = vim.fn.executable("macism") == 1,
+	-- enabledやcondで無効にするとLinuxで生成したnvimx-lockから漏れ、macOSで使えなくなる
+	lazy = vim.fn.executable("macism") == 0,
 	config = function()
 		require("im_select").setup({
 			default_im_select = "net.mtgto.inputmethod.macSKK.ascii",

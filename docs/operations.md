@@ -104,19 +104,24 @@ darwin-rebuild switch --flake .#suzuMac
 
 `manualCasks` remain outside automated installation, updates, and removal. Self-updating casks use their own update mechanism; a cask that cannot update itself and whose current version Homebrew cannot detect may be marked `greedy` individually in `managedCasks`.
 
-## Restoring Neovim plugins
+## Managing Neovim plugins
 
-Neovim plugin resolution is pinned in `.config/nvim/lazy-lock.json`. The CI-equivalent restoration procedure is:
+Neovim plugins are declared as lazy.nvim specs and pinned in `.config/nvim/nvimx-lock/`, which `nvimx-lock` generates. Lua changes take effect on the next start of Neovim, but adding, removing, or updating a plugin requires regenerating the lock and applying the configuration.
 
 ```bash
-nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c \
-  ./scripts/nvim-restore.sh
-
-nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c \
-  nvim --headless "+qa"
+nvimx-lock                  # after adding or removing a plugin
+nvimx-lock --update [name]  # update all plugins, or only the named ones
+git add .config/nvim
 ```
 
-The restoration script uses Lazy.nvim to restore the state in the lockfile. When updating plugins, review the changed lockfile as part of the diff. [ADR 0011](adr/0011-manage-neovim-plugins-with-lazy-nvim.md) records why plugins are restored through lazy.nvim instead of Nix.
+Untracked files are invisible to the flake, so run `git add` before applying the configuration. A spec must evaluate without its plugins installed and on every platform: do not `require` a plugin at the top of a spec file, and do not use `enabled` or `cond` for platform checks, because the plugin would be missing from the lock. [ADR 0011](adr/0011-manage-neovim-plugins-with-lazy-nvim.md) records the design.
+
+The CI-equivalent check starts Neovim headlessly and loads every plugin:
+
+```bash
+nix build --no-link -L \
+  .#nixosConfigurations.suzu.config.home-manager.users.suzu.programs.nvimx.env.check
+```
 
 ## Verification by change area
 
@@ -134,7 +139,7 @@ For a limited change, run the directly affected verification first. Add the targ
 | macOS system | `nix build --no-link .#darwinConfigurations.suzuMac.system` |
 | native NixOS | `nix build --no-link .#nixosConfigurations.suzu.config.system.build.toplevel` |
 | NixOS-WSL | `nix build --no-link .#nixosConfigurations.suzuWsl.config.system.build.toplevel` |
-| Neovim | `nvim --headless "+qa"` after restoring plugins |
+| Neovim | The `programs.nvimx.env.check` build above |
 | WezTerm | Load the configuration as in `.github/workflows/wezterm-linter.yaml` |
 | Homebrew manifest | `nix build --no-link .#darwinConfigurations.suzuMac.system` |
 | GitHub Actions | The flake's `actionlint` check |

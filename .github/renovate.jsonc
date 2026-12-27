@@ -71,6 +71,11 @@
 			"groupName": "nix flake inputs",
 			"commitMessagePrefix": "📦 deps(flake): "
 		},
+		// Neovimプラグインはnvimx-lock --updateで更新する（plugins.jsonとの整合が必要）
+		{
+			"matchFileNames": [".config/nvim/nvimx-lock/flake.nix"],
+			"enabled": false
+		},
 		{
 			"matchManagers": ["github-actions"],
 			"commitMessagePrefix": "📦 deps(actions): "

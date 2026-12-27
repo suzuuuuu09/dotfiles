@@ -4,12 +4,12 @@
 This repository stores macOS, native NixOS, and NixOS-WSL dotfiles and agent-related helpers.
 
 - `.config/nix/`: nix-darwin/NixOS and Home Manager modules, overlays, and secrets wiring.
-- `.config/nvim/`: Neovim configuration, plugins, LSP setup, snippets, and `lazy-lock.json`.
+- `.config/nvim/`: Neovim configuration, plugins, LSP setup, snippets, and the generated `nvimx-lock/`.
 - `.config/wezterm/`, `.config/fish/`, `.config/ghostty/`, `.config/yazi/`: per-app configuration.
 - `agents/`: shared agent instructions and guides, plus per-agent configuration (`omp/`, `codex/`, `t3code/`).
 - `skills/`: local agent skills and scripts, shared by Claude Code, Codex, and other agents.
 - `.github/`: CI workflows and repo automation.
-- `scripts/`: standalone helper scripts such as `scripts/nvim-restore.sh`.
+- `scripts/`: standalone helper scripts.
 
 Keep changes in the smallest relevant module and preserve the existing split between system, user, and app-specific config.
 
@@ -19,8 +19,8 @@ This repo is validated through Nix and a few config-specific checks.
 - `nix flake check`: evaluates the flake and runs available checks.
 - `nix build .#darwinConfigurations.suzuMac.system`: builds the macOS system target used by CI.
 - `nix build .#nixosConfigurations.suzu.config.system.build.toplevel`: builds the native NixOS system target used by CI.
-- `nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c ./scripts/nvim-restore.sh`: restores Neovim plugins from `lazy-lock.json`.
-- `nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c nvim --headless "+qa"`: smoke-tests Neovim startup.
+- `nvimx-lock`: regenerates `.config/nvim/nvimx-lock/` after adding or removing a Neovim plugin; `nvimx-lock --update [name...]` updates plugins.
+- `nix build .#nixosConfigurations.suzu.config.home-manager.users.suzu.programs.nvimx.env.check`: starts Neovim headlessly and loads every plugin.
 
 ## Coding Style & Naming Conventions
 - Prefer existing Nix and Lua style in the file being edited.
@@ -32,7 +32,7 @@ This repo is validated through Nix and a few config-specific checks.
 There is no dedicated unit-test suite. Verify changes with the narrowest command that exercises the touched area.
 
 - Nix changes: `nix flake check` or the relevant macOS, native NixOS, or WSL `nix build` target.
-- Neovim changes: run the headless startup check above.
+- Neovim changes: run the Neovim check above.
 - WezTerm changes: rely on the `wezterm-linter` workflow pattern when touching `.config/wezterm/**`.
 
 ## Commit & Pull Request Guidelines

@@ -12,7 +12,6 @@ local extend_js = {
 return {
 	"L3MON4D3/LuaSnip",
 	event = { "InsertEnter", "CmdlineEnter" },
-	build = "make install_jsregexp",
 	version = "v2.*",
 	config = function()
 		local ls = require("luasnip")

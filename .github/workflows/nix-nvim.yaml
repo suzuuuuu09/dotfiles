@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - ".config/nvim/**"
-      - "scripts/nvim-restore.sh"
+      - ".config/nix/home/common/programs/neovim/**"
       - "flake.lock"
       - "flake.nix"
       - ".github/workflows/nix-nvim.yaml"
@@ -37,15 +37,7 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           skipPush: "true"
 
-      - name: Link Neovim config
-        run: |
-          mkdir -p ~/.config
-          ln -s "$PWD/.config/nvim" ~/.config/nvim
-
-      - name: Restore Neovim plugins
-        run: |
-          nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c ./scripts/nvim-restore.sh
-
       - name: Check Neovim configuration
         run: |
-          nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c nvim --headless '+qa'
+          nix build --show-trace --no-link -L \
+            .#nixosConfigurations.suzu.config.home-manager.users.suzu.programs.nvimx.env.check

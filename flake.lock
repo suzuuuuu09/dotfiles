@@ -20,6 +20,22 @@
         "type": "github"
       }
     },
+    "anthropic-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784744409,
+        "narHash": "sha256-XPXKd05IEiyTPlAPkowfJUal1UfRlxEHo+GgszgHQCI=",
+        "owner": "anthropics",
+        "repo": "skills",
+        "rev": "1f630fdf9259cec4a14913127dfd7c3b69ef72eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -121,6 +137,22 @@
         "owner": "nix-community",
         "ref": "master",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "lazy-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1765971162,
+        "narHash": "sha256-5A4kducPwKb5fKX4oSUFvo898P0dqfsqqLxFaXBsbQY=",
+        "owner": "folke",
+        "repo": "lazy.nvim",
+        "rev": "306a05526ada86a7b30af95c5cc81ffba93fef97",
+        "type": "github"
+      },
+      "original": {
+        "owner": "folke",
+        "repo": "lazy.nvim",
         "type": "github"
       }
     },
@@ -278,6 +310,37 @@
         "type": "github"
       }
     },
+    "nvimx": {
+      "inputs": {
+        "agent-skills": [
+          "agent-skills"
+        ],
+        "anthropic-skills": "anthropic-skills",
+        "home-manager": [
+          "home-manager"
+        ],
+        "lazy-nvim": "lazy-nvim",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792214774,
+        "narHash": "sha256-bdrSsNp8JZBHVdkPko5+Wsm4aZDCWAPCPT5jRSHGDYU=",
+        "owner": "myuron",
+        "repo": "nvimx",
+        "rev": "eab591455c19fc28cb4c9e90295b73c1003adae1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "myuron",
+        "repo": "nvimx",
+        "type": "github"
+      }
+    },
     "openbot": {
       "inputs": {
         "nixpkgs": [
@@ -332,6 +395,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_2",
+        "nvimx": "nvimx",
         "openbot": "openbot",
         "plasma-manager": "plasma-manager",
         "sops-nix": "sops-nix",

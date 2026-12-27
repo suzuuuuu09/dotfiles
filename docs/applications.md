@@ -101,11 +101,11 @@ Neovim uses macism to return macSKK to alphanumeric input when Neovim loses focu
 
 ### Neovim
 
-Neovim is the primary editor and is assigned to `EDITOR`, `GIT_EDITOR`, and `VISUAL`. Its configuration is split into `config`, `plugins`, `after`, and snippets, and features load lazily. Plugin resolution is pinned in [`lazy-lock.json`](../.config/nvim/lazy-lock.json), with automatic update checks disabled at startup. [ADR 0011](adr/0011-manage-neovim-plugins-with-lazy-nvim.md) records why plugins are not integrated into Nix packages.
+Neovim is the primary editor and is assigned to `EDITOR`, `GIT_EDITOR`, and `VISUAL`. Its configuration is split into `config`, `plugins`, `after`, and snippets, and features load lazily. Plugin resolution is pinned in [`nvimx-lock/`](../.config/nvim/nvimx-lock/); nvimx builds the plugins with Nix and lazy.nvim loads them. [ADR 0011](adr/0011-manage-neovim-plugins-with-lazy-nvim.md) records this split.
 
 The mapleader is Space and maplocalleader is `,`. `Ctrl-h/j/k/l` moves windows; deletions and changes use the black-hole register. `x` operations cut to the system clipboard without polluting the register used by normal deletion. Fish is Neovim's external shell, and an autocmd returns macSKK to alphanumeric input.
 
-LSP and development tools are split across layers. Nix supplies Neovim's LSP servers, formatters, linters, DAP adapters, shared CLI tools, and runtimes on macOS and WSL; lazy.nvim manages Neovim plugins; Lua configures and enables LSPs; and Conform formats on save with LSP formatting as a fallback. nvim-lint provides `cpplint` diagnostics for C/C++. [ADR 0012](adr/0012-separate-neovim-tool-responsibilities.md) records this boundary. Copilot and Sidekick are configured as Neovim AI features, but their use is selected per task.
+LSP and development tools are split across layers. Nix supplies Neovim's LSP servers, formatters, linters, DAP adapters, shared CLI tools, and runtimes on macOS and WSL; nvimx builds Neovim plugins and lazy.nvim loads them; Lua configures and enables LSPs; and Conform formats on save with LSP formatting as a fallback. nvim-lint provides `cpplint` diagnostics for C/C++. [ADR 0012](adr/0012-separate-neovim-tool-responsibilities.md) records this boundary. Copilot and Sidekick are configured as Neovim AI features, but their use is selected per task.
 
 ### VS Code
 

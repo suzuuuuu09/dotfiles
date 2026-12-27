@@ -125,7 +125,7 @@ The encrypted `.config/nix/secrets/secrets.yaml` is tracked by Git, but its cont
 | Nix modules and flake | Formatter, Statix, deadnix, macOS build, native NixOS build, and WSL build |
 | Shell scripts and Fish | ShellCheck and Fish syntax checks |
 | Python skill scripts | Ruff |
-| Neovim | Restore from `lazy-lock.json` and headless startup on a Linux runner; macOS-specific behavior is not covered |
+| Neovim | Build plugins from `nvimx-lock/` and load all of them in a headless startup on a Linux runner; macOS-specific behavior is not covered |
 | WezTerm | Load configuration on a virtual display |
 | GitHub Actions | actionlint and additional security linting |
 | Renovate | Configuration validator |
@@ -151,7 +151,7 @@ Nix inputs, Neovim plugins, and GitHub Actions pin their resolved versions throu
 - [ADR 0008: Share Vim-style navigation across applications](adr/0008-share-vim-style-navigation-across-apps.md)
 - [ADR 0009: Keep dotfiles specific to the personal environment](adr/0009-keep-dotfiles-specific-to-personal-environment.md)
 - [ADR 0010: Share Home Manager configuration across macOS and WSL](adr/0010-share-home-manager-configuration-across-macos-and-wsl.md)
-- [ADR 0011: Manage Neovim plugins with lazy.nvim](adr/0011-manage-neovim-plugins-with-lazy-nvim.md)
+- [ADR 0011: Load Neovim plugins with lazy.nvim and build them with nvimx](adr/0011-manage-neovim-plugins-with-lazy-nvim.md)
 - [ADR 0012: Separate Neovim development-tool responsibilities](adr/0012-separate-neovim-tool-responsibilities.md)
 - [ADR 0013: Override Home Manager LaunchAgent activation](adr/0013-override-home-manager-launchagent-activation.md)
 - [ADR 0014: Publish Nix GUI applications as macOS aliases](adr/0014-publish-nix-apps-as-macos-aliases.md)

@@ -33,7 +33,7 @@ nix-darwinとHome Managerを中心に、アプリ設定、開発ツール、Code
 - `.config/{fish,nvim,wezterm,...}/`: 各アプリの設定
 - `agents/`: エージェント共通の指示とガイド、各エージェントの設定（`omp/`、`codex/`、`t3code/`）
 - `skills/`: ローカルのエージェントスキル
-- `scripts/`: Neovimプラグイン復元などの補助スクリプト
+- `scripts/`: 補助スクリプト
 - `.github/`: CI、Renovate、共通Action
 
 Home Managerのdotfilesリンクは、チェックアウト先を `~/dotfiles` として作成します。
@@ -83,12 +83,9 @@ nix build --no-link .#darwinConfigurations.suzuMac.system
 # ネイティブ NixOS のシステム構成
 nix build --no-link .#nixosConfigurations.suzu.config.system.build.toplevel
 
-# Neovimプラグインの復元と起動確認
-nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c \
-  ./scripts/nvim-restore.sh
-nix shell --inputs-from . nixpkgs#neovim nixpkgs#git -c \
-  nvim --headless "+qa"
-
+# Neovimの全プラグインを読み込む起動確認
+nix build --no-link -L \
+  .#nixosConfigurations.suzu.config.home-manager.users.suzu.programs.nvimx.env.check
 ```
 
 ### Git フック（hk）
@@ -116,7 +113,7 @@ CIでは、Nix構成、Neovim、WezTerm、Renovate設定、GitHub Actionsを個�
 
 ## 再現性に関する注意
 
-- Nix依存は `flake.lock`、Neovimプラグインは `.config/nvim/lazy-lock.json` で固定しています。
+- Nix依存は `flake.lock`、Neovimプラグインは `.config/nvim/nvimx-lock/` で固定しています。追加・削除後は `nvimx-lock`、更新は `nvimx-lock --update [名前...]` を実行し、差分を `git add` してから構成を適用します。
 - Homebrew cask、WezTermプラグインなど、一部は実行時に外部配布元へアクセスします。
 - Homebrewのmanagedなformula、cask、Mac App StoreアプリはmacOS構成の適用時に更新されます。
 

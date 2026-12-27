@@ -19,7 +19,7 @@ def ci_paths:
     flake_lock: affected(["^flake\\.lock$"]),
     nvim: affected([
       "^\\.config/nvim/",
-      "^scripts/nvim-restore\\.sh$",
+      "^\\.config/nix/home/common/programs/neovim/",
       "^flake\\.(lock|nix)$",
       "^\\.github/workflows/nix-nvim\\.yaml$",
       "^\\.github/actions/setup-nix/action\\.yaml$"

@@ -72,6 +72,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nvimx = {
+      url = "github:myuron/nvimx";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills.follows = "agent-skills";
+      };
+    };
+
     # +----------------------------------------------------------+
     # | Agent Skills                                             |
     # +----------------------------------------------------------+
@@ -163,6 +173,7 @@
       homeSharedModules = [
         inputs.sops-nix.homeManagerModules.sops
         inputs.nix-index-database.homeModules.nix-index
+        inputs.nvimx.homeModules.nvimx
       ];
 
       wslHomeConfiguration = home-manager.lib.homeManagerConfiguration {

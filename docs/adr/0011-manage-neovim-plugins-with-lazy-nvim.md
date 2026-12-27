@@ -1,3 +1,7 @@
-# Manage Neovim plugins with lazy.nvim
+# Load Neovim plugins with lazy.nvim and build them with nvimx
 
-Install Neovim itself and foundational CLI tools with Nix; load Neovim plugins with lazy.nvim and pin their resolution in `lazy-lock.json`. Managing plugins as Nix packages would keep them inside Nix evaluation, but would disconnect them from Neovim's lazy-loading and update workflow, so that approach is not adopted. CI restores plugins from the lockfile and starts Neovim headlessly to confirm that the out-of-store distribution path is reproducible.
+Declare Neovim plugins as lazy.nvim specs, and use [nvimx](https://github.com/myuron/nvimx) to pin them in `.config/nvim/nvimx-lock/` and build them with Nix. lazy.nvim still handles lazy loading at runtime, but no longer clones or updates plugins.
+
+This supersedes the earlier decision to pin plugins in `lazy-lock.json` and keep them out of Nix. That decision assumed that managing plugins as Nix packages would disconnect them from lazy loading and the update workflow. nvimx evaluates the existing specs, so lazy loading is unchanged and updates remain a single command.
+
+The Lua configuration stays an out-of-store symlink ([ADR 0001](0001-use-out-of-store-symlinks.md)), so `programs.nvimx.manageConfig` is disabled. Changing the set of plugins or their versions requires applying the Nix configuration. Renovate does not update `nvimx-lock/`, because its `flake.lock` must stay consistent with `plugins.json`. CI loads every plugin in a headless Neovim built from the lock.
