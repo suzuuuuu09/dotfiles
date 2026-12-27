@@ -18,7 +18,8 @@ let
     nixd
     nixfmt
     prettier
-    python3Packages.debugpy
+    # https://github.com/NixOS/nixpkgs/pull/567008
+    (python3Packages.debugpy.override { inherit (llvmPackages_22) lldb; })
     ruff
     rustfmt
     stylua
