@@ -142,7 +142,7 @@
       flake = false;
     };
     nui-nvim = {
-      url = "github:MunifTanjim/nui.nvim/10fc361835c856ba4233ef5ea135b919bf3dce97";
+      url = "github:MunifTanjim/nui.nvim/a2ef3bb6d871dc920af900fd653b8338f3339920";
       flake = false;
     };
     nvim-autopairs = {
@@ -170,7 +170,7 @@
       flake = false;
     };
     nvim-lspconfig = {
-      url = "github:neovim/nvim-lspconfig/f8af3741eff36b4034edcf7f624e461ce3e0d055";
+      url = "github:neovim/nvim-lspconfig/d74c816c4917a3b752adb68b24f82c3900088705";
       flake = false;
     };
     nvim-nio = {

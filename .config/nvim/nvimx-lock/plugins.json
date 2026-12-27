@@ -651,7 +651,7 @@
       "dependencies": [],
       "inputName": "nui-nvim",
       "pin": null,
-      "resolvedRef": "10fc361835c856ba4233ef5ea135b919bf3dce97",
+      "resolvedRef": "a2ef3bb6d871dc920af900fd653b8338f3339920",
       "source": {
         "owner": "MunifTanjim",
         "repo": "nui.nvim",
@@ -780,7 +780,7 @@
       "dependencies": [],
       "inputName": "nvim-lspconfig",
       "pin": null,
-      "resolvedRef": "f8af3741eff36b4034edcf7f624e461ce3e0d055",
+      "resolvedRef": "d74c816c4917a3b752adb68b24f82c3900088705",
       "source": {
         "owner": "neovim",
         "repo": "nvim-lspconfig",
