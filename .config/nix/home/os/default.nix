@@ -3,6 +3,7 @@
     ./packages.nix
     ./programs
     ./onepassword.nix
+    ./work-repo-git-backup.nix
   ];
 
   home = {
