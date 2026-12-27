@@ -29,7 +29,7 @@ Include the optional scope only when useful. Start the subject with a lowercase 
 - `perf` ⚡️ Improve performance.
 - `test` ✅ Add or change tests.
 - `chore` 🔧 Change configuration or development tooling.
-- `revert` ⏪ Revert an earlier commit.
+- `revert` ⏪️ Revert an earlier commit.
 - `deps` 📦 Add or update dependencies.
 
 ### Body
