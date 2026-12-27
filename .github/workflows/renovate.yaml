@@ -53,7 +53,7 @@ jobs:
         env:
           RENOVATE_TOKEN: ${{ steps.app-token.outputs.token }}
           RENOVATE_BINARY_SOURCE: global
-          RENOVATE_ALLOWED_COMMANDS: '["^bash scripts/renovate-agent-sources[.]sh$"]'
+          RENOVATE_ALLOWED_COMMANDS: '["^bash scripts/renovate-(agent-sources|nvim-plugins)[.]sh$"]'
           LOG_LEVEL: debug
           RENOVATE_REPOSITORIES: 'suzuuuuu09/dotfiles'
           NODE_OPTIONS: '--max-old-space-size=4096'

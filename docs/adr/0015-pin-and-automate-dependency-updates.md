@@ -1,6 +1,6 @@
 # Pin external dependencies and update them with Renovate
 
-Pin Nix inputs in `flake.lock`, Neovim plugins in `.config/nvim/nvimx-lock/`, and GitHub Actions by commit SHA; do not unconditionally pull the latest external versions at runtime. Updating everything manually would reduce the change rate, but dependencies would be likely to remain outdated for long periods. Therefore, Renovate proposes updates to Nix and GitHub Actions and performs lockfile maintenance. All Renovate PRs, including GitHub Actions updates, are eligible for automatic merging after the required checks pass.
+Pin Nix inputs in `flake.lock`, Neovim plugins in `.config/nvim/nvimx-lock/`, and GitHub Actions by commit SHA; do not unconditionally pull the latest external versions at runtime. Updating everything manually would reduce the change rate, but dependencies would be likely to remain outdated for long periods. Therefore, Renovate proposes updates to Nix, Neovim plugins, and GitHub Actions and performs lockfile maintenance. All Renovate PRs, including GitHub Actions updates, are eligible for automatic merging after the required checks pass.
 
 
 Agent Skill Sources use the official agent-skills-nix Source Registry manifests
@@ -17,10 +17,16 @@ PR. A post-upgrade script runs the official `npins update --partial` to refresh
 URLs and hashes for the exact revisions Renovate selected; it never advances
 branches itself. Only the two source locks are included in the generated changes.
 
+Neovim plugins use the same mechanism. A third JSONata manager reads
+`.config/nvim/nvimx-lock/plugins.json`, and a post-upgrade script runs
+`nvimx-lock` to regenerate the lock for the selected commits. Plugins with a
+`version` range are excluded because tracking the default branch would leave the
+range. The Nix manager ignores `nvimx-lock/flake.nix`, which is generated.
+
 The existing daily Renovate workflow runs Renovate, npins, and jq in one Nix shell
 from the repository's pinned nixpkgs. This avoids a separate Docker environment
-for post-upgrade tools. The self-hosted command allowlist permits only the source
-lock refresh script. No additional GitHub App or secrets are needed.
+for post-upgrade tools. The self-hosted command allowlist permits only the
+lock refresh scripts. No additional GitHub App or secrets are needed.
 
 Renovate only creates and rebases PRs (`automerge = false`). A separate
 `renovate-merge.yaml` workflow enables GitHub auto-merge for same-repository PRs

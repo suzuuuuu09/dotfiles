@@ -22,6 +22,8 @@ def check($files; $expected):
   check([".github/renovate.jsonc"]; ["renovate"]),
   check(["scripts/test_renovate_agent_sources.py"]; ["renovate"]),
   check(["scripts/renovate-agent-sources.sh"]; ["renovate"]),
+  check(["scripts/test_renovate_nvim_plugins.py"]; ["renovate"]),
+  check(["scripts/renovate-nvim-plugins.sh"]; ["renovate"]),
   check([".github/workflows/nix-build.yaml"]; ["nix", "actions"]),
   check([".github/scripts/prefetch-sources.sh"]; ["nix"]),
   check([".github/scripts/uncached-packages.sh"]; ["nix"]),

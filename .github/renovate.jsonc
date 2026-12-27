@@ -45,6 +45,18 @@
 			"matchStrings": [
 				"$each(pins, function($pin, $name) { $pin.frozen ? undefined : {\"depName\": $name, \"packageName\": ($pin.repository.type = \"GitHub\" ? \"https://github.com/\" & $pin.repository.owner & \"/\" & $pin.repository.repo : $pin.repository.url), \"currentValue\": $pin.branch, \"currentDigest\": $pin.revision, \"datasource\": \"git-refs\"} })"
 			]
+		},
+		// versionを指定したプラグインは、範囲外のコミットへ進まないよう対象にしない
+		// currentValueを省くと、git-refsはデフォルトブランチの最新を返す（"HEAD"は解決できない）
+		{
+			"customType": "jsonata",
+			"fileFormat": "json",
+			"managerFilePatterns": [
+				"/^\\.config/nvim/nvimx-lock/plugins\\.json$/"
+			],
+			"matchStrings": [
+				"$each(plugins, function($plugin, $name) { $plugin.resolvedRef != null and $plugin.version = null and $plugin.tag = null and $plugin.commit = null and $plugin.source.type = \"github\" ? {\"depName\": $name, \"packageName\": \"https://github.com/\" & $plugin.source.owner & \"/\" & $plugin.source.repo, \"currentValue\": $plugin.branch = null ? undefined : $plugin.branch, \"currentDigest\": $plugin.resolvedRef, \"datasource\": \"git-refs\"} : undefined })"
+			]
 		}
 	],
 	"packageRules": [
@@ -56,6 +68,17 @@
 			"postUpgradeTasks": {
 				"commands": ["bash scripts/renovate-agent-sources.sh"],
 				"fileFilters": ["skills/registry/sources.lock.json", "agents/omp/plugins/npins/sources.json"],
+				"executionMode": "branch"
+			}
+		},
+		{
+			"matchManagers": ["custom.jsonata"],
+			"matchFileNames": [".config/nvim/nvimx-lock/plugins.json"],
+			"groupName": "neovim plugins",
+			"commitMessagePrefix": "📦 deps(nvim): ",
+			"postUpgradeTasks": {
+				"commands": ["bash scripts/renovate-nvim-plugins.sh"],
+				"fileFilters": [".config/nvim/nvimx-lock/**"],
 				"executionMode": "branch"
 			}
 		},
@@ -71,7 +94,7 @@
 			"groupName": "nix flake inputs",
 			"commitMessagePrefix": "📦 deps(flake): "
 		},
-		// Neovimプラグインはnvimx-lock --updateで更新する（plugins.jsonとの整合が必要）
+		// plugins.jsonから生成されるため、単独では更新しない
 		{
 			"matchFileNames": [".config/nvim/nvimx-lock/flake.nix"],
 			"enabled": false

@@ -113,7 +113,7 @@ CIでは、Nix構成、Neovim、WezTerm、Renovate設定、GitHub Actionsを個�
 
 ## 再現性に関する注意
 
-- Nix依存は `flake.lock`、Neovimプラグインは `.config/nvim/nvimx-lock/` で固定しています。追加・削除後は `nvimx-lock`、更新は `nvimx-lock --update [名前...]` を実行し、差分を `git add` してから構成を適用します。
+- Nix依存は `flake.lock`、Neovimプラグインは `.config/nvim/nvimx-lock/` で固定しています。更新はRenovateがPRにまとめます。追加・削除後は `nvimx-lock` を実行し、差分を `git add` してから構成を適用します。
 - Homebrew cask、WezTermプラグインなど、一部は実行時に外部配布元へアクセスします。
 - Homebrewのmanagedなformula、cask、Mac App StoreアプリはmacOS構成の適用時に更新されます。
 

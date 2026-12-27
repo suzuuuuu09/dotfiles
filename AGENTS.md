@@ -19,7 +19,7 @@ This repo is validated through Nix and a few config-specific checks.
 - `nix flake check`: evaluates the flake and runs available checks.
 - `nix build .#darwinConfigurations.suzuMac.system`: builds the macOS system target used by CI.
 - `nix build .#nixosConfigurations.suzu.config.system.build.toplevel`: builds the native NixOS system target used by CI.
-- `nvimx-lock`: regenerates `.config/nvim/nvimx-lock/` after adding or removing a Neovim plugin; `nvimx-lock --update [name...]` updates plugins.
+- `nvimx-lock`: regenerates `.config/nvim/nvimx-lock/` after adding or removing a Neovim plugin. Renovate updates existing plugins.
 - `nix build .#nixosConfigurations.suzu.config.home-manager.users.suzu.programs.nvimx.env.check`: starts Neovim headlessly and loads every plugin.
 
 ## Coding Style & Naming Conventions

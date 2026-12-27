@@ -109,10 +109,17 @@ darwin-rebuild switch --flake .#suzuMac
 Neovim plugins are declared as lazy.nvim specs and pinned in `.config/nvim/nvimx-lock/`, which `nvimx-lock` generates. Lua changes take effect on the next start of Neovim, but adding, removing, or updating a plugin requires regenerating the lock and applying the configuration.
 
 ```bash
-nvimx-lock                  # after adding or removing a plugin
-nvimx-lock --update [name]  # update all plugins, or only the named ones
+nvimx-lock
 git add .config/nvim
 ```
+
+Renovate groups plugin updates into one PR. It selects commits in `plugins.json`, and `scripts/renovate-nvim-plugins.sh` regenerates the rest of the lock. Plugins with a `version` range and lazy.nvim itself are excluded, so update them by name:
+
+```bash
+nvimx-lock --update lazy.nvim blink.cmp
+```
+
+Do not run `nvimx-lock --update` without names: it clears the commits Renovate tracks. If that happens, run `scripts/renovate-nvim-plugins.sh` to record them again.
 
 Untracked files are invisible to the flake, so run `git add` before applying the configuration. A spec must evaluate without its plugins installed and on every platform: do not `require` a plugin at the top of a spec file, and do not use `enabled` or `cond` for platform checks, because the plugin would be missing from the lock. [ADR 0011](adr/0011-manage-neovim-plugins-with-lazy-nvim.md) records the design.
 

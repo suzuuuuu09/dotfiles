@@ -11,6 +11,8 @@ on:
       - .github/actions/setup-nix/action.yaml
       - scripts/renovate-agent-sources.sh
       - scripts/test_renovate_agent_sources.py
+      - scripts/renovate-nvim-plugins.sh
+      - scripts/test_renovate_nvim_plugins.py
   workflow_call:
 
 concurrency:
@@ -41,4 +43,6 @@ jobs:
         with:
           skipPush: 'true'
       - name: Test source lock refresh
-        run: nix shell --inputs-from . nixpkgs#python3 nixpkgs#jq -c python3 scripts/test_renovate_agent_sources.py
+        run: |
+          nix shell --inputs-from . nixpkgs#python3 nixpkgs#jq -c python3 scripts/test_renovate_agent_sources.py
+          nix shell --inputs-from . nixpkgs#python3 nixpkgs#jq -c python3 scripts/test_renovate_nvim_plugins.py

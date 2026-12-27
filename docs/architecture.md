@@ -136,7 +136,7 @@ A pull request that changes only lockfiles (`flake.lock`, the Agent Skills lock,
 
 ## Pinning and updates
 
-Nix inputs, Neovim plugins, and GitHub Actions pin their resolved versions through lockfiles or commit SHAs. Renovate proposes Nix and GitHub Actions updates and lockfile maintenance. Verified Nix dependency updates may be merged automatically, while GitHub Actions changes are reviewed by a person because they alter workflow behavior. [ADR 0015](adr/0015-pin-and-automate-dependency-updates.md) records this boundary.
+Nix inputs, Neovim plugins, and GitHub Actions pin their resolved versions through lockfiles or commit SHAs. Renovate proposes Nix, Neovim plugin, and GitHub Actions updates and lockfile maintenance. Verified Nix dependency updates may be merged automatically, while GitHub Actions changes are reviewed by a person because they alter workflow behavior. [ADR 0015](adr/0015-pin-and-automate-dependency-updates.md) records this boundary.
 
 ## Design decisions
 

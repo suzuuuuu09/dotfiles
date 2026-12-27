@@ -33,7 +33,7 @@ def ci_paths:
       "^\\.github/renovate\\.jsonc$",
       "^\\.github/workflows/(renovate|renovate-config-validator)\\.yaml$",
       "^\\.github/actions/setup-nix/action\\.yaml$",
-      "^scripts/(renovate-agent-sources\\.sh|test_renovate_agent_sources\\.py)$"
+      "^scripts/(renovate-(agent-sources|nvim-plugins)\\.sh|test_renovate_(agent_sources|nvim_plugins)\\.py)$"
     ]),
     actions: affected([
       "^\\.github/(workflows|actions)/",
