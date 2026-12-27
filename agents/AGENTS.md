@@ -19,7 +19,7 @@ Repository defaults; the current request and closer project instructions take pr
 - Code expresses **How**: make the implementation understandable through names, structure, and control flow.
 - Tests express **What**: describe observable behavior and expected results rather than mirroring implementation steps.
 - Commit messages explain **Why**: state the reason for the change.
-- Code comments explain **Why not**: record non-obvious constraints or reasons an apparent alternative was rejected, when needed.
+- Code comments are not written by default: fix the code instead. The Code comments guide lists the only exceptions.
 
 ### Code Style
 
@@ -36,6 +36,7 @@ Repository defaults; the current request and closer project instructions take pr
 Use only guides explicitly listed here or by a triggered guide, and only at their triggers; never infer, reference, or use others. List trigger and path for additions.
 
 - **Commits:** At the start of every commit workflow explicitly requested by the user, read `guide/core/git-commit.md` next to this file (`~/.claude/guide/` or `~/.codex/guide/`) once before staging or committing; apply its eligibility, boundary, and subject rules to every commit.
+- **Code comments:** Before writing or editing any code comment, including doc comments and suppressions, read `guide/core/code-comments.md` in the same location once per session; apply it to every comment you write.
 
 ## Orchestration
 
