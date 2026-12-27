@@ -278,6 +278,26 @@
         "type": "github"
       }
     },
+    "openbot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798367504,
+        "narHash": "sha256-ZZBhFsaedcg8BXg+lkLf2B2ax1ftixSuk8lWbUqmfiM=",
+        "owner": "openbot-hub",
+        "repo": "openbot",
+        "rev": "1f5d6f21083afe450535357c384eac4db5bccccb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "openbot-hub",
+        "repo": "openbot",
+        "type": "github"
+      }
+    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -312,6 +332,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_2",
+        "openbot": "openbot",
         "plasma-manager": "plasma-manager",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix"

@@ -67,6 +67,11 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    openbot = {
+      url = "github:openbot-hub/openbot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # +----------------------------------------------------------+
     # | Agent Skills                                             |
     # +----------------------------------------------------------+
