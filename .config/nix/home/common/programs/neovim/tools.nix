@@ -38,7 +38,6 @@ in
     withPython3 = false;
     withRuby = false;
 
-    # ~/.config/nvimはdotfiles.nixのout-of-storeリンクのまま使う
     manageConfig = false;
     configDir = ../../../../../nvim;
     lockDir = ../../../../../nvim/nvimx-lock;
