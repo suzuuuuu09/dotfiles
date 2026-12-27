@@ -10,6 +10,7 @@ let
     clang-tools
     cpplint
     fish-lsp
+    git
     imagemagick
     jdt-language-server
     kulala-fmt
@@ -57,12 +58,6 @@ in
       "PATH"
       ":"
       (lib.makeBinPath tools)
-    ];
-
-    # 起動時にネットワークから取得するため、サンドボックス内の起動チェックでだけ失敗する
-    check.ignoreErrors = [
-      "wakatime-cli"
-      "kulala/config/parser.lua"
     ];
   };
 }
