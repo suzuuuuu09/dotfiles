@@ -427,7 +427,7 @@
       "dependencies": [],
       "inputName": "kulala-nvim",
       "pin": null,
-      "resolvedRef": "0ed96c85dd6f43ded4735eaaa8f6fd1239bca8c0",
+      "resolvedRef": "5129023d9f8fc4c26041d6549fc8d64adb325de8",
       "source": {
         "owner": "mistweaverco",
         "repo": "kulala.nvim",
@@ -538,7 +538,7 @@
       "dependencies": [],
       "inputName": "mini-nvim",
       "pin": null,
-      "resolvedRef": "f04658187acbcb5f43adda6660ae0cb34b3a02fa",
+      "resolvedRef": "59207c81fe0f7a64a37f93c7431ede78fe04ebae",
       "source": {
         "owner": "nvim-mini",
         "repo": "mini.nvim",
@@ -556,7 +556,7 @@
       "dependencies": [],
       "inputName": "neoconf-nvim",
       "pin": null,
-      "resolvedRef": "06f66d9fc32221109d7b33fa72877839321fd594",
+      "resolvedRef": "3eb50db027fd81846e6bb966c4300d9b53ecb643",
       "source": {
         "owner": "folke",
         "repo": "neoconf.nvim",
@@ -855,7 +855,7 @@
       ],
       "inputName": "nvim-treesitter",
       "pin": null,
-      "resolvedRef": "33948e31a38c921755a24f0b9edfdce29d257482",
+      "resolvedRef": "f4f7bbdd7ad17ceb77d648b023a3017656d3cbeb",
       "source": {
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
