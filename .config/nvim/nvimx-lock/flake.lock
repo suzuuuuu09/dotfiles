@@ -207,17 +207,17 @@
     "dropbar-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797852482,
-        "narHash": "sha256-TO52sw0ue14bm1j95r2QIEkMELZ+GySl/gyvg7kwm5g=",
+        "lastModified": 1798451834,
+        "narHash": "sha256-vaDS/SJuID4nLSY7cQWH+kv7kpwH5toK09LmYPObKU4=",
         "owner": "Bekaboo",
         "repo": "dropbar.nvim",
-        "rev": "11df183526125bfd723ec8531c8dca908d898952",
+        "rev": "72807fded05b0222c8cf583802c8cf1e128e1e60",
         "type": "github"
       },
       "original": {
         "owner": "Bekaboo",
         "repo": "dropbar.nvim",
-        "rev": "11df183526125bfd723ec8531c8dca908d898952",
+        "rev": "72807fded05b0222c8cf583802c8cf1e128e1e60",
         "type": "github"
       }
     },
@@ -495,17 +495,17 @@
     "mini-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1798205397,
-        "narHash": "sha256-2/1tUmYmMz2J0dxLU9Hw7RQ/63AMxOvd4wv8armKWU0=",
+        "lastModified": 1798477844,
+        "narHash": "sha256-W79HD7fx8ICBSUtoPwlKIOQowuWY0swhQBY4mU27vCI=",
         "owner": "nvim-mini",
         "repo": "mini.nvim",
-        "rev": "017e1379c5a2670f4556de5354c2b8598976cb5e",
+        "rev": "f04658187acbcb5f43adda6660ae0cb34b3a02fa",
         "type": "github"
       },
       "original": {
         "owner": "nvim-mini",
         "repo": "mini.nvim",
-        "rev": "017e1379c5a2670f4556de5354c2b8598976cb5e",
+        "rev": "f04658187acbcb5f43adda6660ae0cb34b3a02fa",
         "type": "github"
       }
     },
@@ -716,17 +716,17 @@
     "nvim-lspconfig": {
       "flake": false,
       "locked": {
-        "lastModified": 1798399672,
-        "narHash": "sha256-zhDg0ILteToOllzS9sJ5oE2ItBcdRoB+VhmTD8Og+BQ=",
+        "lastModified": 1798501068,
+        "narHash": "sha256-sVwxr2YkYf8LwA7IfIdZfeLjSzyKucrCjO8k4Mb6t5w=",
         "owner": "neovim",
         "repo": "nvim-lspconfig",
-        "rev": "d74c816c4917a3b752adb68b24f82c3900088705",
+        "rev": "57a0b8f0d20062ba0f8bf821f02eec96c99461d9",
         "type": "github"
       },
       "original": {
         "owner": "neovim",
         "repo": "nvim-lspconfig",
-        "rev": "d74c816c4917a3b752adb68b24f82c3900088705",
+        "rev": "57a0b8f0d20062ba0f8bf821f02eec96c99461d9",
         "type": "github"
       }
     },
@@ -784,17 +784,17 @@
     "nvim-treesitter": {
       "flake": false,
       "locked": {
-        "lastModified": 1798276646,
-        "narHash": "sha256-C7GtG+dsrYH6t0KHJAdFkj1jdsBF+ukpHkz97U85p+c=",
+        "lastModified": 1798498720,
+        "narHash": "sha256-/EQd+vHmokmmFJGTPp0x3yPlD7pnWyLLtFqjFAbOMfY=",
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
-        "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
+        "rev": "33948e31a38c921755a24f0b9edfdce29d257482",
         "type": "github"
       },
       "original": {
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
-        "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
+        "rev": "33948e31a38c921755a24f0b9edfdce29d257482",
         "type": "github"
       }
     },
