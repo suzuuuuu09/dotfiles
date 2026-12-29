@@ -502,16 +502,16 @@
       },
       "vercel": {
         "branch": "main",
-        "hash": "sha256-KCy9dgiBi7Bi0sVlEYSzTZhrKg3Ign34QrLUkM1PJZs=",
+        "hash": "sha256-kI2RJonjY8l+b1KbksO0GBfDgBgx4jV6l9lz46WIMCU=",
         "repository": {
           "owner": "vercel-labs",
           "repo": "skills",
           "type": "GitHub"
         },
-        "revision": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+        "revision": "d39719a60cc463f507bec94c362b15b2bdd08a4e",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/vercel-labs/skills/archive/cf40f6eb937e8ec9212250622e95d59b276f6802.tar.gz"
+        "url": "https://github.com/vercel-labs/skills/archive/d39719a60cc463f507bec94c362b15b2bdd08a4e.tar.gz"
       }
     },
     "version": 8
