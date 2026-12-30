@@ -170,7 +170,7 @@
       flake = false;
     };
     nvim-lspconfig = {
-      url = "github:neovim/nvim-lspconfig/57a0b8f0d20062ba0f8bf821f02eec96c99461d9";
+      url = "github:neovim/nvim-lspconfig/37967137030908f63fe654affe22d71cd2abf7d1";
       flake = false;
     };
     nvim-nio = {
