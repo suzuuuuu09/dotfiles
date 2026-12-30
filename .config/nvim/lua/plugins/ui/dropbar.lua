@@ -7,7 +7,7 @@ return {
 		{
 			"g;",
 			function()
-				require("dropbar.api").pick() -- 関数内でrequireする
+				require("dropbar.api").pick()
 			end,
 			desc = "Pick symbols in winbar",
 		},
@@ -21,8 +21,6 @@ return {
 							return vim.wo.winbar ~= ""
 						end,
 						set = function()
-							-- dropbar.nvim に BreadcrumbsToggle コマンドがある、
-							-- または自作コマンドがある前提です
 							vim.cmd("BreadcrumbsToggle")
 						end,
 					})

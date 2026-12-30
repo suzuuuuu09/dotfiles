@@ -1,5 +1,4 @@
 local lsp_servers = {
-	-- "astro",
 	"bashls",
 	"biome",
 	"clangd",
@@ -16,14 +15,11 @@ local lsp_servers = {
 	"tailwindcss",
 	"typos_lsp",
 	"jdtls",
-	-- NOTE: typescript-tools.nvimを使うためコメントアウト
-	-- "ts_ls",
 }
 
 ---@module "lazy"
 ---@type LazyPluginSpec[]
 return {
-	-- LSP configuration
 	{
 		"neovim/nvim-lspconfig",
 		event = { "BufReadPre", "BufNewFile" },
@@ -51,7 +47,6 @@ return {
 					on_attach = custom_on_attach,
 				}
 
-				-- Neovim 0.11+ の方式で設定を登録
 				vim.lsp.config(server, config)
 				vim.lsp.enable(server)
 			end

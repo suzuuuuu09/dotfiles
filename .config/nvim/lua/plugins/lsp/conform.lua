@@ -19,7 +19,6 @@ return {
 			typescriptreact = js_formatters,
 			astro = js_formatters,
 			python = python_formatters,
-			-- NOTE: SvelteはLSPの整形機能を使う
 			c = { "clang-format" },
 			cpp = { "clang-format" },
 			nix = nix_formatters,
@@ -31,7 +30,6 @@ return {
 				args = { "format", "--write", "--stdin-file-path", "$FILENAME" },
 			},
 			stylua = {
-				-- ここに .stylua.toml の内容を直接引数として渡す
 				prepend_args = {
 					"--column-width",
 					"120",

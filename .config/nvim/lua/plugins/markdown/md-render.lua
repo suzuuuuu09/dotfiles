@@ -2,8 +2,8 @@ return {
 	"delphinus/md-render.nvim",
 	version = "*",
 	dependencies = {
-		{ "nvim-tree/nvim-web-devicons", version = "*" }, -- optional: file type icons in code blocks
-		{ "delphinus/budoux.lua", version = "*" }, -- optional: CJK phrase-level line breaking
+		{ "nvim-tree/nvim-web-devicons", version = "*" },
+		{ "delphinus/budoux.lua", version = "*" },
 	},
 	keys = {
 		{ "<leader>mp", "<Plug>(md-render-preview)", desc = "Markdown preview (toggle)" },

@@ -8,9 +8,6 @@ return {
 		local c = require("nord.colors").palette
 		local icons = require("user.icons")
 
-		-- =====================================================================
-		-- 1. ユーティリティ
-		-- =====================================================================
 		local function darken(color, factor)
 			if type(color) == "string" then
 				color = tonumber(color:gsub("#", ""), 16)
@@ -21,9 +18,6 @@ return {
 			return string.format("#%02x%02x%02x", r, g, b)
 		end
 
-		-- =====================================================================
-		-- 2. ハイライト
-		-- =====================================================================
 		local normal_bg = c.polar_night.origin
 		local darker_bg = darken(normal_bg, 0.8)
 
@@ -33,11 +27,6 @@ return {
 
 		vim.opt.showtabline = 2
 
-		-- =====================================================================
-		-- 3. コンポーネント
-		-- =====================================================================
-
-		-- インデックス番号の修正: self._index が nil の場合のフォールバックを追加
 		local TablineIndex = {
 			provider = function(self)
 				local idx = self._index or 0
@@ -179,9 +168,6 @@ return {
 			return utils.get_highlight(self.is_active and "TabLineSel" or "TabLine").bg
 		end, { TablineFileNameBlock, TablineCloseButton })
 
-		-- =====================================================================
-		-- 4. 最終構成
-		-- =====================================================================
 		local BufferLine = utils.make_buflist(
 			TablineBufferBlock,
 			{ provider = "  ", hl = { fg = c.snow_storm.origin } },

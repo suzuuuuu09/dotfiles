@@ -1,12 +1,7 @@
--- すべてのLSPにキーマップを設定
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
 		local bufnr = args.buf
 		local opts = { buffer = bufnr, silent = true }
-
-		-- キーマップ
-		--[[ vim.keymap.set("n", "K", vim.lsp.buf.hover,
-			vim.tbl_extend("force", opts, { desc = "Hover document" })) ]]
 
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Go to definition" }))
 
@@ -54,18 +49,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
--- vim.lsp.enabledがtrueの場合、LSPは自動的に有効化されるため
--- このautocmdは不要（Neovim 0.11.x）
-
--- 行番号を強制的に表示
--- vim.api.nvim_create_autocmd({"VimEnter", "BufEnter"}, {
---   callback = function()
---     vim.opt.number = true
---     vim.opt.relativenumber = true
---   end,
--- })
-
--- ヤンクしたときにハイライト表示
 vim.api.nvim_create_autocmd("TextYankPost", {
 	pattern = "*",
 	group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
@@ -74,23 +57,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
---[[ -- インサートに入ったときに相対行番号を無効化
-vim.api.nvim_create_autocmd("InsertEnter", {
-	pattern = "*",
-	callback = function()
-		vim.opt.relativenumber = false
-	end,
-})
-
--- インサートを出たときに相対行番号を有効化
-vim.api.nvim_create_autocmd("InsertLeave", {
-	pattern = "*",
-	callback = function()
-		vim.opt.relativenumber = true
-	end,
-}) ]]
-
--- ターミナルにフォーカスしたときのキーバインド
 vim.api.nvim_create_autocmd("TermEnter", {
 	pattern = "*",
 	callback = function()
@@ -105,7 +71,6 @@ vim.api.nvim_create_autocmd("TermEnter", {
 	end,
 })
 
--- ファイルが外部で変更されたときに自動的に再読み込み
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
 	pattern = "*",
 	callback = function()
@@ -113,7 +78,6 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHo
 	end,
 })
 
--- コメント行の自動継続を無効にする
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
 	callback = function()
