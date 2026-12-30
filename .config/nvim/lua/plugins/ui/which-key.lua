@@ -17,9 +17,6 @@ return {
 				},
 			},
 			spec = {
-				-- ╭─────────────────────────────────────────────────────────╮
-				-- │               Fuzzy Finder (snacks.nvim)                │
-				-- ╰─────────────────────────────────────────────────────────╯
 				{ "<leader>f", group = "Find" },
 				{ "<leader>ff", icon = icons.file_icon },
 				{ "<leader>fF", icon = icons.hidden_file_icon },

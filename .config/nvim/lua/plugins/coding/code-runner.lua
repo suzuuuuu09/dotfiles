@@ -85,7 +85,6 @@ return {
 					end)
 				end,
 				cpp = function(...)
-					-- CMakeLists.txtがプロジェクトルートにあるか確認
 					local cmake_file = vim.fn.findfile("CMakeLists.txt", vim.fn.expand("%:p:h") .. ";")
 					if cmake_file ~= "" then
 						local project_dir = vim.fn.fnamemodify(cmake_file, ":p:h")
@@ -100,7 +99,6 @@ return {
 						}
 						require("code_runner.commands").run_from_fn(commands)
 					else
-						-- CMakeLists.txtがない場合はclang++で直接コンパイル
 						require("code_runner.commands").run_from_fn({
 							"cd $dir &&",
 							"clang++ $fileName -o /tmp/$fileNameWithoutExt &&",

@@ -2,7 +2,6 @@ git:
   diffRenderers:
     - colorArg: always
       command: delta --paging=never --true-color=auto --dark --syntax-theme=Nord --width=variable --navigate
-      # pager: delta --dark --paging=never
 gui:
   language: "ja"
   nerdFontsVersion: "3"
@@ -17,5 +16,4 @@ customCommands:
     key: <c-g>
     description: Commit staged changes with Claude Code (Haiku)
     output: terminal
-# 起動時のポップアップを表示しない
 disableStartupPopups: true

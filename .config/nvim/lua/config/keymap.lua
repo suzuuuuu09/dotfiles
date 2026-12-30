@@ -22,10 +22,6 @@ keyset("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 -- Clear search highlights
 keyset("n", "<Esc>", "<Cmd>nohlsearch<CR><Esc>", opts)
 
--- Exit insert mode quickly
--- better-escape.nvimを使うのでコメントアウト
--- keyset("i", "jj","<ESC>", opts)
-
 keyset("n", "<leader>n", "<CMD>tabedit<CR>", { desc = "New tab" })
 keyset("n", "<leader>w", "<CMD>write<CR>", { desc = "Save file" })
 keyset("n", "<leader>W", "<CMD>wa<CR>", { desc = "Save all files" })
@@ -33,9 +29,7 @@ keyset("n", "<leader>q", "<CMD>quit<CR>", { desc = "Quit" })
 keyset("n", "<leader>Q", "<CMD>qa!<CR>", { desc = "Quit all" })
 keyset("n", "<leader>c", "<CMD>close<CR>", { desc = "Close buffer" })
 
--- ╭─────────────────────────────────────────────────────────╮
--- │                         Buffer                          │
--- ╰─────────────────────────────────────────────────────────╯
+-- Buffer
 keyset("n", "<leader>bd", "<CMD>bdelete<CR>", { desc = "Delete buffer" })
 
 -- Select all
@@ -78,21 +72,13 @@ keyset({ "n", "v" }, "gh", "^", opts)
 keyset({ "n", "v" }, "gl", "$", opts)
 keyset({ "n", "v" }, "gm", "%", opts)
 
--- Center cursor
--- keyset("n", "n", "nzzzv", opts)
--- keyset("n", "N", "Nzzzv", opts)
--- keyset("n", "J", "mzJ`z", opts)
--- keyset("n", "<C-d>", "<C-d>zz", opts)
--- keyset("n", "<C-u>", "<C-u>zz", opts)
 keyset("n", "<C-e>", vim.diagnostic.open_float, {
 	desc = "Show line diagnostic",
 })
 
--- https://eiji.page/blog/nvim-hlslens-intro/
 keyset("n", "#", function()
 	local current_word = vim.fn.expand("<cword>")
 	vim.api.nvim_feedkeys(":%s/" .. current_word .. "//g", "n", false)
-	-- :%s/word/CURSOR/g
 	local ll = vim.api.nvim_replace_termcodes("<Left><Left>", true, true, true)
 	vim.api.nvim_feedkeys(ll, "n", false)
 	vim.opt.hlsearch = true

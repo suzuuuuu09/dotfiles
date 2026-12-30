@@ -30,7 +30,7 @@ return {
 		---@module "toggleterm"
 		---@class ToggleTermConfig
 		require("toggleterm").setup({
-			shell = vim.o.shell, -- change the default shell
+			shell = vim.o.shell,
 		})
 		local opts = { buffer = 0 }
 		local keymap = vim.keymap
@@ -42,7 +42,6 @@ return {
 		keymap.set("t", "<C-l>", [[<C-\><C-n><C-w>l]], opts)
 	end,
 	keys = function()
-		-- Open a terminal by entering its ID
 		local function open_terminal_by_id(direction, size)
 			return function()
 				vim.ui.input({ prompt = "(toggleterm.nvim) Terminal ID: " }, function(input)

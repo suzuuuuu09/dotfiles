@@ -2,7 +2,6 @@ alias ls="eza"
 alias la="eza -aF"
 alias ll="eza -lF"
 
-# 移動関係
 alias ..="cd .."
 alias ...="cd ../.."
 alias ....="cd ../../.."
@@ -26,7 +25,6 @@ alias codr="code -r"
 
 alias czm="chezmoi"
 
-# cdの後にlaを実行する
 chpwd() {
 	if [[ $(pwd) != $HOME ]]; then;
 		la

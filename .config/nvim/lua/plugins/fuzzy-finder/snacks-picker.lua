@@ -15,13 +15,12 @@ return {
 			},
 			sources = {
 				buffers = {
-					sort_lastused = false, -- true: 最後に使用した順にソート、false: バッファ番号順にソート
-					unloaded = true, -- ロードされていないバッファも表示
+					sort_lastused = false,
+					unloaded = true,
 				},
 			},
 			previewers = {
 				diff = {
-					-- deltaの背景を消させる
 					style = "terminal",
 				},
 			},
@@ -163,7 +162,6 @@ return {
 			end,
 			desc = "Find diagnostics",
 		},
-		-- GIt
 		{
 			"<leader>gs",
 			function()

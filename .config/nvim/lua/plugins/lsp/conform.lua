@@ -31,7 +31,6 @@ return {
 				args = { "format", "--write", "--stdin-file-path", "$FILENAME" },
 			},
 			stylua = {
-				-- ここに .stylua.toml の内容を直接引数として渡す
 				prepend_args = {
 					"--column-width",
 					"120",

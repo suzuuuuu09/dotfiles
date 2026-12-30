@@ -6,10 +6,10 @@ return {
 		modes = {
 			lsp = {
 				win = {
-					type = "split", -- split window
-					relative = "win", -- relative to current window
-					position = "right", -- right side
-					size = 0.3, -- 30% of the window
+					type = "split",
+					relative = "win",
+					position = "right",
+					size = 0.3,
 				},
 			},
 		},

@@ -16,8 +16,6 @@ return {
 		settings = {
 			expose_as_code_action = "all",
 			tsserver_max_memory = "auto",
-			-- NOTE: tsserver_pathをnilに設定すると、プロジェクトのローカルtsserverが優先される
-			-- tsserver_path = nil,
 			tsserver_file_preferences = {
 				includeInlayParameterNameHints = "all",
 				includeInlayVariableTypeHints = true,

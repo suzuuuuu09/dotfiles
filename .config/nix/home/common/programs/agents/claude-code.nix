@@ -27,7 +27,6 @@ in
       claude-code
     ];
 
-    # Codex と同じガイドラインを共有する
     file = {
       ".claude/CLAUDE.md".source = mkLink "agents/AGENTS.md";
       ".claude/guide".source = mkLink "agents/guide";
@@ -65,8 +64,6 @@ in
       ' "$settings" > "$tmp" && run mv "$tmp" "$settings"
     '';
 
-    # agent-skills の claude ターゲットは ~/.claude/skills 全体を引き取り、Claude Code が
-    # 書く synced/ と衝突するので使わない。~/.agents/skills のスキルを1つずつリンクする
     # ponytail / caveman はプラグイン側が同じスキルを持つので除く
     activation.claudeCodeSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       skills="$HOME/.claude/skills"

@@ -1,10 +1,4 @@
 onboarding = false
-# herdr configuration — managed in dotfiles #   path : ~/.config/herdr/config.toml  (symlinked from this repo)
-#   apply: herdr server reload-config   (herdr の再起動は不要)
-#   defaults reference: `herdr --default-config`
-#
-# ランタイム生成物 (session.json / *.log / *.sock) は同ディレクトリに作られるが
-# dotfiles では config.toml のみを管理する。
 [ui]
 agent_panel_sort                  = "spaces"
 show_agent_labels_on_pane_borders = false

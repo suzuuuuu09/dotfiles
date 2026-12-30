@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# One-shot Nix/OpenCode dispatch for a bounded coding task.
-# No user code is committed, pushed, or deleted by this wrapper.
 set -uo pipefail
 umask 077
 

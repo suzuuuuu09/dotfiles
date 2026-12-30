@@ -1,9 +1,7 @@
--- https://github.com/monaga/dial.nvim
 return {
 	"monaqa/dial.nvim",
 	event = { "BufReadPre", "BufNewFile" },
 	keys = {
-		-- Normal mode
 		{
 			"+",
 			function()
@@ -36,7 +34,6 @@ return {
 			mode = "n",
 			desc = "Decrement number under the cursor",
 		},
-		-- Visual mode
 		{
 			"+",
 			function()

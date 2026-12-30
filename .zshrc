@@ -8,29 +8,20 @@ eval "$(/usr/libexec/path_helper)"
 
 export PATH="$HOME/.bun/bin:$PATH"
 
-# Fill the selected part of the completion list
 zstyle ':completion:*' menu select
 
-# 間違ったコマンドを補正する
 setopt correct
 
-# 同じコマンドを履歴に保存しない
 setopt hist_ignore_dups
 
 autoload -Uz colors && colors
 
-# ┌───────────────┐
-#   Path Settings 
-# └───────────────┘
+# Path Settings
 source "$ZSHDIR/path.zsh"
 
-# ┌──────────────────┐
-#   Aliases Settings 
-# └──────────────────┘
+# Aliases Settings
 source "$ZSHDIR/alias.zsh"
 
-
-### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
     print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
     command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
@@ -51,7 +42,6 @@ zinit light-mode for \
     zdharma-continuum/zinit-annex-patch-dl \
     zdharma-continuum/zinit-annex-rust
 
-### End of Zinit's installer chunk
 zinit light zsh-users/zsh-completions
 autoload -U +X compinit && compinit
 zinit light zsh-users/zsh-autosuggestions

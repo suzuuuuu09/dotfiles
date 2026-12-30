@@ -11,14 +11,11 @@
     fzf
     ripgrep
     zoxide
-    # tree
     wget
-    # tlrc # tldr
     curlie # curl の代替
     jq
     ni # @antfu/ni
     direnv
-    # hyperfine # ベンチマークツール
     gomi
     wakeonlan
 
@@ -33,13 +30,10 @@
     jujutsu
 
     # Dev tools
-    # docker
-    # docker-compose
     act # GitHub Actions をローカルで実行するツール
     ttyd
     just
     typescript # typescript-tools.nvimで必要
-    # mise
     uv # Python
     cxr
     pnpm
@@ -49,16 +43,7 @@
     comma
 
     # Surveillance tools
-    # bottom
-    # btop
     yazi
-
-    # Media tools
-    # ffmpeg
-    # NOTE: インストール時にdenoをインストールするため除外
-    # 仮にインストールするなら、homebrewでインストールすることを検討
-    # yt-dlp
-    # imagemagick
 
     # PDF Viewer
     tdf

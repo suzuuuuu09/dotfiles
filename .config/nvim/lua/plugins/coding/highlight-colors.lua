@@ -19,6 +19,3 @@ return {
 		{ "<leader>Ct", "<CMD>HighlightColors Toggle<CR>", desc = "Toggle highlight colors" },
 	},
 }
-
--- text-red-500
--- #ff41d1

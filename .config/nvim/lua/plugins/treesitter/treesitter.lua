@@ -6,7 +6,6 @@ return {
 	build = ":TSUpdate",
 	main = "nvim-treesitter.configs",
 	lazy = false,
-	-- branch = "master",
 	priority = 1000,
 	config = function()
 		require("nvim-treesitter").setup({

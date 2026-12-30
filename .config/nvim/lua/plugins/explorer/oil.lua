@@ -10,13 +10,6 @@ return {
 		view_options = {
 			show_hidden = true,
 		},
-		-- float = {
-		--   padding = 2,
-		--   max_height = 40,
-		--   max_width = 0.8,
-		--   border = "rounded",
-		--   preview_split = "right",
-		-- },
 		keymaps = {
 			["q"] = "actions.close",
 		},

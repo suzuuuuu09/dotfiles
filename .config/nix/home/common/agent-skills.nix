@@ -1,6 +1,3 @@
-# https://github.com/Kyure-A/agent-skills-nix
-# Agent Skillsを管理している
-# ~/.agents/skills (デフォルトの配置) にスキルを配置するための設定
 {
   config,
   inputs,
@@ -11,8 +8,7 @@
 let
   agentsSkillsDir = "${config.home.homeDirectory}/.agents/skills";
   agentsBundle = config.programs.agent-skills.targetBundlePaths.agents;
-  # Antigravity scans each entry in skills.json one level deep and does not
-  # expand ~, so collect every skill parent directory from the agents bundle.
+  # Antigravity scans each entry in skills.json one level deep.
   antigravitySkillsJson =
     pkgs.runCommand "antigravity-skills.json"
       {
@@ -74,30 +70,23 @@ in
   programs.agent-skills = {
     enable = true;
 
-    # スキルのソースを定義 (複数のソースを指定可能)
     sources =
       (inputs.agent-skills.lib.agent-skills.sourcesFromLock {
         manifestsDir = ../../../../skills/registry/sources;
         lockFile = ../../../../skills/registry/sources.lock.json;
       })
       // {
-        # +----------------------------------------------------------+
-        # | ローカルパスから参照                                     |
-        # +----------------------------------------------------------+
-        # 自作のスキル
         personal = {
           path = "${inputs.self}/skills";
         };
       };
 
-    # 使うスキルを指定 (sourcesのキーを参照)
     skills = {
       enableAll = [
         "personal"
       ];
 
       enable = [
-        # "engineering/code-review"
         "engineering/codebase-design"
         "engineering/diagnosing-bugs"
         "engineering/domain-modeling"
@@ -108,7 +97,6 @@ in
         "productivity/writing-for-agents"
       ];
 
-      # 外部からのスキルを使う
       explicit = {
         ponytail = {
           from = "ponytail";
@@ -306,11 +294,10 @@ in
       };
     };
 
-    # どこにスキルを配置するか
     targets = {
-      agents.enable = true; # ~/.agents/skills にスキルを配置
-      antigravity.enable = true; # ~/.gemini/config/skills にスキルを配置
-      claude.enable = true; # ~/.claude/skills にスキルを配置
+      agents.enable = true;
+      antigravity.enable = true;
+      claude.enable = true;
     };
   };
 

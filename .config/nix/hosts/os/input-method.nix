@@ -4,10 +4,8 @@
     type = "fcitx5";
 
     fcitx5 = {
-      # Use the native Wayland frontend in Plasma's Wayland session.
       waylandFrontend = true;
 
-      # ~/.config/fcitx5 の設定より NixOS 側を優先
       ignoreUserConfig = true;
 
       addons = with pkgs; [

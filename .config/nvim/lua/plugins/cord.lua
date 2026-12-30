@@ -5,10 +5,10 @@ return {
 	---@module "cord"
 	---@type CordConfig
 	opts = {
-		user_stub = false, -- Discordのユーザー名を表示するか
+		user_stub = false,
 		display = {
-			show_cursor_position = true, -- 行番号などを隠す（プライバシー配慮）
-			flavor = "accent", -- "accent" | "default" | "minimal"
+			show_cursor_position = true,
+			flavor = "accent",
 		},
 	},
 }

@@ -11,7 +11,6 @@ return {
 				require("pretty_hover").hover()
 			end,
 			desc = "Hover (Pretty Hover)",
-			-- mode = { "n", "v" },
 		},
 	},
 }

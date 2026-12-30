@@ -55,7 +55,6 @@ ui:
   preview:
     syntax_highlight: true
     colorscheme: nord
-    # directory_command: ls -GF -1 -A --color=always
     directory_command: 'command -v eza >/dev/null 2>&1 && eza --sort=.name --color=always --long --links --group --git --icons --classify --extended --all --hyperlink || ls -GF -1 -A --color=always'
   paginator_type: arabic
 history:

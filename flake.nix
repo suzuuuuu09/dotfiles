@@ -47,7 +47,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Homebrew
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     sops-nix = {
@@ -82,9 +81,6 @@
       };
     };
 
-    # +----------------------------------------------------------+
-    # | Agent Skills                                             |
-    # +----------------------------------------------------------+
     agent-skills = {
       url = "github:Kyure-A/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -104,7 +100,6 @@
       ...
     }@inputs:
     let
-      # TODO: 将来的にはArch Linuxもサポートする予定
       targetSystem = "aarch64-darwin";
       wslSystem = "x86_64-linux";
       osSystem = "x86_64-linux";
@@ -228,7 +223,6 @@
                 nativeBuildInputs = [ pkgs.statix ];
               }
               ''
-                # Keep the generated npins importer unchanged.
                 statix check --ignore '**/omp/plugins/npins/default.nix' ${self}
                 touch "$out"
               '';
@@ -365,7 +359,6 @@
                 ];
               };
 
-              # cachix pushなどのコマンドを使用可能にする
               environment.systemPackages = with pkgs; [
                 cachix
               ];

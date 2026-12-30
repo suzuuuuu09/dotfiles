@@ -16,7 +16,6 @@ return {
 				always_show = true,
 			},
 			show_source = false,
-			-- インサートモードでもエラー文を表示
 			throttle = 0,
 			show_all_diags_on_cursorline = false,
 			enable_on_insert = false,
@@ -25,7 +24,6 @@ return {
 				local source = diag.source
 				local code = diag.code
 
-				-- ソースとコードがある場合にメッセージに付け加える
 				if source and code then
 					return string.format("%s (%s: %s)", message, source, code)
 				elseif source then
@@ -43,8 +41,8 @@ return {
 
 		vim.diagnostic.config({
 			virtual_text = false,
-			underline = true, -- 波線を常に表示
-			update_in_insert = true, -- インサートモードでも診断を更新
+			underline = true,
+			update_in_insert = true,
 			signs = {
 				text = {
 					[vim.diagnostic.severity.ERROR] = icons.diag.error_icon,
@@ -53,6 +51,6 @@ return {
 					[vim.diagnostic.severity.INFO] = icons.diag.info_icon,
 				},
 			},
-		}) -- Disable Neovim's default virtual text diagnostics
+		})
 	end,
 }

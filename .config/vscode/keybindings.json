@@ -1,4 +1,3 @@
-// 既定値を上書きするには、このファイル内にキー バインドを挿入します
 [
     {
         "key": "ctrl+h",
@@ -20,7 +19,6 @@
         "command": "workbench.action.navigateRight",
         "when": "!codeActionMenuVisible && !inQuickOpen && !suggestWidgetVisible && !parameterHintsVisible && !isInDiffEditor"
     },
-    // Quick Navigation for diff view
     {
         "key": "ctrl+h",
         "command": "workbench.action.compareEditor.focusSecondarySide",

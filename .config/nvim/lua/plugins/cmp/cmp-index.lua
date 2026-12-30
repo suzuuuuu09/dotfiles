@@ -20,25 +20,12 @@ return {
 			sources = require("plugins.cmp._sources").sources,
 			keymap = require("plugins.cmp._keymap").keymap,
 			snippets = { preset = "luasnip" },
-			--[[ signature = {
-				enabled = true,
-				window = {
-					border = "rounded",
-					winblend = 15,
-				},
-			}, ]]
 			completion = {
 				documentation = {
 					auto_show = true,
 					auto_show_delay_ms = 0,
-					-- border = "rounded",
-					-- winblend = 15,
-					-- window = { border = "rounded" },
 				},
 				menu = {
-					-- winblend = 10, -- 半透明にはなるけど枠線が異様に太くなる
-					-- window = { border = "rounded" },
-					-- border = "rounded",
 					winhighlight = "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,CursorLine:BlinkCmpDocCursorLine,Search:None",
 					draw = {
 						columns = {
