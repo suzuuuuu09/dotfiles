@@ -3,7 +3,6 @@ local act = wezterm.action
 
 local shell = os.getenv("SHELL") or "/bin/zsh"
 
--- YaziやCodexなどの対話型コマンドをオーバーレイ表示する
 local function spawn_overlay_pane(command)
 	return wezterm.action_callback(function(window, pane)
 		local new_pane = pane:split({
@@ -23,7 +22,6 @@ local function spawn_overlay_pane(command)
 	end)
 end
 
--- gh browseなど、画面表示が不要なコマンドを実行する
 local function run_background(command)
 	return wezterm.action_callback(function(window, pane)
 		local cwd = pane:get_current_working_dir()

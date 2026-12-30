@@ -1,10 +1,8 @@
 function __pipe_expand
     set -l line (commandline --current-job --cut-at-cursor)
 
-    # 前にコマンドが必要
     string match -qr '\S.*\s+\S+\s*$' -- "$line"; or return 1
 
-    # 直前がパイプなら展開しない
     set -l prefix (string replace -r '\s+\S+\s*$' '' -- "$line")
     string match -qr '\|\s*$' -- "$prefix"; and return 1
 

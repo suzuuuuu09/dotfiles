@@ -1,4 +1,3 @@
-# fzfのデフォルトオプション設定
 set -gx FZF_DEFAULT_COMMAND "fd --hidden --strip-cwd-prefix --exclude .git"
 # 候補を移動するたびに fish の設定を読み込まないよう、プレビューは sh で動かす
 set -gx FZF_DEFAULT_OPTS "

@@ -1,7 +1,6 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 
--- ワークスペースを新規作成するための関数
 local function create_workspace()
 	return act.PromptInputLine({
 		description = "(wezterm) Create new workspace:",
@@ -18,11 +17,8 @@ local function create_workspace()
 	})
 end
 
--- https://zenn.dev/sankantsu/articles/e713d52825dbbb
--- ワークスペースを選択・切り替えるための関数
 local function select_workspace()
 	return wezterm.action_callback(function(win, pane)
-		-- workspace のリストを作成
 		local workspaces = {}
 		for i, name in ipairs(wezterm.mux.get_workspace_names()) do
 			table.insert(workspaces, {
@@ -31,7 +27,6 @@ local function select_workspace()
 			})
 		end
 
-		-- 選択メニューを起動
 		win:perform_action(
 			act.InputSelector({
 				action = wezterm.action_callback(function(_, _, id, label)
@@ -55,12 +50,10 @@ return {
 		{ key = "Tab", mods = "CTRL", action = act.ActivateTabRelative(1) },
 		{ key = "Tab", mods = "SHIFT|CTRL", action = act.ActivateTabRelative(-1) },
 
-		-- Pane 移動
 		{ key = "h", mods = "LEADER", action = act.ActivatePaneDirection("Left") },
 		{ key = "j", mods = "LEADER", action = act.ActivatePaneDirection("Down") },
 		{ key = "k", mods = "LEADER", action = act.ActivatePaneDirection("Up") },
 		{ key = "l", mods = "LEADER", action = act.ActivatePaneDirection("Right") },
-		-- Pane 分割
 		{ key = "r", mods = "LEADER", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
 		{ key = "d", mods = "LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
 
@@ -105,7 +98,6 @@ return {
 			{ key = "K", action = act.AdjustPaneSize({ "Up", 5 }) },
 			{ key = "J", action = act.AdjustPaneSize({ "Down", 5 }) },
 
-			-- Cancel the mode by pressing escape
 			{ key = "Enter", action = "PopKeyTable" },
 			{ key = "Escape", action = "PopKeyTable" },
 		},
@@ -200,13 +192,11 @@ return {
 			{ key = "DownArrow", mods = "NONE", action = act.CopyMode("NextMatch") },
 		},
 		setting_mode = {
-			-- Paneサイズの調整
 			{ key = "h", action = act.AdjustPaneSize({ "Left", 1 }) },
 			{ key = "l", action = act.AdjustPaneSize({ "Right", 1 }) },
 			{ key = "k", action = act.AdjustPaneSize({ "Up", 1 }) },
 			{ key = "j", action = act.AdjustPaneSize({ "Down", 1 }) },
 
-			-- 自作モードから抜けるキーバインド設定
 			{ key = "Escape", action = "PopKeyTable" },
 			{ key = "q", action = "PopKeyTable" },
 			{ key = "c", mods = "CTRL", action = "PopKeyTable" },

@@ -1,5 +1,3 @@
-# Inlined from Fish 4.9.3 themes/nord.theme (`fish_config theme choose nord`).
-# Regenerate when the Fish package theme changes.
 set -g -- fish_color_normal --reset --theme=nord
 set -g -- fish_color_autosuggestion 4c566a --theme=nord
 set -g -- fish_color_cancel --reverse --theme=nord
