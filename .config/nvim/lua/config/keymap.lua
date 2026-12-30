@@ -72,7 +72,6 @@ keyset({ "n", "v" }, "gh", "^", opts)
 keyset({ "n", "v" }, "gl", "$", opts)
 keyset({ "n", "v" }, "gm", "%", opts)
 
--- Center cursor
 keyset("n", "<C-e>", vim.diagnostic.open_float, {
 	desc = "Show line diagnostic",
 })
