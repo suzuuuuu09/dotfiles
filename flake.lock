@@ -348,11 +348,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798652361,
-        "narHash": "sha256-EnTdmtuyBJ8xvykxfDWX5EghBN7+0b+Q/mbJ6mo3oqg=",
+        "lastModified": 1798653158,
+        "narHash": "sha256-XkNSsHi82lQ0kqBYhFxoqdqcY8/r/x8wISKNIqNgPhg=",
         "owner": "openbot-hub",
         "repo": "openbot",
-        "rev": "2add21eedbfb7b596a35e39cbd526b78381a672c",
+        "rev": "0d152d603e84e5a519816b80743fc6df727381fb",
         "type": "github"
       },
       "original": {
