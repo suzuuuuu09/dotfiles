@@ -1,8 +1,6 @@
 module.exports = {
 	parserPreset: {
 		parserOpts: {
-			// 先頭のgitmojiを許可しつつ、Conventional Commitsとして読む
-			// 例: ✨ feat(nvim): obsidianのworkspace設定を追加
 			headerPattern:
 				/^(?:\p{Emoji_Presentation}|\p{Emoji}\uFE0F)?\s?(\w*)(?:\((.*)\))?!?: (.*)$/u,
 			headerCorrespondence: ["type", "scope", "subject"],
@@ -10,8 +8,6 @@ module.exports = {
 	},
 
 	rules: {
-		// @see: https://commitlint.js.org/#/reference-rules
-
 		"type-enum": [
 			2,
 			"always",
@@ -161,7 +157,6 @@ ${diff}
 		customScopesAlias: "custom",
 		emptyScopesAlias: "empty",
 
-		// 最初の文字の大文字・小文字を変更しない
 		upperCaseSubject: null,
 
 		markBreakingChangeMode: false,

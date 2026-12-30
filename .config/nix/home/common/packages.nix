@@ -1,28 +1,22 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
-    # Editors / Shells / Prompt
     git
     fish
 
-    # Shell tools
     bat
     eza
     fd
     fzf
     ripgrep
     zoxide
-    # tree
     wget
-    # tlrc # tldr
-    curlie # curl の代替
+    curlie
     jq
-    ni # @antfu/ni
+    ni
     direnv
-    # hyperfine # ベンチマークツール
     gomi
     wakeonlan
 
-    # Git tools
     git-lfs
     delta
     lazygit
@@ -32,38 +26,22 @@
     cargo-commitlint
     jujutsu
 
-    # Dev tools
-    # docker
-    # docker-compose
-    act # GitHub Actions をローカルで実行するツール
+    act
     ttyd
     just
     typescript # typescript-tools.nvimで必要
-    # mise
-    uv # Python
+    uv
     cxr
     pnpm
     nodejs_24
-    bun # cms CLI の画像変換（Bun.Image）
+    bun
     python3
     comma
 
-    # Surveillance tools
-    # bottom
-    # btop
     yazi
 
-    # Media tools
-    # ffmpeg
-    # NOTE: インストール時にdenoをインストールするため除外
-    # 仮にインストールするなら、homebrewでインストールすることを検討
-    # yt-dlp
-    # imagemagick
-
-    # PDF Viewer
     tdf
 
-    # Fonts
     udev-gothic
     udev-gothic-nf
     _1password-cli

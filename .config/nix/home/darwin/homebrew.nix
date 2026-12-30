@@ -12,7 +12,6 @@ let
     "anomalyco/tap"
   ];
 
-  # Installed by nix-darwin / Homebrew.
   managedBrews = [
     "mas"
     "bjarneo/cliamp/cliamp"
@@ -21,12 +20,11 @@ let
   managedCasks = [
     "omniwm"
     "fayazara/tap/screendrop"
-    # "stablyai/orca/orca"
     "battery"
     "ghostty"
     "figma"
     "hex"
-    "jordanbaird-ice" # Ice
+    "jordanbaird-ice"
     "localsend"
     "t3-code"
     "tailscale-app"
@@ -38,9 +36,7 @@ let
     "rex-app"
   ];
 
-  # 自動更新せず、手動で管理する
   manualCasks = [
-    # "vivaldi"
     "zen-browser"
     "discord"
     "slack"
@@ -57,11 +53,8 @@ in
 
   nix-homebrew = {
     enable = true;
-    # Apple Silicon (M1/M2/M3) 環境で Intel 版 Brew も使えるようにする
     enableRosetta = true;
-    # 現在の macOS ユーザー名
     user = username;
-    # 既存の Homebrew インストールを自動で移行する
     autoMigrate = true;
   };
 
@@ -78,20 +71,14 @@ in
         # nix-darwin activation runs brew under sudo, so pass it explicitly.
         XDG_CONFIG_HOME = "/Users/${username}/.config";
       };
-      # 手動管理のアプリは消さない。
       cleanup = "none";
     };
 
     brews = managedBrews;
 
-    # Homebrew で install してよい managed アプリだけを載せる。
     casks = managedCasks;
 
-    # https://github.com/mas-cli/mas/issues/1221
-    # masでインストールができないのでコメントアウト
     masApps = {
-      # "RunCat" = 1429033973;
-      # "Microsoft Outlook" = 985367838;
     };
   };
 

@@ -9,7 +9,6 @@ let
   dotfilesPath = "${config.home.homeDirectory}/dotfiles";
   mkLink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
   llmAgentsPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-  # 応答が英語になったら日本語で書き直させる hook
   japaneseGuardSrc = pkgs.fetchurl {
     url = "https://raw.githubusercontent.com/minorun365/claude-code-japanese-guard/4434ef4b65f87959a3d0fb0dd8ed584bcfe3cc1c/hooks/japanese-guard.py";
     hash = "sha256-+8K0a+2oOgH9MsPg/cfA1k5FYzw+n4HVeRa3NS5eofE=";
@@ -27,17 +26,14 @@ in
       claude-code
     ];
 
-    # Codex と同じガイドラインを共有する
     file = {
       ".claude/CLAUDE.md".source = mkLink "agents/AGENTS.md";
       ".claude/guide".source = mkLink "agents/guide";
 
-      # 自動起動を止め、明示的に呼んだときだけ使う
       ".claude/pstack-models.md".text = "session hook: off\n";
     };
 
     # settings.json は Claude Code 自身も書き換えるので、リンクせず必要なキーだけマージする
-    # ponytail / caveman のスキル本体は agent-skills.nix、ここはプラグイン (hook) 側
     activation.claudeCodeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       settings="$HOME/.claude/settings.json"
       run mkdir -p "$HOME/.claude"
@@ -65,9 +61,6 @@ in
       ' "$settings" > "$tmp" && run mv "$tmp" "$settings"
     '';
 
-    # agent-skills の claude ターゲットは ~/.claude/skills 全体を引き取り、Claude Code が
-    # 書く synced/ と衝突するので使わない。~/.agents/skills のスキルを1つずつリンクする
-    # ponytail / caveman はプラグイン側が同じスキルを持つので除く
     activation.claudeCodeSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       skills="$HOME/.claude/skills"
       run mkdir -p "$skills"

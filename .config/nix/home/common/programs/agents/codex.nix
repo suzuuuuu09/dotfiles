@@ -13,7 +13,6 @@ let
     lockFile = ../../../../../../skills/registry/sources.lock.json;
   };
   ponytailSource = toString skillSources.ponytail.path;
-  # Codex 0.159/0.160 skip hooks for root AgentPlugin manifests.
   ponytailPlugin = builtins.path {
     path = ponytailSource;
     name = "ponytail-codex";
@@ -33,7 +32,6 @@ let
           "$out/hooks/claude-codex-hooks.json" > "$TMPDIR/hooks.json"
         cp "$TMPDIR/hooks.json" "$out/hooks/claude-codex-hooks.json"
 
-        # Exercise all three hooks without Node.js in PATH, using isolated state.
         export CLAUDE_PLUGIN_ROOT="$out" PLUGIN_DATA="$TMPDIR/plugin-data"
         export CLAUDE_CONFIG_DIR="$TMPDIR/claude" PONYTAIL_DEFAULT_MODE=full
         for event in SessionStart UserPromptSubmit SubagentStart; do
@@ -66,10 +64,8 @@ in
       ".codex/AGENTS.md".source = mkLink "agents/AGENTS.md";
       ".codex/guide".source = mkLink "agents/guide";
 
-      # Codex personal plugin
       "plugins/ponytail".source = ponytailRuntime;
 
-      # Personal marketplace
       ".agents/plugins/marketplace.json".text = builtins.toJSON {
         name = "personal";
 

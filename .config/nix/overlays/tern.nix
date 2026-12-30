@@ -18,7 +18,6 @@
 let
   version = "1.0.2";
 
-  # 公式リリースの SHA256SUMS.txt の値
   sources = {
     x86_64-linux = {
       asset = "linux-x86_64.tar.gz";

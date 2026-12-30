@@ -4,20 +4,13 @@ let
   mkLink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
 in
 {
-  # ~/.config/ の直下に置くもの
   xdg.configFile = {
-    # +----------------------------------------------------------+
-    # |                       ディレクトリ                       |
-    # +----------------------------------------------------------+
     "bat".source = mkLink ".config/bat";
     "cxr".source = mkLink ".config/cxr";
     "nix".source = mkLink ".config/nix";
     "nvim".source = mkLink ".config/nvim";
     "yazi".source = mkLink ".config/yazi";
-    # 使わないけど一応残しておく
-    # "zsh".source = mkLink ".config/zsh";
     "fish".source = mkLink ".config/fish";
-    # "gh".source = mkLink ".config/gh";
     "gomi".source = mkLink ".config/gomi";
     "lazygit".source = mkLink ".config/lazygit";
     "wezterm".source = mkLink ".config/wezterm";
@@ -29,11 +22,7 @@ in
     "herdr".source = mkLink ".config/herdr";
   };
 
-  # ~/ の直下に置くもの
   home.file = {
-    # +----------------------------------------------------------+
-    # |                         ファイル                         |
-    # +----------------------------------------------------------+
     ".gitconfig".source = mkLink ".gitconfig";
     ".zshrc".source = mkLink ".zshrc";
     ".zshenv".source = mkLink ".zshenv";

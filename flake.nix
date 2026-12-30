@@ -2,19 +2,18 @@
   description = "suzuuuuu09 Nix configuration";
 
   nixConfig = {
-    # このflakeの評価・ビルド時に使用するキャッシュ
     extra-substituters = [
       "https://suzuuuuu09.cachix.org"
       "https://nix-community.cachix.org"
-      "https://cache.numtide.com" # llm-agents.nix
-      "https://cache.nixos-cuda.org" # CUDA
+      "https://cache.numtide.com"
+      "https://cache.nixos-cuda.org"
     ];
 
     extra-trusted-public-keys = [
       "suzuuuuu09.cachix.org-1:+V6hB76qnQ1Ra3Lf9VZsQtszeZ9UyE39QvRHNtfYPXw="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" # llm-agents.nix
-      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" # CUDA
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };
 
@@ -47,7 +46,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Homebrew
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     sops-nix = {
@@ -82,9 +80,6 @@
       };
     };
 
-    # +----------------------------------------------------------+
-    # | Agent Skills                                             |
-    # +----------------------------------------------------------+
     agent-skills = {
       url = "github:Kyure-A/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -104,7 +99,6 @@
       ...
     }@inputs:
     let
-      # TODO: 将来的にはArch Linuxもサポートする予定
       targetSystem = "aarch64-darwin";
       wslSystem = "x86_64-linux";
       osSystem = "x86_64-linux";
@@ -131,7 +125,6 @@
 
       wslPkgs = perSystem.${wslSystem}.pkgs;
 
-      # ponytail: dependency compatibility shim; remove when nix-darwin uses hostPlatform.
       stdenvCompatibilityOverlay = _final: prev: {
         stdenv = prev.stdenv // {
           isLinux = prev.stdenv.hostPlatform.isLinux;
@@ -228,7 +221,6 @@
                 nativeBuildInputs = [ pkgs.statix ];
               }
               ''
-                # Keep the generated npins importer unchanged.
                 statix check --ignore '**/omp/plugins/npins/default.nix' ${self}
                 touch "$out"
               '';
@@ -344,7 +336,6 @@
             {
               nixpkgs.overlays = localOverlays;
 
-              # Mac全体で永続的に使用するNixキャッシュ設定
               nix.settings = {
                 extra-substituters = [
                   "https://suzuuuuu09.cachix.org"
@@ -365,7 +356,6 @@
                 ];
               };
 
-              # cachix pushなどのコマンドを使用可能にする
               environment.systemPackages = with pkgs; [
                 cachix
               ];

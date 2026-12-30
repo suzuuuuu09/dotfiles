@@ -14,14 +14,6 @@
 
   environment.etc."codex/config.toml".source = self + /agents/codex/config.toml;
 
-  # Homebrew API からのインストールを無効化
-  # environment.variables.HOMEBREW_NO_INSTALL_FROM_API = "1";
-  # Homebrew の環境変数を設定して、API からのインストールを無効化
-  # environment.etc."homebrew/brew.env".text = ''
-  #   HOMEBREW_NO_INSTALL_FROM_API=1
-  # '';
-
-  # sudo を 指紋認証 (Touch ID) で使えるようにする
   security.pam.services.sudo_local = {
     touchIdAuth = true;
     reattach = true; # Herdr で sudo する場合に必要
@@ -29,9 +21,6 @@
 
   system = {
     defaults = {
-      # +----------------------------------------------------------+
-      # |                          finder                          |
-      # +----------------------------------------------------------+
       finder = {
         AppleShowAllFiles = true;
         FXDefaultSearchScope = "SCcf";
@@ -54,39 +43,22 @@
         "com.apple.mouse.scaling" = 1.0;
       };
 
-      # +----------------------------------------------------------+
-      # |                           Dock                           |
-      # +----------------------------------------------------------+
       dock = {
-        # Dock のサイズ
         tilesize = 34;
-        # 拡大
         magnification = true;
         largesize = 74;
-        # Dock の位置
         orientation = "bottom";
-        # Dock を自動的に隠す
         autohide = true;
-        # 起動中のアプリにインジケータを表示
         show-process-indicators = true;
-        # 最近使ったアプリを表示
         show-recents = true;
-        # ウィンドウをアプリアイコンにしまう
         minimize-to-application = false;
-        # しまうときのエフェクト ("genie", "scale")
         mineffect = "scale";
-        # スタックにマウスオーバーでハイライト
         mouse-over-hilite-stack = true;
-        # 静的なアプリのみ表示 (実行中のアプリを非表示)
         static-only = false;
-        # アプリケーションをグループ化して表示
         # AeroSpaceの小さく表示されるバグ対策
         expose-group-apps = true;
-        # ドックに表示するアプリ
         persistent-apps = [
           { app = "/Applications/Zen.app"; }
-          # { app = "/Applications/Vivaldi.app"; }
-          # { app = "/Applications/WezTerm.app"; }
           { app = "/Applications/Ghostty.app"; }
           { app = "/Applications/Microsoft Teams.app"; }
           { app = "/Applications/1Password.app"; }
@@ -101,17 +73,10 @@
         wvous-bl-corner = 2;
         wvous-br-corner = 11;
       };
-      # ╭──────────────────────────────────────────────────────────╮
-      # │                         Trackpad                         │
-      # ╰──────────────────────────────────────────────────────────╯
       trackpad = {
-        # タップでクリック
         Clicking = true;
-        # 2本指で右クリック
         TrackpadRightClick = true;
-        # 3本指でドラッグ
         TrackpadThreeFingerDrag = true;
-        # クリックしたときの触覚フィードバック
         ActuateDetents = true;
       };
 
@@ -190,12 +155,10 @@
       done
     '';
 
-    # Homebrew cask アプリを /Applications にコピーして Spotlight に登録
     activationScripts.spotlightApps.text = ''
       LSREG="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
       CASKROOM="/opt/homebrew/Caskroom"
 
-      # battery: Caskroom から /Applications にコピー
       if [ -d "$CASKROOM/battery" ]; then
         SRC=$(find "$CASKROOM/battery" -maxdepth 2 -name "*.app" | head -1)
         if [ -n "$SRC" ] && [ ! -d "/Applications/$(basename "$SRC")" ]; then
@@ -238,7 +201,6 @@
         username
       ];
 
-      # 容量節約のための設定 (ストア最適化は nh clean --optimise に集約)
       auto-optimise-store = false;
       keep-outputs = false;
       keep-derivations = false;

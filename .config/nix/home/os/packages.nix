@@ -4,7 +4,6 @@
     tern
     slack
     discord
-    #Hyprland
     waybar
     fuzzel
     mako
