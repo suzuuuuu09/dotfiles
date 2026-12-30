@@ -1,34 +1,24 @@
-# Nix
 result
 
-# Karabiner
 .config/karabiner/automatic_backups/
 .config/karabiner/assets/
 .config/karabiner/node_modules/
 
-# macOS
 .DS_Store
 
-# Sops age Private key
 .config/sops/age/
 
-# Environment variables
 .env
 .env.*
 
-# Yazi Plugins and themes
 .config/yazi/plugins/
 .config/yazi/flavors/
 
-# fish
 .config/fish/fish_variables
 
-# direnv
 /.direnv
 
-# Herdr
 .config/herdr/*
 !.config/herdr/config.toml
 
-# Python cache
 __pycache__/

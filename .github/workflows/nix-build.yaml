@@ -35,8 +35,6 @@ permissions:
   contents: read
 
 jobs:
-  # 依存の更新だけのPRでは、約30GiBのクロージャを取得して組み立て直さない。
-  # 完全なビルドはマージ後のmainで行う。
   check-locks-linux:
     if: inputs.locks_only
     runs-on: ubuntu-26.04
@@ -68,7 +66,6 @@ jobs:
             .#checks.x86_64-linux.statix \
             .#checks.x86_64-linux.deadnix
 
-  # スキルなどのソース更新は両OS共通のモジュールで使うため、Linuxの検査だけで足りる。
   check-locks-darwin:
     if: inputs.locks_only && inputs.flake_lock
     runs-on: ubuntu-26.04

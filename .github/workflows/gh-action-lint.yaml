@@ -15,7 +15,6 @@ concurrency:
   group: gh-action-lint-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# デフォルト権限を空にし、jobごとに付与する
 permissions: {}
 
 jobs:

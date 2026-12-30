@@ -60,13 +60,10 @@
     "sml": "cd $dir && sml $fileName",
     "mojo": "mojo run"
   },
-  // タグ名の自動変更
   "editor.linkedEditing": true,
-  // タグを自動で閉じる
   "html.autoClosingTags": true,
   "typescript.autoClosingTags": true,
   "javascript.autoClosingTags": true,
-  // インデントの自動調整
   "editor.autoIndent": "brackets",
   "editor.renderWhitespace": "all",
   "git.enableSmartCommit": true,
@@ -99,12 +96,12 @@
     "heading-style": false, // MD003: 見出しスタイルがMDCのコンポーネント記述と競合するため
     "blanks-around-headings": false, // MD022: 見出しを空白行で囲む必要があるスタイルが同じく競合するため
     "no-duplicate-heading": false, // MD024: 見出し判断されたコンポーネント名が重複するため見出しテキストの重複を許容
-    "no-trailing-punctuation": false, // MD026: 見出しに.,;:が入ることを許容
-    "no-inline-html": false, // MD033: HTML記述を許容
+    "no-trailing-punctuation": false,
+    "no-inline-html": false,
     "no-bare-urls": false, // MD034: コンポーネントの引数で指定するためURLそのままの表記を許容
-    "fenced-code-language": false, // MD040: コマンドブロックに言語の設定をしなくてもよい
-    "first-line-h1": false, // MD041: 最初の行がHeadingじゃなくてもよい
-    "line_length": false // MD013
+    "fenced-code-language": false,
+    "first-line-h1": false,
+    "line_length": false
   },
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -112,7 +109,6 @@
   },
   "vscode_custom_css.imports": [
     "https://gist.githubusercontent.com/Crysta1221/24c724fd9f475ef473dcf2c3d551b8c3/raw/a9e6920e39d78eeb43ea448d36a8eb215bbbbf35/style.css",
-    // "https://gist.githubusercontent.com/suzuuuuu09/177eb9fc653a4cc8da15cc3b0aa3da0f/raw/6ecae01babdcbd9339b24183d4efb75e6dfe0785/vscode.css",
   ],
   "terminal.integrated.defaultProfile.windows": "Git Bash",
   "terminal.integrated.env.windows": {
@@ -122,7 +118,7 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.tabSize": 2
   },
-  "markdown.extension.toc.levels": "2..3", // マークダウンの目次範囲設定
+  "markdown.extension.toc.levels": "2..3",
   
   "workbench.startupEditor": "none",
   "[html]": {
@@ -139,7 +135,6 @@
   "editor.unicodeHighlight.invisibleCharacters": false,
   "hediet.vscode-drawio.resizeImages": null,
   "svelte.enable-ts-plugin": true,
-  // TODO Tree
   "todo-tree.general.tags": ["FIXME", "NOTE", "TODO", "CHECK"],
   "todo-tree.highlights.defaultHighlight": {
     "gutterIcon": true
@@ -187,7 +182,6 @@
   },
   "git.ignoreRebaseWarning": true,
   "editor.fontLigatures": true,
-  // ESLintの設定
   "eslint.validate": [
     "javascript",
     "javascriptreact",
@@ -239,9 +233,6 @@
   "terminal.integrated.gpuAcceleration": "auto",
   "window.titleBarStyle": "custom",
   "terminal.integrated.fontFamily": "'UDEV Gothic 35NFLG', monoscape",
-  // ------------------------------------
-  // ---------- Multi Commands ----------
-  // ------------------------------------
   "multiCommand.commands": [
     {
       "command": "multiCommand.splitWithoutFocus",
@@ -309,13 +300,10 @@
           "command": "workbench.action.terminal.sendSequence",
           "args": { "text": "lazygit && exit;\n" }
         },
-        // "workbench.action.terminal.moveToEditor",
-        // "workbench.action.toggleMaximizeEditorGroup",
       ],
     }
   ],
   "editor.cursorSmoothCaretAnimation": "on",
-  // VSCode Neovim用のパス設定
   "vscode-neovim.neovimInitVimPaths.win32": "~/AppData/Local/nvim/init.lua",
   "vscode-neovim.neovimExecutablePaths.win32": "C:\\Program Files\\Neovim\\bin\\nvim.exe",
   
@@ -326,11 +314,6 @@
     "~/Documents/dev",
     "~/Documents/projects"
   ],
-  // // ノーマルモードに移行するときに日本語入力をオフにする
-  // "vim.autoSwitchInputMethod.enable": true,
-  // "vim.autoSwitchInputMethod.defaultIM": "0",
-  // "vim.autoSwitchInputMethod.obtainIMCmd": "C:\\mishmash\\zenhan.exe",
-  // "vim.autoSwitchInputMethod.switchIMCmd": "C:\\mishmash\\zenhan.exe {im}",
   "vscode-neovim.compositeKeys": {
     "jj": {
       "command": "vscode-neovim.escape",
@@ -345,23 +328,16 @@
   "explorer.compactFolders": false,
   "workbench.tree.indent": 16,
   "workbench.iconTheme": "material-icon-theme",
-  // スクロールを滑らかにする
   "editor.smoothScrolling": true,
-  // アイコンの設定
   "material-icon-theme.activeIconPack": "react",
   "material-icon-theme.folders.color": "#616e88",
   "material-icon-theme.folders.theme": "classic",
   "material-icon-theme.hidesExplorerArrows": true,
   "material-icon-theme.saturation": 0.6,
   "workbench.productIconTheme": "fluent-icons",
-  // メニューバーをALTキー押したときのみ表示
   "window.menuBarVisibility": "classic",
-  // タイトルバーの文字を非表示
   "window.title": " ",
   "background.enabled": true,
-  // ---------------------------------
-  // ----------- 背景設定 -------------
-  // ---------------------------------
   "background.fullscreen": {
     "images": [
       "https://github.com/user-attachments/assets/5cd322ed-6173-4b53-a474-27de3d3c2115",
@@ -378,12 +354,9 @@
   ],
   "wakatime.apiKey": "",
   "workbench.colorTheme": "Nord",
-  // 勝手にパネルが開かないようにする
   "workbench.view.showQuietly": {
     "workbench.panel.output": true
   },
-  // エージェントモードを有効化
-  // "chat.agent.enabled": true,
   "window.commandCenter": false,
   "terminal.integrated.fontLigatures.enabled": true,
   "workbench.editor.limit.enabled": true,
@@ -408,11 +381,8 @@
   ],
   "githubPullRequests.createOnPublishBranch": "never",
   "chat.agent.maxRequests": 50,
-  // 全文検索で開くタブは一つ
   "search.mode": "reuseEditor",
-  // 検索結果が出たら、自動で結果側にカーソルをフォーカス
   "search.searchEditor.focusResultsOnSearch": true,
-  // Enterなしで検索しない
   "search.searchOnType": false,
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"

@@ -1,5 +1,4 @@
 {
-  # Orca CLI のバージョンとスキル内容を揃えるため、llm-agents の orca と同じタグ (v1.4.308) に固定する
   pin = {
     type = "github";
     branch = "main";

@@ -1,14 +1,10 @@
-# environment variable file
 .env
 .env.*
 
-# macOS system file
 .DS_Store
 
-# Nix + direnv
 /.direnv
 
-# Claude
 **/.claude/settings.local.json
 
 **/.claude/.cc-writes/

@@ -1,36 +1,24 @@
-# zoxide Setup
 eval "$(zoxide init zsh)"
 
-# mise Setup
 eval "$(mise activate zsh)"
 
 eval "$(/usr/libexec/path_helper)"
 
 export PATH="$HOME/.bun/bin:$PATH"
 
-# Fill the selected part of the completion list
 zstyle ':completion:*' menu select
 
-# 間違ったコマンドを補正する
 setopt correct
 
-# 同じコマンドを履歴に保存しない
 setopt hist_ignore_dups
 
 autoload -Uz colors && colors
 
-# ┌───────────────┐
-#   Path Settings 
-# └───────────────┘
 source "$ZSHDIR/path.zsh"
 
-# ┌──────────────────┐
-#   Aliases Settings 
-# └──────────────────┘
 source "$ZSHDIR/alias.zsh"
 
 
-### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
     print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
     command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
@@ -51,17 +39,14 @@ zinit light-mode for \
     zdharma-continuum/zinit-annex-patch-dl \
     zdharma-continuum/zinit-annex-rust
 
-### End of Zinit's installer chunk
 zinit light zsh-users/zsh-completions
 autoload -U +X compinit && compinit
 zinit light zsh-users/zsh-autosuggestions
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zdharma/history-search-multi-word
 
-# bun completions
 [ -s "/Users/k25012kk/.bun/_bun" ] && source "/Users/k25012kk/.bun/_bun"
 
-# ghq
 function ghq-fzf() {
   local src=$(ghq list | fzf --preview "bat --color=always --style=header,grid --line-range :80 $(ghq root)/{}/README.*")
   if [ -n "$src" ]; then

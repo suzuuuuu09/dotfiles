@@ -18,7 +18,7 @@ runs:
     - name: Setup Cachix
       uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
       with:
-        name: suzuuuuu09 # ここを自分のキャッシュ名に変更
+        name: suzuuuuu09
         authToken: ${{ inputs.authToken }}
         extraPullNames: nix-community
         skipPush: ${{ inputs.authToken == '' || inputs.skipPush == 'true' }}
