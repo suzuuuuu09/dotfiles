@@ -450,16 +450,16 @@
       },
       "pstack": {
         "branch": "main",
-        "hash": "sha256-OBitQ0upokUsrXP7Y2vLE5rZnMgFNwln3ylQzzc8Qq8=",
+        "hash": "sha256-YsOwhYS2CAN36xveinONn3gCRQEyFAhGFCidWGfbL2I=",
         "repository": {
           "owner": "michael-denyer",
           "repo": "pstack-claude",
           "type": "GitHub"
         },
-        "revision": "7a08148e166b5a0f1596f831bfb7aa66234489c5",
+        "revision": "eeeed4acaf1d6b6cf4680b48c3d1510f659b8a68",
         "submodules": false,
         "type": "Git",
-        "url": "https://github.com/michael-denyer/pstack-claude/archive/7a08148e166b5a0f1596f831bfb7aa66234489c5.tar.gz"
+        "url": "https://github.com/michael-denyer/pstack-claude/archive/eeeed4acaf1d6b6cf4680b48c3d1510f659b8a68.tar.gz"
       },
       "stop-ai-slop-jp": {
         "branch": "main",
