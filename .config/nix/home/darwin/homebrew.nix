@@ -36,6 +36,7 @@ let
     "rex-app"
   ];
 
+  # 自動更新せず、手動で管理する
   manualCasks = [
     "zen-browser"
     "discord"
@@ -71,11 +72,13 @@ in
         # nix-darwin activation runs brew under sudo, so pass it explicitly.
         XDG_CONFIG_HOME = "/Users/${username}/.config";
       };
+      # 手動管理のアプリは消さない。
       cleanup = "none";
     };
 
     brews = managedBrews;
 
+    # Homebrew で install してよい managed アプリだけを載せる。
     casks = managedCasks;
 
     masApps = {

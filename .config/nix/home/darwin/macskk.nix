@@ -11,7 +11,7 @@ let
   dictEmoji = pkgs.skkDictionaries.emoji;
   dictGeo = pkgs.skkDictionaries.geo;
   azooKeySkkserv = pkgs.callPackage ../../overlays/azoo-key-skkserv.nix { };
-  skkservPort = 1179;
+  skkservPort = 1179; # Keep the CLI separate from the legacy GUI on 1178.
   macSKKDocumentsPath = "Library/Containers/net.mtgto.inputmethod.macSKK/Data/Documents";
   macSKKConfigPath = "/Users/${username}/dotfiles/.config/macSKK";
   mkInput = key: modifierFlags: optionalModifierFlags: {

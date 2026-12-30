@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 引数の構成のうち、どのキャッシュにもないパッケージだけをビルドする。
 
 set -euo pipefail
 

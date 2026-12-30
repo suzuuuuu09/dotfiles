@@ -24,6 +24,7 @@ return {
 						end
 					end
 
+					-- package宣言がない通常のJavaファイル
 					if not package_name then
 						local dir = vim.fn.expand("%:p:h")
 
@@ -34,9 +35,14 @@ return {
 						}, " && ")
 					end
 
+					-- package com.example.app; などの宣言がある場合
+					-- ↓
+					-- com/example/app
 					local package_path = package_name:gsub("%.", "/")
 					local relative_file = package_path .. "/" .. filename
 
+					-- ファイルパスの末尾からパッケージ部分を取り除き、
+					-- ソースルートを取得する
 					local suffix = "/" .. relative_file
 					local source_root = file:sub(1, #file - #suffix)
 

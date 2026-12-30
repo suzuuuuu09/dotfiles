@@ -55,8 +55,9 @@ outer.right      = 5
 # 'main' binding mode must be always presented
 [mode.main.binding]
 
-alt-slash       = 'layout tiles horizontal vertical'
-alt-comma       = 'layout accordion horizontal vertical'
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+# フォーカスウィンドウの floating/tiling を切り替える
 alt-shift-space = 'layout floating tiling'
 
 alt-h = 'focus left'
@@ -81,14 +82,14 @@ alt-6 = 'workspace 6'
 alt-7 = 'workspace 7'
 alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
-alt-b = 'workspace B'
-alt-c = 'workspace C'
-alt-d = 'workspace D'
-alt-m = 'workspace M'
-alt-n = 'workspace N'
-alt-s = 'workspace S'
-alt-t = 'workspace T'
-alt-z = 'workspace Z'
+alt-b = 'workspace B' # Browser
+alt-c = 'workspace C' # Communication
+alt-d = 'workspace D' # Discord
+alt-m = 'workspace M' # Music
+alt-n = 'workspace N' # Notes
+alt-s = 'workspace S' # Slack
+alt-t = 'workspace T' # Terminal
+alt-z = 'workspace Z' # Zoom
 
 alt-shift-1 = 'move-node-to-workspace 1'
 alt-shift-2 = 'move-node-to-workspace 2'
@@ -99,14 +100,14 @@ alt-shift-6 = 'move-node-to-workspace 6'
 alt-shift-7 = 'move-node-to-workspace 7'
 alt-shift-8 = 'move-node-to-workspace 8'
 alt-shift-9 = 'move-node-to-workspace 9'
-alt-shift-b = 'move-node-to-workspace B'
-alt-shift-c = 'move-node-to-workspace C'
-alt-shift-d = 'move-node-to-workspace D'
-alt-shift-m = 'move-node-to-workspace M'
-alt-shift-n = 'move-node-to-workspace N'
-alt-shift-s = 'move-node-to-workspace S'
-alt-shift-t = 'move-node-to-workspace T'
-alt-shift-z = 'move-node-to-workspace Z'
+alt-shift-b = 'move-node-to-workspace B' # Browser
+alt-shift-c = 'move-node-to-workspace C' # Communication
+alt-shift-d = 'move-node-to-workspace D' # Discord
+alt-shift-m = 'move-node-to-workspace M' # Music
+alt-shift-n = 'move-node-to-workspace N' # Notes
+alt-shift-s = 'move-node-to-workspace S' # Slack
+alt-shift-t = 'move-node-to-workspace T' # Terminal
+alt-shift-z = 'move-node-to-workspace Z' # Zoom
 
 alt-shift-f = "fullscreen"
 
@@ -116,11 +117,11 @@ alt-shift-semicolon = 'mode service'
 
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
-r = ['flatten-workspace-tree', 'mode main']
+r = ['flatten-workspace-tree', 'mode main'] # reset layout
 f = [
     'layout floating tiling',
     'mode main',
-]
+] # Toggle between floating and tiling layout
 backspace = ['close-all-windows-but-current', 'mode main']
 
 alt-shift-h = ['join-with left', 'mode main']
@@ -128,34 +129,42 @@ alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 
+# WezTermを開いたときにTerminalワークスペースに移動して開く
 [[on-window-detected]]
 if.app-id = 'com.github.wez.wezterm'
 run       = "move-node-to-workspace T"
 
+# Vivaldiを開いたときにBrowserワークスペースに移動して開く
 [[on-window-detected]]
 if.app-id = 'com.vivaldi.Vivaldi'
 run       = "move-node-to-workspace B"
 
+# Obsidianを開いたときにNotesワークスペースに移動して開く
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
 run       = "move-node-to-workspace N"
 
+# Youtube Musicを開いたときにMusicワークスペースに移動して開く
 [[on-window-detected]]
 if.app-id = 'com.github.th-ch.youtube-music'
 run       = "move-node-to-workspace M"
 
+# Slackを開いたときにSlackワークスペースに移動して開く
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
 run       = "move-node-to-workspace S"
 
+# Discordを開いたときにDiscordワークスペースに移動して開く
 [[on-window-detected]]
 if.app-id = 'com.hnc.Discord'
 run       = "move-node-to-workspace D"
 
+# Finderを開いたときにフローティングで表示
 [[on-window-detected]]
 if.app-id = 'com.apple.finder'
 run       = 'layout floating'
 
+# システム設定を開いたときにフローティングで表示
 [[on-window-detected]]
 if.app-id = 'com.apple.systempreferences'
 run       = 'layout floating'

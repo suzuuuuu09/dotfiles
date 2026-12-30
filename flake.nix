@@ -2,18 +2,19 @@
   description = "suzuuuuu09 Nix configuration";
 
   nixConfig = {
+    # このflakeの評価・ビルド時に使用するキャッシュ
     extra-substituters = [
       "https://suzuuuuu09.cachix.org"
       "https://nix-community.cachix.org"
-      "https://cache.numtide.com"
-      "https://cache.nixos-cuda.org"
+      "https://cache.numtide.com" # llm-agents.nix
+      "https://cache.nixos-cuda.org" # CUDA
     ];
 
     extra-trusted-public-keys = [
       "suzuuuuu09.cachix.org-1:+V6hB76qnQ1Ra3Lf9VZsQtszeZ9UyE39QvRHNtfYPXw="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" # llm-agents.nix
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" # CUDA
     ];
   };
 
@@ -125,6 +126,7 @@
 
       wslPkgs = perSystem.${wslSystem}.pkgs;
 
+      # ponytail: dependency compatibility shim; remove when nix-darwin uses hostPlatform.
       stdenvCompatibilityOverlay = _final: prev: {
         stdenv = prev.stdenv // {
           isLinux = prev.stdenv.hostPlatform.isLinux;
@@ -336,6 +338,7 @@
             {
               nixpkgs.overlays = localOverlays;
 
+              # Mac全体で永続的に使用するNixキャッシュ設定
               nix.settings = {
                 extra-substituters = [
                   "https://suzuuuuu09.cachix.org"

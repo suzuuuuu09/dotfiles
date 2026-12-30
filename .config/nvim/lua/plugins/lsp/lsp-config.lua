@@ -15,6 +15,7 @@ local lsp_servers = {
 	"tailwindcss",
 	"typos_lsp",
 	"jdtls",
+	-- NOTE: typescript-tools.nvimを使うため、ts_lsは含めない
 }
 
 ---@module "lazy"

@@ -1,3 +1,4 @@
+# Keep this file limited to the rules previously enforced by commitlint.
 defaultIgnores = true
 
 [rules.type-enum]

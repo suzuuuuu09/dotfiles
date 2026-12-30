@@ -12,6 +12,8 @@ set -g FISH_CONFIG_DIR $HOME/.config/fish
 
 source "$FISH_CONFIG_DIR/config/path.fish"
 
+# Non-interactive fish is used by scripts and tools that do not need prompt
+# rendering, aliases, bindings, or shell hooks.
 if not status is-interactive
     return
 end

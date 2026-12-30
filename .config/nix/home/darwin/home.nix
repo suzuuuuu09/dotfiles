@@ -26,6 +26,7 @@ in
 
   targets.darwin.copyApps.enable = false;
 
+  # macOS は nix-darwin 側の programs.nh.clean (nh clean all) で一括 GC する
   programs.nh.clean.enable = false;
 
   xdg.configFile = {

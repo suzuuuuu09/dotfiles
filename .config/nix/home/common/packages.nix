@@ -1,8 +1,10 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
+    # Editors / Shells / Prompt
     git
     fish
 
+    # Shell tools
     bat
     eza
     fd
@@ -10,13 +12,14 @@
     ripgrep
     zoxide
     wget
-    curlie
+    curlie # curl の代替
     jq
-    ni
+    ni # @antfu/ni
     direnv
     gomi
     wakeonlan
 
+    # Git tools
     git-lfs
     delta
     lazygit
@@ -26,22 +29,26 @@
     cargo-commitlint
     jujutsu
 
-    act
+    # Dev tools
+    act # GitHub Actions をローカルで実行するツール
     ttyd
     just
     typescript # typescript-tools.nvimで必要
-    uv
+    uv # Python
     cxr
     pnpm
     nodejs_24
-    bun
+    bun # cms CLI の画像変換（Bun.Image）
     python3
     comma
 
+    # Surveillance tools
     yazi
 
+    # PDF Viewer
     tdf
 
+    # Fonts
     udev-gothic
     udev-gothic-nf
     _1password-cli

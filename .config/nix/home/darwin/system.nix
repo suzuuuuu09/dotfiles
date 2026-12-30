@@ -21,6 +21,7 @@
 
   system = {
     defaults = {
+      # finder
       finder = {
         AppleShowAllFiles = true;
         FXDefaultSearchScope = "SCcf";
@@ -43,6 +44,7 @@
         "com.apple.mouse.scaling" = 1.0;
       };
 
+      # Dock
       dock = {
         tilesize = 34;
         magnification = true;
@@ -73,6 +75,7 @@
         wvous-bl-corner = 2;
         wvous-br-corner = 11;
       };
+      # Trackpad
       trackpad = {
         Clicking = true;
         TrackpadRightClick = true;
@@ -155,6 +158,7 @@
       done
     '';
 
+    # Homebrew cask アプリを /Applications にコピーして Spotlight に登録
     activationScripts.spotlightApps.text = ''
       LSREG="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
       CASKROOM="/opt/homebrew/Caskroom"
@@ -201,6 +205,7 @@
         username
       ];
 
+      # 容量節約のための設定 (ストア最適化は nh clean --optimise に集約)
       auto-optimise-store = false;
       keep-outputs = false;
       keep-derivations = false;

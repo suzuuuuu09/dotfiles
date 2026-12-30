@@ -96,12 +96,12 @@
     "heading-style": false, // MD003: 見出しスタイルがMDCのコンポーネント記述と競合するため
     "blanks-around-headings": false, // MD022: 見出しを空白行で囲む必要があるスタイルが同じく競合するため
     "no-duplicate-heading": false, // MD024: 見出し判断されたコンポーネント名が重複するため見出しテキストの重複を許容
-    "no-trailing-punctuation": false,
-    "no-inline-html": false,
+    "no-trailing-punctuation": false, // MD026: 見出しに.,;:が入ることを許容
+    "no-inline-html": false, // MD033: HTML記述を許容
     "no-bare-urls": false, // MD034: コンポーネントの引数で指定するためURLそのままの表記を許容
-    "fenced-code-language": false,
-    "first-line-h1": false,
-    "line_length": false
+    "fenced-code-language": false, // MD040: コマンドブロックに言語の設定をしなくてもよい
+    "first-line-h1": false, // MD041: 最初の行がHeadingじゃなくてもよい
+    "line_length": false // MD013
   },
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",

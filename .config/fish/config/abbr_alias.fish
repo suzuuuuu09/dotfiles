@@ -1,10 +1,12 @@
 abbr -a sc "source $FISH_CONFIG_DIR/config.fish"
 
+# ls
 alias ls "eza --icons --git"
 abbr -a la "ls -aF --ignore-glob=.DS_Store"
 abbr -a ll "ls -lF"
 abbr -a lt "ls -TF"
 
+# Change Directory
 alias cdi zi
 abbr -a j z
 abbr -a ji zi
@@ -18,37 +20,48 @@ abbr -a pbp pbpaste
 
 abbr -a o open
 
+# Pipe Abbreviations
 pipeabbr C pbcopy
 
+# Aliases to alternative tools
 alias find fd
 alias grep "rg --color=always"
 alias curl curlie
 alias rm gomi
 
+# Homebrew
 abbr -a br brew
 abbr -a bi "brew install"
 abbr -a bu "brew upgrade"
 abbr -a bui "brew uninstall"
 
+# Neovim
 alias vim nvim
 abbr -a nv nvim
 abbr -a nvc "nvim $XDG_CONFIG_HOME"
 abbr -a nvn "nvim $XDG_CONFIG_HOME/nvim"
 
+# AI
 abbr -a co codex
 abbr -a cor "codex resume"
 
+# @antfu/ni
 abbr -a nx nlx
 
+# Herdr
 abbr -a h herdr
 
+# Git
 abbr -a lg lazygit
 abbr -a grc "gh repo create"
 
+# Direnv
 abbr -a de "direnv allow"
 
+# ghq
 abbr -a gg "ghq get"
 
+# Nix
 abbr -a nix-clean "nix-collect-garbage -d && nix-store --optimize"
 abbr -a nh-clean "nh clean all --keep-since 7d --keep 3 --optimise"
 abbr -a nfu "nix flake update"

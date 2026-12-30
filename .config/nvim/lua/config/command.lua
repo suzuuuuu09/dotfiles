@@ -13,10 +13,14 @@ vim.api.nvim_create_user_command("BreadcrumbsToggle", function()
 	if vim.wo.winbar == "" then
 		print("Enabling Breadcrumbs!")
 		vim.wo.winbar = nil
+		-- 現在のバッファを保存
 		local current_buf = vim.api.nvim_get_current_buf()
+		-- 一時的なバッファを作成
 		vim.cmd("enew")
 		local temp_buf = vim.api.nvim_get_current_buf()
+		-- 保存しておいたバッファに戻る
 		vim.api.nvim_set_current_buf(current_buf)
+		-- 一時的なバッファを削除
 		vim.api.nvim_buf_delete(temp_buf, { force = true })
 	else
 		print("Disabling Breadcrumbs!")

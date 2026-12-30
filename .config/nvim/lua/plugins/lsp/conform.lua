@@ -19,6 +19,7 @@ return {
 			typescriptreact = js_formatters,
 			astro = js_formatters,
 			python = python_formatters,
+			-- NOTE: SvelteはLSPの整形機能を使う
 			c = { "clang-format" },
 			cpp = { "clang-format" },
 			nix = nix_formatters,

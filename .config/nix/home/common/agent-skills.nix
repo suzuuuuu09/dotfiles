@@ -50,6 +50,7 @@ let
           jq -R -s 'split("\n") | map(select(length > 0)) | { entries: map({ path: . }) }' > "$out"
       '';
 
+  # 上流の更新で置換対象が消えたとき、元の指示へ黙って戻らないよう評価を失敗させる
   replaceInSkill =
     replacements:
     { original, ... }:
@@ -100,6 +101,7 @@ in
         ponytail = {
           from = "ponytail";
           path = "ponytail";
+          # Claude Code ではプラグイン側の同じスキルを使う
           agents = [
             "agents"
             "antigravity"
@@ -108,6 +110,7 @@ in
         caveman = {
           from = "caveman";
           path = "caveman";
+          # Opus 5.6 では返答が読みにくくなるため、Claude Code には配らない
           agents = [
             "agents"
             "antigravity"
@@ -120,6 +123,7 @@ in
         find-skills = {
           from = "vercel";
           path = "find-skills";
+          # スキルは Nix で管理しており、CLI で入れると宣言とずれる
           transform = replaceInSkill [
             {
               from = "Give the user the command to review and run interactively, or run it only after they confirm the skill and scope:\n\n```bash\nnpx skills add <owner/repo@skill>\n```\n\n- Let the user choose project scope (default) or global scope (`-g`, only if explicitly requested).\n- Do not pass `-y` to skip confirmation prompts.";
@@ -146,6 +150,7 @@ in
         ui-ux-pro-max = {
           from = "ui-ux-pro-max";
           path = ".claude/skills/ui-ux-pro-max";
+          # 上流のパスはスキルのリポジトリ直下で実行する前提になっている
           transform = replaceInSkill [
             {
               from = "python3 skills/ui-ux-pro-max/scripts/search.py";
@@ -176,6 +181,7 @@ in
         };
         "engineering/implement" = {
           from = "mattpocock";
+          # コミットには明示的な依頼が必要という AGENTS.md の規定に合わせる
           transform = replaceInSkill [
             {
               from = "Once done, commit your work to the current branch.";
@@ -189,6 +195,7 @@ in
         };
         "engineering/research" = {
           from = "mattpocock";
+          # 小さな調査まで委譲すると、説明と報告の読み直しの分だけ割高になる
           transform = replaceInSkill [
             {
               from = "Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.\n\nIts job:";
