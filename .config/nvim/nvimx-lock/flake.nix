@@ -94,7 +94,7 @@
       flake = false;
     };
     kulala-nvim = {
-      url = "github:mistweaverco/kulala.nvim/5129023d9f8fc4c26041d6549fc8d64adb325de8";
+      url = "github:mistweaverco/kulala.nvim/13774f27cde05063cfde9a17bf358b823a47a60b";
       flake = false;
     };
     lazydev-nvim = {
@@ -118,7 +118,7 @@
       flake = false;
     };
     mini-nvim = {
-      url = "github:nvim-mini/mini.nvim/59207c81fe0f7a64a37f93c7431ede78fe04ebae";
+      url = "github:nvim-mini/mini.nvim/d5b9f1220858198d38b4d34c985aef086ac3e3c8";
       flake = false;
     };
     neoconf-nvim = {
@@ -186,7 +186,7 @@
       flake = false;
     };
     nvim-treesitter = {
-      url = "github:nvim-treesitter/nvim-treesitter/f4f7bbdd7ad17ceb77d648b023a3017656d3cbeb";
+      url = "github:nvim-treesitter/nvim-treesitter/cd617932b93b88306d0e54dfd74b1b79e94ab17a";
       flake = false;
     };
     nvim-treesitter-context = {
@@ -266,7 +266,7 @@
       flake = false;
     };
     treesj = {
-      url = "github:Wansmer/treesj/9f349ba62c524f065d6f43254d731ddf8319b9bf";
+      url = "github:Wansmer/treesj/7ab2432ad90ea6eaa2aef21d9a445b1c8f193bdf";
       flake = false;
     };
     trouble-nvim = {
@@ -286,7 +286,7 @@
       flake = false;
     };
     vimade = {
-      url = "github:tadaa/vimade/bc6e2d3031b81de39e7b48d20f62ea716a97446d";
+      url = "github:tadaa/vimade/65ffa5d5954255d4a69c497a4408c8ab437380b4";
       flake = false;
     };
     which-key-nvim = {

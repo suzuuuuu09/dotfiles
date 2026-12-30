@@ -427,7 +427,7 @@
       "dependencies": [],
       "inputName": "kulala-nvim",
       "pin": null,
-      "resolvedRef": "5129023d9f8fc4c26041d6549fc8d64adb325de8",
+      "resolvedRef": "13774f27cde05063cfde9a17bf358b823a47a60b",
       "source": {
         "owner": "mistweaverco",
         "repo": "kulala.nvim",
@@ -538,7 +538,7 @@
       "dependencies": [],
       "inputName": "mini-nvim",
       "pin": null,
-      "resolvedRef": "59207c81fe0f7a64a37f93c7431ede78fe04ebae",
+      "resolvedRef": "d5b9f1220858198d38b4d34c985aef086ac3e3c8",
       "source": {
         "owner": "nvim-mini",
         "repo": "mini.nvim",
@@ -855,7 +855,7 @@
       ],
       "inputName": "nvim-treesitter",
       "pin": null,
-      "resolvedRef": "f4f7bbdd7ad17ceb77d648b023a3017656d3cbeb",
+      "resolvedRef": "cd617932b93b88306d0e54dfd74b1b79e94ab17a",
       "source": {
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
@@ -1232,7 +1232,7 @@
       ],
       "inputName": "treesj",
       "pin": null,
-      "resolvedRef": "9f349ba62c524f065d6f43254d731ddf8319b9bf",
+      "resolvedRef": "7ab2432ad90ea6eaa2aef21d9a445b1c8f193bdf",
       "source": {
         "owner": "Wansmer",
         "repo": "treesj",
@@ -1325,7 +1325,7 @@
       "dependencies": [],
       "inputName": "vimade",
       "pin": null,
-      "resolvedRef": "bc6e2d3031b81de39e7b48d20f62ea716a97446d",
+      "resolvedRef": "65ffa5d5954255d4a69c497a4408c8ab437380b4",
       "source": {
         "owner": "tadaa",
         "repo": "vimade",
