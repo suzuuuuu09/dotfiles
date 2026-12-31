@@ -21,6 +21,7 @@ For detailed operation specifications of each skill, please refer to the respect
 | [`deepseek-delegate`](deepseek-delegate) | Delegates a bounded coding task to OpenCode with DeepSeek Free; the calling agent reviews and verifies the result. |
 | [`design-safe-ai-decisions`](design-safe-ai-decisions) | Supports evaluation and operational design of AI-assisted decision-making systems. |
 | [`macos-storage-cleanup`](macos-storage-cleanup) | Audits and cleans macOS developer caches, Nix GC, and optional project/app/runtime leftovers. |
+| [`mac-unlock`](mac-unlock) | Unlocks the Mac's lock screen with a password from a T3 Code secret card, then locks it again. |
 | [`nix-environment-doctor`](nix-environment-doctor) | Diagnoses command provenance, environment differences, and Nix activation failures. |
 | [`prune-redundant-tests`](prune-redundant-tests) | Reviews existing tests for overlapping regression coverage and preserves independent guarantees. |
 | [`run-missing-cli`](run-missing-cli) | Guides temporary execution of missing CLIs without permanent installation. |
