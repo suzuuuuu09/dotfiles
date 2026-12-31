@@ -70,7 +70,7 @@
       flake = false;
     };
     grug-far-nvim = {
-      url = "github:MagicDuck/grug-far.nvim/2ae674a4e8decb5f5eee099d573fa551e8761f6b";
+      url = "github:MagicDuck/grug-far.nvim/7efd55045b98fb471d625e8aa1f74484ea6551e3";
       flake = false;
     };
     heirline-nvim = {
@@ -118,7 +118,7 @@
       flake = false;
     };
     mini-nvim = {
-      url = "github:nvim-mini/mini.nvim/d5b9f1220858198d38b4d34c985aef086ac3e3c8";
+      url = "github:nvim-mini/mini.nvim/39468cd51bbab2ac36688294393977d0c6e53ff2";
       flake = false;
     };
     neoconf-nvim = {
@@ -186,7 +186,7 @@
       flake = false;
     };
     nvim-treesitter = {
-      url = "github:nvim-treesitter/nvim-treesitter/cd617932b93b88306d0e54dfd74b1b79e94ab17a";
+      url = "github:nvim-treesitter/nvim-treesitter/5cc7f4c105f890c010edd75d70537d2062517b7e";
       flake = false;
     };
     nvim-treesitter-context = {
@@ -246,7 +246,7 @@
       flake = false;
     };
     snacks-nvim = {
-      url = "github:folke/snacks.nvim/f0b53692ffae53647b2cfd2627e8d9254994fa04";
+      url = "github:folke/snacks.nvim/b7ad0b6936caf42f8b62602db05b13dcad749783";
       flake = false;
     };
     tiny-code-action-nvim = {
