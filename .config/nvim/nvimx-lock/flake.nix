@@ -118,7 +118,7 @@
       flake = false;
     };
     mini-nvim = {
-      url = "github:nvim-mini/mini.nvim/39468cd51bbab2ac36688294393977d0c6e53ff2";
+      url = "github:nvim-mini/mini.nvim/c2aa48557b5ee2feed264bfdaef22e6aa3f38055";
       flake = false;
     };
     neoconf-nvim = {
@@ -170,7 +170,7 @@
       flake = false;
     };
     nvim-lspconfig = {
-      url = "github:neovim/nvim-lspconfig/785259e47b3c1fd508a86d03c65dd062e8e60301";
+      url = "github:neovim/nvim-lspconfig/82a7c21e36349252857e12188f991c0316d1fa9e";
       flake = false;
     };
     nvim-nio = {
@@ -186,7 +186,7 @@
       flake = false;
     };
     nvim-treesitter = {
-      url = "github:nvim-treesitter/nvim-treesitter/5cc7f4c105f890c010edd75d70537d2062517b7e";
+      url = "github:nvim-treesitter/nvim-treesitter/3ca18ed2ea06d79102f9996e06551a5af2ec1814";
       flake = false;
     };
     nvim-treesitter-context = {

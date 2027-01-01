@@ -538,7 +538,7 @@
       "dependencies": [],
       "inputName": "mini-nvim",
       "pin": null,
-      "resolvedRef": "39468cd51bbab2ac36688294393977d0c6e53ff2",
+      "resolvedRef": "c2aa48557b5ee2feed264bfdaef22e6aa3f38055",
       "source": {
         "owner": "nvim-mini",
         "repo": "mini.nvim",
@@ -780,7 +780,7 @@
       "dependencies": [],
       "inputName": "nvim-lspconfig",
       "pin": null,
-      "resolvedRef": "785259e47b3c1fd508a86d03c65dd062e8e60301",
+      "resolvedRef": "82a7c21e36349252857e12188f991c0316d1fa9e",
       "source": {
         "owner": "neovim",
         "repo": "nvim-lspconfig",
@@ -855,7 +855,7 @@
       ],
       "inputName": "nvim-treesitter",
       "pin": null,
-      "resolvedRef": "5cc7f4c105f890c010edd75d70537d2062517b7e",
+      "resolvedRef": "3ca18ed2ea06d79102f9996e06551a5af2ec1814",
       "source": {
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
