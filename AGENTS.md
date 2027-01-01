@@ -7,7 +7,8 @@ This repository stores macOS, native NixOS, and NixOS-WSL dotfiles and agent-rel
 - `.config/nvim/`: Neovim configuration, plugins, LSP setup, snippets, and the generated `nvimx-lock/`.
 - `.config/wezterm/`, `.config/fish/`, `.config/ghostty/`, `.config/yazi/`: per-app configuration.
 - `agents/`: shared agent instructions and guides, plus per-agent configuration (`omp/`, `codex/`, `t3code/`).
-- `skills/`: local agent skills and scripts, shared by Claude Code, Codex, and other agents.
+- `agents/skills/`: local agent skills and scripts, shared by Claude Code, Codex, and other agents.
+- `agents/skill-sources/`: pinned sources and lock for external agent skills.
 - `.github/`: CI workflows and repo automation.
 - `scripts/`: standalone helper scripts.
 
@@ -52,7 +53,7 @@ Recent commits use short emoji-prefixed Conventional Commit style, often with a 
 ## Agent skills
 
 - Before adding, editing, renaming, or removing a skill, even for a one-line change, invoke the `write-skills` skill and finish its check. Having read its `SKILL.md` earlier does not count as invoking it.
-- When adding, removing, or renaming a local skill under `skills/`, or changing its purpose or activation conditions, update `skills/README.md` in the same change so the skill list and descriptions remain accurate.
+- When adding, removing, or renaming a local skill under `agents/skills/`, or changing its purpose or activation conditions, update `agents/skills/README.md` in the same change so the skill list and descriptions remain accurate.
 
 ### Issue tracker
 

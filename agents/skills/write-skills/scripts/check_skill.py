@@ -262,13 +262,13 @@ def check_scripts(skill, body):
 
 def check_registration(skill):
     skill = skill.resolve()
-    root = next((p for p in skill.parents if (p / "skills/README.md").is_file()), None)
-    if root is None or root / "skills" not in skill.parents:
+    root = next((p for p in skill.parents if (p / "agents/skills/README.md").is_file()), None)
+    if root is None or root / "agents/skills" not in skill.parents:
         return
 
-    path = skill.relative_to(root / "skills").as_posix()
-    if f"]({path})" not in (root / "skills/README.md").read_text(encoding="utf-8"):
-        yield f"skills/README.md: add '{path}' to the skill list"
+    path = skill.relative_to(root / "agents/skills").as_posix()
+    if f"]({path})" not in (root / "agents/skills/README.md").read_text(encoding="utf-8"):
+        yield f"agents/skills/README.md: add '{path}' to the skill list"
 
     untracked = subprocess.run(
         ["git", "-C", skill, "ls-files", "--others", "--exclude-standard"],

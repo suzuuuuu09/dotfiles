@@ -248,12 +248,12 @@ class CheckSkillTests(unittest.TestCase):
 
     def test_reports_unregistered_and_untracked_skill(self):
         subprocess.run(["git", "init", "-q", self.root], check=True)
-        self.write("skills/README.md", "# Skills\n")
+        self.write("agents/skills/README.md", "# Skills\n")
         self.write(
-            "skills/new/SKILL.md", "---\nname: new\ndescription: Does it.\n---\n"
+            "agents/skills/new/SKILL.md", "---\nname: new\ndescription: Does it.\n---\n"
         )
 
-        result = self.check("skills/new")
+        result = self.check("agents/skills/new")
 
         self.assertIn("add 'new' to the skill list", result.stdout)
         self.assertIn("SKILL.md: untracked", result.stdout)

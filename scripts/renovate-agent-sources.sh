@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-skills_lock=skills/registry/sources.lock.json
+skills_lock=agents/skill-sources/sources.lock.json
 pin_lock=$(mktemp)
 candidate=$(mktemp "${skills_lock}.XXXXXX")
 trap 'rm -f -- "$pin_lock" "$candidate"' EXIT

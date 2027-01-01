@@ -4,7 +4,7 @@ Pin Nix inputs in `flake.lock`, Neovim plugins in `.config/nvim/nvimx-lock/`, an
 
 
 Agent Skill Sources use the official agent-skills-nix Source Registry manifests
-under `skills/registry/sources/` and `skills/registry/sources.lock.json`. OMP plugin
+under `agents/skill-sources/sources/` and `agents/skill-sources/sources.lock.json`. OMP plugin
 sources use `agents/omp/plugins/npins/sources.json` with the generated npins importer.
 These repositories no longer belong in the root flake inputs; the agent-skills-nix
 library itself remains a flake input. Both locks preserve resolved revisions and
@@ -51,7 +51,7 @@ Applying it before deployment would block existing PRs waiting for the new
 check. Existing PRs need to be rebased after deployment so the new PR workflow
 runs and reports `required-ci`.
 
-See `skills/registry/README.md` for full and individual source update commands.
+See `agents/skill-sources/README.md` for full and individual source update commands.
 
 ## Agreed simplification (not implemented)
 

@@ -18,7 +18,7 @@ class AgentSourceUpdateTests(unittest.TestCase):
         script = Path(__file__).resolve().with_name("renovate-agent-sources.sh")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            skills = root / "skills/registry/sources.lock.json"
+            skills = root / "agents/skill-sources/sources.lock.json"
             plugins = root / "agents/omp/plugins/npins/sources.json"
             skill_data = {
                 "schemaVersion": 1,

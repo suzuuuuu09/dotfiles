@@ -72,12 +72,12 @@ in
 
     sources =
       (inputs.agent-skills.lib.agent-skills.sourcesFromLock {
-        manifestsDir = ../../../../skills/registry/sources;
-        lockFile = ../../../../skills/registry/sources.lock.json;
+        manifestsDir = ../../../../agents/skill-sources/sources;
+        lockFile = ../../../../agents/skill-sources/sources.lock.json;
       })
       // {
         personal = {
-          path = "${inputs.self}/skills";
+          path = "${inputs.self}/agents/skills";
         };
       };
 
@@ -126,7 +126,7 @@ in
           transform = replaceInSkill [
             {
               from = "Give the user the command to review and run interactively, or run it only after they confirm the skill and scope:\n\n```bash\nnpx skills add <owner/repo@skill>\n```\n\n- Let the user choose project scope (default) or global scope (`-g`, only if explicitly requested).\n- Do not pass `-y` to skip confirmation prompts.";
-              to = "Global skills on this machine are managed by Nix, so do not run `npx skills add -g`. Once the user confirms, add the source under `skills/registry/sources/` and select the skill in `.config/nix/home/common/agent-skills.nix`, both in `~/dotfiles`.";
+              to = "Global skills on this machine are managed by Nix, so do not run `npx skills add -g`. Once the user confirms, add the source under `agents/skill-sources/sources/` and select the skill in `.config/nix/home/common/agent-skills.nix`, both in `~/dotfiles`.";
             }
             {
               from = "To install it:\nnpx skills add vercel-labs/agent-skills@react-best-practices\n";

@@ -30,7 +30,7 @@
 			"customType": "jsonata",
 			"fileFormat": "json",
 			"managerFilePatterns": [
-				"/^skills/registry/sources\\.lock\\.json$/"
+				"/^agents/skill-sources/sources\\.lock\\.json$/"
 			],
 			"matchStrings": [
 				"($root := $; $each(npins.pins, function($pin, $name) { $lookup($root.manifests, $name).pin.at = null ? {\"depName\": $name, \"packageName\": ($pin.repository.type = \"GitHub\" ? \"https://github.com/\" & $pin.repository.owner & \"/\" & $pin.repository.repo : $pin.repository.url), \"currentValue\": $pin.branch, \"currentDigest\": $pin.revision, \"datasource\": \"git-refs\"} : undefined }))"
@@ -62,12 +62,12 @@
 	"packageRules": [
 		{
 			"matchManagers": ["custom.jsonata"],
-			"matchFileNames": ["skills/registry/sources.lock.json", "agents/omp/plugins/npins/sources.json"],
+			"matchFileNames": ["agents/skill-sources/sources.lock.json", "agents/omp/plugins/npins/sources.json"],
 			"groupName": "agent sources",
 			"commitMessagePrefix": "📦 deps(agents): ",
 			"postUpgradeTasks": {
 				"commands": ["bash scripts/renovate-agent-sources.sh"],
-				"fileFilters": ["skills/registry/sources.lock.json", "agents/omp/plugins/npins/sources.json"],
+				"fileFilters": ["agents/skill-sources/sources.lock.json", "agents/omp/plugins/npins/sources.json"],
 				"executionMode": "branch"
 			}
 		},

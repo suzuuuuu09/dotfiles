@@ -41,7 +41,7 @@ Report each problem in one line with a proposed fix. Fix in-scope problems on an
 
 Paths are relative to `~/dotfiles`. Edit the source there, not the installed Nix store copy. Changes apply only after the user rebuilds.
 
-- Local skill: follow `skills/README.md`. Update its row there when adding, renaming, or removing a skill, or changing its purpose or triggers.
-- External skill: pin the source per `skills/registry/README.md`, select it in `.config/nix/home/common/agent-skills.nix`, and adjust it with `transform` there.
+- Local skill: follow `agents/skills/README.md`. Update its row there when adding, renaming, or removing a skill, or changing its purpose or triggers.
+- External skill: pin the source per `agents/skill-sources/README.md`, select it in `.config/nix/home/common/agent-skills.nix`, and adjust it with `transform` there.
 - Rename or removal: update every reference across the repository.
-- Ask the user to stage untracked files, including new manifests in `skills/registry/sources/`.
+- Ask the user to stage untracked files, including new manifests in `agents/skill-sources/sources/`.

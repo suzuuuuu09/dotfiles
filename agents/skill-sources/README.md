@@ -26,15 +26,15 @@ nix shell --inputs-from . nixpkgs#npins -c npins -d agents/omp/plugins/npins upd
 work_dir=$(mktemp -d) && (
   set -eu
   mkdir "$work_dir/sources"
-  cp skills/registry/sources/ponytail.nix "$work_dir/sources/"
+  cp agents/skill-sources/sources/ponytail.nix "$work_dir/sources/"
   nix run .#skills-sources-lock -- \
     --manifest-dir "$work_dir/sources" --lock-file "$work_dir/updated.json"
   jq --slurpfile update "$work_dir/updated.json" \
     '.manifests += $update[0].manifests | .npins.pins += $update[0].npins.pins' \
-    skills/registry/sources.lock.json > "$work_dir/merged.tmp"
+    agents/skill-sources/sources.lock.json > "$work_dir/merged.tmp"
   mv "$work_dir/merged.tmp" "$work_dir/merged.json"
 )
-diff -u skills/registry/sources.lock.json "$work_dir/merged.json"
+diff -u agents/skill-sources/sources.lock.json "$work_dir/merged.json"
 ```
 
 途中で失敗すると候補の `merged.json` は生成されず、元のロックは変わりません。
@@ -42,7 +42,7 @@ diff -u skills/registry/sources.lock.json "$work_dir/merged.json"
 生成が成功し、表示された差分を確認した後に、次のコマンドを別途実行します。
 
 ```sh
-cp "$work_dir/merged.json" skills/registry/sources.lock.json
+cp "$work_dir/merged.json" agents/skill-sources/sources.lock.json
 ```
 
 OMP Pluginの個別更新はnpinsの公式CLIを使います。

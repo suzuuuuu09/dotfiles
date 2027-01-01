@@ -42,7 +42,7 @@ Ensure the directory name and `name` field are consistent.
 ## Installation and Configuration
 
 Local skills are registered as Home Manager's `personal` source and placed in `~/.agents/skills`.
-Registration details are managed in [.config/nix/home/common/agent-skills.nix](../.config/nix/home/common/agent-skills.nix).
+Registration details are managed in [.config/nix/home/common/agent-skills.nix](../../.config/nix/home/common/agent-skills.nix).
 
 To apply changes, perform the standard Nix rebuild for the affected environment.
 
@@ -59,7 +59,7 @@ Skills obtained from external sources or explicitly selected skills are managed 
 
 ## When Adding New Skills
 
-1. Create `skills/<skill-name>/SKILL.md`.
+1. Create `agents/skills/<skill-name>/SKILL.md`.
 2. Include `name` in the frontmatter along with a brief `description` specifying activation conditions.
 3. Separate detailed procedures or evaluation materials in `references/` and link from `SKILL.md`.
 4. Add auxiliary files like `agents/openai.yaml` only when necessary.

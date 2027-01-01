@@ -10,7 +10,7 @@ nix flake archive >/dev/null &
 
 # npinsで固定したソースのうち、fetchTarballで取得されるもの
 jq -r '(.npins.pins // .pins)[] | select(.url != null and .submodules != true and .unpack != false) | "\(.url) \(.hash)"' \
-  skills/registry/sources.lock.json \
+  agents/skill-sources/sources.lock.json \
   agents/omp/plugins/npins/sources.json |
   xargs -P 8 -L 1 bash -c \
     'nix store prefetch-file --unpack --name source --expected-hash "$1" "$0" >/dev/null'

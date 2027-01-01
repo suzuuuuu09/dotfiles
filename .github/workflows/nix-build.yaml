@@ -7,7 +7,7 @@ on:
     paths:
       - "**/*.nix"
       - "flake.lock"
-      - "skills/registry/sources.lock.json"
+      - "agents/skill-sources/sources.lock.json"
       - "agents/omp/plugins/npins/sources.json"
       - ".github/workflows/nix-build.yaml"
       - ".github/actions/setup-nix/action.yaml"

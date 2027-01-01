@@ -10,8 +10,8 @@ let
   mkLink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/${path}";
   llmAgentsPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   skillSources = inputs.agent-skills.lib.agent-skills.sourcesFromLock {
-    manifestsDir = ../../../../../../skills/registry/sources;
-    lockFile = ../../../../../../skills/registry/sources.lock.json;
+    manifestsDir = ../../../../../../agents/skill-sources/sources;
+    lockFile = ../../../../../../agents/skill-sources/sources.lock.json;
   };
   plugins =
     map (name: skillSources.${name}.path) [

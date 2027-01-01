@@ -32,7 +32,8 @@ nix-darwinとHome Managerを中心に、アプリ設定、開発ツール、Code
 - `.config/nix/overlays/`: ローカルパッケージのoverlay
 - `.config/{fish,nvim,wezterm,...}/`: 各アプリの設定
 - `agents/`: エージェント共通の指示とガイド、各エージェントの設定（`omp/`、`codex/`、`t3code/`）
-- `skills/`: ローカルのエージェントスキル
+- `agents/skills/`: ローカルのエージェントスキル
+- `agents/skill-sources/`: 外部スキルの取得元とロック
 - `scripts/`: 補助スクリプト
 - `.github/`: CI、Renovate、共通Action
 

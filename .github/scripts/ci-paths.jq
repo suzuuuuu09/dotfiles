@@ -5,7 +5,7 @@ def ci_paths:
     nix: affected([
       "\\.nix$",
       "^flake\\.lock$",
-      "^skills/registry/sources\\.lock\\.json$",
+      "^agents/skill-sources/sources\\.lock\\.json$",
       "^agents/omp/plugins/npins/sources\\.json$",
       "^\\.github/workflows/nix-build\\.yaml$",
       "^\\.github/actions/setup-nix/action\\.yaml$",
@@ -13,7 +13,7 @@ def ci_paths:
     ]),
     nix_locks_only: (length > 0 and all(.[]; test([
       "^flake\\.lock$",
-      "^skills/registry/sources\\.lock\\.json$",
+      "^agents/skill-sources/sources\\.lock\\.json$",
       "^agents/omp/plugins/npins/sources\\.json$"
     ] | join("|")))),
     flake_lock: affected(["^flake\\.lock$"]),

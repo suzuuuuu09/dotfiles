@@ -194,8 +194,8 @@
         let
           sourceLockProgram = inputs.agent-skills.lib.agent-skills.mkSourceLockProgram {
             inherit (perSystem.${system}) pkgs;
-            manifestsDir = "skills/registry/sources";
-            lockFile = "skills/registry/sources.lock.json";
+            manifestsDir = "agents/skill-sources/sources";
+            lockFile = "agents/skill-sources/sources.lock.json";
           };
         in
         {

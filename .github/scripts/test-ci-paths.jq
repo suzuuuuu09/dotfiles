@@ -12,7 +12,7 @@ def check($files; $expected):
   check(["flake.lock"]; ["nix", "nix_locks_only", "flake_lock", "nvim"]),
   check(["flake.nix"]; ["nix", "nvim"]),
   check([".config/nix/home-manager/programs/fish.nix"]; ["nix"]),
-  check(["skills/registry/sources.lock.json"]; ["nix", "nix_locks_only"]),
+  check(["agents/skill-sources/sources.lock.json"]; ["nix", "nix_locks_only"]),
   check(["agents/omp/plugins/npins/sources.json"]; ["nix", "nix_locks_only"]),
   check(["flake.lock", "flake.nix"]; ["nix", "flake_lock", "nvim"]),
   check(["flake.lock", "README.md"]; ["nix", "flake_lock", "nvim"]),

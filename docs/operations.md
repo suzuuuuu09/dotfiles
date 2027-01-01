@@ -74,7 +74,7 @@ How a change is applied depends on whether the file is a linked dotfile or a Nix
 | `home/os/`, `hosts/os/` | `nixos-rebuild switch --flake .#suzu` | native NixOS system build |
 | `home/wsl/`, `hosts/wsl/` | `nixos-rebuild switch` | WSL system build |
 | `flake.nix`, `flake.lock`, overlays | Switch all affected configurations | Flake checks and macOS, native NixOS, and WSL builds |
-| `skills/`, agent skill sources | Switch a configuration including Home Manager | After Nix evaluation, inspect `~/.agents/skills` |
+| `agents/skills/`, agent skill sources | Switch a configuration including Home Manager | After Nix evaluation, inspect `~/.agents/skills` |
 
 Because these are out-of-store symlinks, a linked dotfile is reflected at its destination without waiting for a Nix rebuild. Reapply Home Manager after changing packages, link definitions, SOPS templates, or agent-skill configuration.
 

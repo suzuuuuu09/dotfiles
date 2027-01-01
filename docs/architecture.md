@@ -102,7 +102,7 @@ This approach fixes the checkout path to `~/dotfiles`. The repository is used fr
 
 ## Agent configuration
 
-`.config/nix/home/common/agent-skills.nix` registers flake inputs and the repository's `skills/` directory as Agent Skill Sources. It enables personal skills and Matt Pocock's skills together, while selecting other external skills explicitly as needed.
+`.config/nix/home/common/agent-skills.nix` registers flake inputs and the repository's `agents/skills/` directory as Agent Skill Sources. It enables personal skills and Matt Pocock's skills together, while selecting other external skills explicitly as needed.
 
 Managing this with Nix reproduces the same agent environment on macOS and WSL and keeps external-skill versions and local policy in one place. External skill versions are pinned in `flake.lock`; [ADR 0004](adr/0004-manage-agent-skills-with-nix.md) records this installation path.
 
