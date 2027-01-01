@@ -94,7 +94,6 @@ in
         "engineering/pr"
         "engineering/tdd"
         "productivity/grill-me"
-        "productivity/writing-for-agents"
       ];
 
       explicit = {
