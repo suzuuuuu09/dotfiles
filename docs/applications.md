@@ -53,10 +53,6 @@ Herdr groups agents, tabs, and panes into workspaces and is used instead of tmux
 
 The prefix is `Ctrl-s`. `prefix+Shift-l` opens lazygit in a popup and `prefix+Shift-b` opens the current repository on GitHub. Runtime artifacts such as session JSON, logs, and sockets are not managed in dotfiles because they are not configuration sources of truth.
 
-### tmux
-
-tmux configuration remains in the repository but is no longer linked by Home Manager. It defines `Ctrl-a` as its prefix, pane navigation, and a Nord status line. Daily session management uses Herdr instead.
-
 ### Ghostty
 
 Ghostty is managed through Homebrew and its configuration file is linked. Its current `config` is empty because the application is still being evaluated. As a possible WezTerm replacement, the evaluation covers Fish, macSKK, UDEV Gothic, a Nord-equivalent appearance, and Vim-style keys. WezTerm remains the primary terminal until that evaluation finishes.
@@ -147,7 +143,7 @@ Finder shows hidden files and external disks and opens new windows in the home d
 
 ## Files that are not configuration sources of truth
 
-Presence in the repository does not mean a file is currently linked to an application. Before editing `.config/chezmoi`, `.config/homebrew`, `.config/macSKK`, `.config/vscode`, or `.config/zsh`, check the current Home Manager link definitions and activation paths. macSKK kana input rules are copied into the application container by macSKK activation rather than linked directly. VS Code and Zsh configurations remain, but are not treated as active primary-environment application configuration. Unused settings are retained as backups rather than deleted immediately, without preserving compatibility or operational verification with the active setup.
+Presence in the repository does not mean a file is currently linked to an application. Before editing `.config/macSKK`, `.config/vscode`, or `.config/zsh`, check the current Home Manager link definitions and activation paths. macSKK kana input rules are copied into the application container by macSKK activation rather than linked directly. VS Code and Zsh configurations remain, but are not treated as active primary-environment application configuration. Unused settings are retained as backups rather than deleted immediately, without preserving compatibility or operational verification with the active setup.
 
 ## Change checklist
 

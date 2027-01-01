@@ -96,7 +96,7 @@ The shared user environment links the following configuration:
 
 macOS also links AeroSpace, OmniWM, JankyBorders, and Karabiner-Elements configuration.
 
-Some configuration directories exist in the repository but are not linked by the current Home Manager module. Before changing `.config/chezmoi`, `.config/homebrew`, `.config/macSKK`, `.config/vscode`, or `.config/zsh`, confirm how the target application reads it.
+Some configuration directories exist in the repository but are not linked by the current Home Manager module. Before changing `.config/macSKK`, `.config/vscode`, or `.config/zsh`, confirm how the target application reads it.
 
 This approach fixes the checkout path to `~/dotfiles`. The repository is used from the earliest stage of setting up the environment, so it is kept outside the usual ghq layout at a short, stable path. [ADR 0001](adr/0001-use-out-of-store-symlinks.md) records the rationale.
 

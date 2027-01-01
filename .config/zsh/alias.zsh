@@ -23,7 +23,6 @@ alias nx="nlx"
 
 alias codr="code -r"
 
-alias czm="chezmoi"
 
 chpwd() {
 	if [[ $(pwd) != $HOME ]]; then;
