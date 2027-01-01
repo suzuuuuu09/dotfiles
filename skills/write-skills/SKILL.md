@@ -19,6 +19,7 @@ Read [references/authoring.md](references/authoring.md) for multi-step workflows
 - `name`: the task in words the user says, such as `write-release-notes` rather than `release`. Codex lists names without descriptions by default.
 - `description`: what it does and when to use it, with key terms. If another skill is similar, say what to leave to it. Quote fixed triggers verbatim, such as `'日本語で'`.
 - Body: only what agents do not know, mainly decision criteria and boundaries. Link to primary sources; leave mechanically enforceable rules to lint, types, or hooks.
+- Move situational details to `references/`, and say in `SKILL.md` when to read each file.
 - Script whatever a script can do reliably, such as checks; leave judgment to the agent.
 - Claude Code, Codex, and Antigravity share these skills, so use only features all three support. For live state, tell the agent to run a command instead of embedding its output.
 - Match freedom to risk: exact commands for fragile steps, general direction elsewhere.

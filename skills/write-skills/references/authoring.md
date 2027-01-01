@@ -9,7 +9,6 @@ Condensed from Anthropic's [Skill authoring best practices](https://platform.cla
 
 ## Reference files
 
-- Move situational details to `references/`, and say in `SKILL.md` when to read each file.
 - Split by domain or feature so that one task loads one file.
 - Bundle full documentation, examples, or data freely; files cost no context until read.
 
