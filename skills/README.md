@@ -32,7 +32,8 @@ For detailed operation specifications of each skill, please refer to the respect
 <skill-name>/
 ├── SKILL.md              # Required: Skill implementation and activation conditions
 ├── agents/openai.yaml    # Optional: Agent metadata
-└── references/           # Optional: Detailed procedures or evaluation materials
+├── references/           # Optional: Detailed procedures or evaluation materials
+└── scripts/              # Optional: Checks and other repeatable operations
 ```
 
 The `name` field in the frontmatter of `SKILL.md` serves as the skill's unique identifier.
@@ -62,6 +63,6 @@ Skills obtained from external sources or explicitly selected skills are managed 
 2. Include `name` in the frontmatter along with a brief `description` specifying activation conditions.
 3. Separate detailed procedures or evaluation materials in `references/` and link from `SKILL.md`.
 4. Add auxiliary files like `agents/openai.yaml` only when necessary.
-5. Run `nix flake check` and perform the standard Nix rebuild for the affected environment to verify changes.
+5. Run `nix flake check`. Agents then ask the user to perform the standard Nix rebuild for the affected environment.
 
-Skill descriptions should include "when to use" and "what not to do", ensuring activation conditions do not overlap with other skills.
+For how to write the name, description, and body, follow [`write-skills`](write-skills/SKILL.md).

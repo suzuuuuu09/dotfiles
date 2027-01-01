@@ -4,6 +4,10 @@
 Usage: check_skill.py SKILL_DIR...
 Requires Python 3.10 or later.
 
+Token counts are estimates: Anthropic's glossary gives about 3.5 English
+characters per token, and newer tokenizers produce about 30% more tokens,
+so this assumes 2.7 characters per token.
+
 Exit status: 0 no errors (warnings allowed), 1 errors found, 2 usage error.
 """
 
