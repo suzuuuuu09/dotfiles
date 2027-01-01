@@ -15,6 +15,7 @@ description: Run an unavailable CLI transiently without installing it into the h
    5. `nix shell <flake>#<package> -c <command> [args...]` for a known package when no app fits.
 
 - Prefer project-pinned references; otherwise verify providers and Nix references from authoritative information.
+- If comma, `nix run`, or `nix shell` hits a GitHub rate limit, prefetch with `NIX_CONFIG="extra-access-tokens = github.com=$(gh auth token)" nix build --no-link <flake>#<package>`, then rerun the original route without the token so the CLI never inherits it. If `gh` is signed out, ask the user to run `gh auth login`.
 - On timeout, stop the route, retain its output, and continue without retrying it.
 - Never modify profiles, host/project configuration, dependencies, manifests, lockfiles, flakes, or task definitions to obtain the CLI. Unless explicitly requested, never use persistent installers such as comma install mode, Nix profiles, Homebrew/apt, global language-package installs, or remote install scripts. Nix-store and tool-cache downloads are allowed.
 - A transient runner changes only tool availability; it does not expand authorization for side effects.
