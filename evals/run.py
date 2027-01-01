@@ -107,6 +107,9 @@ class Run:
         turn = 0
 
         for event in events:
+            if event["type"] not in ("assistant", "user", "result"):
+                continue
+
             blocks = (event.get("message") or {}).get("content") or []
             if event.get("parent_tool_use_id") or isinstance(blocks, str):
                 continue
