@@ -1,5 +1,15 @@
 [
   {
+    "key": "ctrl+tab",
+    "command": "thread.next",
+    "when": "isDesktop"
+  },
+  {
+    "key": "ctrl+shift+tab",
+    "command": "thread.previous",
+    "when": "isDesktop"
+  },
+  {
     "key": "ctrl+shift+,",
     "command": "composer.decreaseEffort",
     "when": "!terminalFocus && !previewFocus && (!editableFocus || composerFocus)"

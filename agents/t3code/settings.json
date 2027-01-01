@@ -9,16 +9,16 @@
       "model": "gemini-pro-orchestrator-neon"
     },
     {
-      "provider": "codex",
-      "model": "gpt-6-luna"
-    },
-    {
       "provider": "antigravity",
       "model": "gemini-4-neon"
     },
     {
       "provider": "claudeAgent",
       "model": "claude-opus-5-6"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-sonnet-5-6"
     }
   ],
   "providerModelPreferences": {
@@ -33,6 +33,48 @@
     }
   },
   "speechModelId": "handy-computer/SenseVoiceSmall-gguf",
+  "projectScriptOverrides": {
+    "0b6153d7-3823-4255-bd5d-208909afae4a": [
+      {
+        "id": "setup",
+        "name": "Setup",
+        "command": "sh -c 'test -e .env.keys || ln -s \"$T3CODE_PROJECT_ROOT/.env.keys\" .env.keys' && pnpm install --frozen-lockfile",
+        "icon": "configure",
+        "runOnWorktreeCreate": true,
+        "async": false
+      }
+    ],
+    "9c9969a8-6261-4017-98cf-6850170cf3cb": [
+      {
+        "id": "setup",
+        "name": "Setup",
+        "command": "sh -c 'for f in .env apps/cms/.env .dev-keys; do test -e $f || cp -a \"$T3CODE_PROJECT_ROOT/$f\" $f; done' && pnpm install --frozen-lockfile",
+        "icon": "configure",
+        "runOnWorktreeCreate": true,
+        "async": false
+      }
+    ],
+    "37ed46dd-d7ab-4235-9aff-d366953b6027": [
+      {
+        "id": "setup",
+        "name": "Setup",
+        "command": "bun install --frozen-lockfile",
+        "icon": "configure",
+        "runOnWorktreeCreate": true,
+        "async": false
+      }
+    ],
+    "f17ca5f9-ebf4-4a25-b0bc-9b8f686099e7": [
+      {
+        "id": "setup",
+        "name": "Setup",
+        "command": "pnpm install --frozen-lockfile",
+        "icon": "configure",
+        "runOnWorktreeCreate": true,
+        "async": false
+      }
+    ]
+  },
   "defaultModelSelection": {
     "instanceId": "antigravity",
     "model": "gemini-4-neon",
@@ -43,12 +85,64 @@
       }
     ]
   },
+  "projectSettingsOverrides": {
+    "0b6153d7-3823-4255-bd5d-208909afae4a": {
+      "defaultProjectScripts": [
+        {
+          "id": "setup",
+          "name": "Setup",
+          "command": "sh -c 'test -e .env.keys || ln -s \"$T3CODE_PROJECT_ROOT/.env.keys\" .env.keys' && pnpm install --frozen-lockfile",
+          "icon": "configure",
+          "runOnWorktreeCreate": true,
+          "async": false
+        }
+      ]
+    },
+    "9c9969a8-6261-4017-98cf-6850170cf3cb": {
+      "defaultProjectScripts": [
+        {
+          "id": "setup",
+          "name": "Setup",
+          "command": "sh -c 'for f in .env apps/cms/.env .dev-keys; do test -e $f || cp -a \"$T3CODE_PROJECT_ROOT/$f\" $f; done' && pnpm install --frozen-lockfile",
+          "icon": "configure",
+          "runOnWorktreeCreate": true,
+          "async": false
+        }
+      ]
+    },
+    "37ed46dd-d7ab-4235-9aff-d366953b6027": {
+      "defaultProjectScripts": [
+        {
+          "id": "setup",
+          "name": "Setup",
+          "command": "bun install --frozen-lockfile",
+          "icon": "configure",
+          "runOnWorktreeCreate": true,
+          "async": false
+        }
+      ]
+    },
+    "f17ca5f9-ebf4-4a25-b0bc-9b8f686099e7": {
+      "defaultProjectScripts": [
+        {
+          "id": "setup",
+          "name": "Setup",
+          "command": "pnpm install --frozen-lockfile",
+          "icon": "configure",
+          "runOnWorktreeCreate": true,
+          "async": false
+        }
+      ]
+    }
+  },
   "projectSettingsFolded": true,
   "providerDisplayNamesMigrated": true,
   "enableDeviceSupport": true,
   "deviceOnboardingCompleted": true,
   "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
+  "defaultTheme": "ui-stream",
+  "defaultThemeSetAt": "2026-12-31T08:40:05.708Z",
   "textGenerationModelSelection": {
     "instanceId": "claudeAgent",
     "model": "claude-haiku-5-5",
@@ -78,7 +172,34 @@
     },
     "codex": {
       "driver": "codex",
+      "enabled": false,
+      "usageAccess": "denied"
+    },
+    "pi": {
+      "driver": "pi",
+      "displayName": "Pi",
+      "enabled": true,
       "usageAccess": "allowed"
+    }
+  },
+  "mcpServers": {
+    "google-drive": {
+      "enabled": true,
+      "transport": {
+        "type": "http",
+        "url": "https://drivemcp.googleapis.com/mcp/v1",
+        "headers": [],
+        "oauth": {
+          "clientId": "496717751759-rd055gm3c155lfeh7kcu8njcm5v3caku.apps.googleusercontent.com",
+          "issuer": "https://accounts.google.com",
+          "tokenEndpoint": "https://oauth2.googleapis.com/token",
+          "clientSecret": {
+            "value": "",
+            "sensitive": true,
+            "valueRedacted": true
+          }
+        }
+      }
     }
   }
 }
