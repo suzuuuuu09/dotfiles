@@ -51,6 +51,7 @@ Recent commits use short emoji-prefixed Conventional Commit style, often with a 
 
 ## Agent skills
 
+- Before adding, editing, renaming, or removing a skill, even for a one-line change, invoke the `write-skills` skill and finish its check. Having read its `SKILL.md` earlier does not count as invoking it.
 - When adding, removing, or renaming a local skill under `skills/`, or changing its purpose or activation conditions, update `skills/README.md` in the same change so the skill list and descriptions remain accurate.
 
 ### Issue tracker
