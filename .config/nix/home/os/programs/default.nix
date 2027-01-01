@@ -4,5 +4,6 @@ _: {
     ./obsidian.nix
     ./nh.nix
     ./bonsai.nix
+    ./pi.nix
   ];
 }

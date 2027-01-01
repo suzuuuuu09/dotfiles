@@ -7,6 +7,7 @@ _: {
     ./t3code.nix
     ./antigravity.nix
     ./opencode.nix
+    ./pi.nix
     ./claude-code.nix
   ];
 }
