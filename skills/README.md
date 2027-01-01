@@ -16,7 +16,6 @@ For detailed operation specifications of each skill, please refer to the respect
 
 | Skill | Description |
 | --- | --- |
-| [`audit-agent-guidance`](audit-agent-guidance) | Audits effective agent instructions, skill selection, activation evidence, and dependencies. |
 | [`browser-problem-solver`](browser-problem-solver) | Assists in solving browser-related issues and in creating/inputting solutions. |
 | [`deepseek-delegate`](deepseek-delegate) | Delegates a bounded coding task to OpenCode with DeepSeek Free; the calling agent reviews and verifies the result. |
 | [`design-safe-ai-decisions`](design-safe-ai-decisions) | Supports evaluation and operational design of AI-assisted decision-making systems. |
