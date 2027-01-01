@@ -11,6 +11,7 @@ in
     };
     Service = {
       Type = "oneshot";
+      Environment = "PATH=${pkgs.libnotify}/bin";
       WorkingDirectory = repoDir;
       ExecStart = "${pkgs.runtimeShell} ${repoDir}/routines/work-repo-git-backup.sh";
     };
@@ -18,11 +19,11 @@ in
 
   systemd.user.timers.work-repo-git-backup = {
     Unit = {
-      Description = "Run work repository Git backup at login and daily at 00:00";
+      Description = "Run work repository Git backup at login and hourly";
     };
     Timer = {
       OnStartupSec = "1min";
-      OnCalendar = "daily";
+      OnCalendar = "hourly";
       Persistent = true;
     };
     Install = {
