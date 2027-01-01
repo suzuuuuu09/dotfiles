@@ -22,9 +22,19 @@ MAX_BODY_LINES = 499
 MAX_BODY_TOKENS = 5000
 ENGLISH_CHARACTERS_PER_TOKEN = 2.7
 MAX_REFERENCE_LINES = 100
-VAGUE_NAMES = set(
-    "helper helpers util utils tool tools document documents data file files".split()
-)
+VAGUE_NAMES = {
+    "helper",
+    "helpers",
+    "util",
+    "utils",
+    "tool",
+    "tools",
+    "document",
+    "documents",
+    "data",
+    "file",
+    "files",
+}
 
 SPEC_FIELDS = {
     "name",
@@ -37,13 +47,13 @@ SPEC_FIELDS = {
 
 
 def split_frontmatter(text):
-    match = re.match(r"---\n(.*?)\n---(?:\n|$)(.*)", text, re.S)
+    match = re.match(r"---\n(.*?)\n---(?:\n|$)(.*)", text, re.DOTALL)
     return match.groups() if match else None
 
 
 def raw_field(frontmatter, key):
     match = re.search(
-        rf"^{key}:[ \t]*(.*(?:\n[ \t]+.*|\n(?=\n|[ \t]))*)", frontmatter, re.M
+        rf"^{key}:[ \t]*(.*(?:\n[ \t]+.*|\n(?=\n|[ \t]))*)", frontmatter, re.MULTILINE
     )
     return match[1].strip() if match else ""
 
@@ -64,7 +74,7 @@ def check_yaml(frontmatter):
 
         if value[:1] in ("'", '"'):
             closed = r"'(?:[^']|'')*'" if value[0] == "'" else r'"(?:[^"\\]|\\.)*"'
-            valid = re.fullmatch(closed + r"(?:\s+#.*)?", value, re.S)
+            valid = re.fullmatch(closed + r"(?:\s+#.*)?", value, re.DOTALL)
         else:
             valid = not re.search(r":(?:\s|$)|\s#|^[\[\]{},&*!|>%@`#]|^[-?]\s", value)
         if not valid:
@@ -98,18 +108,18 @@ def check_description(description):
 
 
 def strip_quotes(text):
-    text = re.sub(r"^ *(```|~~~).*?^ *\1", "", text, flags=re.M | re.S)
+    text = re.sub(r"^ *(```|~~~).*?^ *\1", "", text, flags=re.MULTILINE | re.DOTALL)
     return re.sub(
         r"`[^`\n]*`|\"[^\"\n]*\"|(?<!\w)'.*?'(?!\w)|「[^」\n]*」|“[^”\n]*”", "", text
     )
 
 
 def check_portability(frontmatter, body):
-    fields = set(re.findall(r"^([\w-]+):", frontmatter, re.M))
+    fields = set(re.findall(r"^([\w-]+):", frontmatter, re.MULTILINE))
     for field in sorted(fields - SPEC_FIELDS):
         yield f"warning: frontmatter: '{field}' is not in the Agent Skills specification"
 
-    if re.search(r"(?:^|\s)!`[^`\n]+`|^ *```!", body, re.M):
+    if re.search(r"(?:^|\s)!`[^`\n]+`|^ *```!", body, re.MULTILINE):
         yield "warning: SKILL.md: only Claude Code expands !`command`, tell the agent to run it"
     for variable in sorted(set(re.findall(r"\$ARGUMENTS|\$\{CLAUDE_\w+\}", body))):
         yield f"warning: SKILL.md: only Claude Code expands {variable}"
@@ -123,12 +133,12 @@ def check_prose(label, text):
         yield f"warning: {label}: Japanese outside quotes, translate it unless the wording matters"
 
     current = re.sub(
-        r"^(#+) Old patterns.*?(?=^(?!\1#)#|\Z)", "", text, flags=re.M | re.S | re.I
+        r"^(#+) Old patterns.*?(?=^(?!\1#)#|\Z)", "", text, flags=re.MULTILINE | re.DOTALL | re.IGNORECASE
     )
     for date in re.findall(
         r"\b(?:before|after|until|since|as of) (?:[A-Z][a-z]+ )?20\d\d\b",
         strip_quotes(current),
-        re.I,
+        re.IGNORECASE,
     ):
         yield f"warning: {label}: '{date}' will go stale, remove it or move it to 'Old patterns'"
 
@@ -151,7 +161,7 @@ def check_body_size(body):
 
 
 def linked_paths(text):
-    prose = re.sub(r"^ *(```|~~~).*?^ *\1", "", text, flags=re.M | re.S)
+    prose = re.sub(r"^ *(```|~~~).*?^ *\1", "", text, flags=re.MULTILINE | re.DOTALL)
     links = re.findall(r"\]\(([^)\s#]+)", re.sub(r"`[^`\n]*`", "", prose))
     code = re.findall(r"`((?:\./)?(?:references|scripts|assets)/[\w./-]*\w)`", prose)
 
@@ -180,14 +190,14 @@ def check_files(skill, body):
         text = reference.read_text(encoding="utf-8")
         yield from check_prose(label, text)
 
-        if re.fullmatch(r"(doc|file)s?[-_]?\d*", reference.stem, re.I):
+        if re.fullmatch(r"(doc|file)s?[-_]?\d*", reference.stem, re.IGNORECASE):
             yield f"{label}: name the file after its content"
         if reference.resolve() not in reachable:
             yield f"{label}: link it directly from SKILL.md"
         if len(text.splitlines()) > MAX_REFERENCE_LINES and not re.search(
             r"^#+ .*(contents|目次)|^ *(?:[-*]|\d+\.) \[[^\]\n]+\]\(#",
             text,
-            re.M | re.I,
+            re.MULTILINE | re.IGNORECASE,
         ):
             yield f"{label}: over {MAX_REFERENCE_LINES} lines, add a table of contents"
 
@@ -258,6 +268,7 @@ def check_registration(skill):
 
     untracked = subprocess.run(
         ["git", "-C", skill, "ls-files", "--others", "--exclude-standard"],
+        check=False,
         capture_output=True,
         text=True,
     )

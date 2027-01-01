@@ -20,7 +20,7 @@ class CheckSkillTests(unittest.TestCase):
 
     def check(self, path):
         return subprocess.run(
-            [sys.executable, SCRIPT, self.root / path], capture_output=True, text=True
+            [sys.executable, SCRIPT, self.root / path], check=False, capture_output=True, text=True
         )
 
     def test_valid_skill_passes(self):
@@ -238,6 +238,7 @@ class CheckSkillTests(unittest.TestCase):
 
         result = subprocess.run(
             [sys.executable, SCRIPT, self.root / "bin", self.root / "absent"],
+            check=False,
             capture_output=True,
             text=True,
         )
