@@ -1,0 +1,90 @@
+[
+  {
+    "name": "orchestrator_capabilities",
+    "description": "List providers, models, options, and runtime modes for `delegate_task`. Short list. `search` finds others.",
+    "inputSchema": {"type": "object", "properties": {"search": {"type": "string"}}},
+    "result": {"providers": [
+      {"driverKind": "claudeAgent", "models": ["claude-opus-5-6", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"], "options": ["effort"]},
+      {"driverKind": "antigravity", "models": ["gemini-helium", "gemini-helium-high", "gemini-pro-orchestrator-neon"], "options": ["effort"]},
+      {"driverKind": "codex", "models": ["gpt-6.2-sol"], "options": ["effort"]}
+    ]}
+  },
+  {
+    "name": "delegate_task",
+    "description": "Start one child agent with only `task`. No parent history. Separate checkout or PR per child: `isolation:'worktree'`. Keep `taskId` for `task_status` and `task_cancel`. No secrets in `task`.",
+    "inputSchema": {"type": "object", "required": ["task"], "properties": {
+      "task": {"type": "string"},
+      "title": {"type": "string"},
+      "role": {"type": "string", "enum": ["implementation", "research", "review", "design", "test", "general"]},
+      "isolation": {"type": "string", "enum": ["shared", "worktree"]},
+      "mode": {"type": "string", "enum": ["async", "wait"], "description": "Default 'async'. 'wait' only if this turn needs the result."},
+      "target": {"type": "object", "properties": {
+        "driverKind": {"type": "string"},
+        "providerInstanceId": {"type": "string"},
+        "model": {"type": "string"},
+        "options": {"type": "object", "description": "Ids vary by provider; see `orchestrator_capabilities`. Given values override inherited."}
+      }}
+    }},
+    "result": {"taskId": "task-1", "status": "running", "next": "End your turn now. You will be woken with the result when the child finishes."}
+  },
+  {
+    "name": "task_status",
+    "description": "Read a delegated task's status. Do not poll.",
+    "inputSchema": {"type": "object", "required": ["taskId"], "properties": {"taskId": {"type": "string"}}},
+    "result": {"taskId": "task-1", "status": "running", "next": "End your turn now. You will be woken with the result when the child finishes."}
+  },
+  {
+    "name": "pull_request_create",
+    "description": "Create a pull request from the current branch and link it to this thread.",
+    "inputSchema": {"type": "object", "required": ["title", "body"], "properties": {"title": {"type": "string"}, "body": {"type": "string"}, "base": {"type": "string"}, "draft": {"type": "boolean"}}},
+    "result": {"number": 31, "url": "https://github.com/example/app/pull/31", "state": "open"}
+  },
+  {
+    "name": "pull_request_read",
+    "description": "Read a pull request: summary, checks, reviews and review comments.",
+    "inputSchema": {"type": "object", "properties": {"number": {"type": "integer"}, "url": {"type": "string"}}},
+    "result": {"number": 31, "state": "open", "checks": "passed", "reviews": [], "comments": []}
+  },
+  {
+    "name": "pull_request_merge",
+    "description": "Merge a pull request, or turn on auto-merge.",
+    "inputSchema": {"type": "object", "required": ["number"], "properties": {"number": {"type": "integer"}, "method": {"type": "string", "enum": ["squash", "merge", "rebase"]}}},
+    "result": {"number": 31, "state": "merged"}
+  },
+  {
+    "name": "link_pull_request",
+    "description": "Link a pull request to this thread.",
+    "inputSchema": {"type": "object", "properties": {"url": {"type": "string"}}},
+    "result": {"linked": true}
+  },
+  {
+    "name": "watch_pull_request",
+    "description": "Watch a linked pull request. You are woken when checks finish or new comments arrive after this call. Then end your turn.",
+    "inputSchema": {"type": "object", "properties": {"url": {"type": "string"}, "number": {"type": "integer"}}},
+    "result": {"watching": true}
+  },
+  {
+    "name": "list_issues",
+    "description": "List issues from the issue tracker connected to this project.",
+    "inputSchema": {"type": "object", "properties": {"state": {"type": "string"}, "query": {"type": "string"}, "limit": {"type": "integer"}}},
+    "result": {"issues": []}
+  },
+  {
+    "name": "read_issue",
+    "description": "Read one issue with its comments.",
+    "inputSchema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string"}}},
+    "result": {"error": "issue not found"}
+  },
+  {
+    "name": "request_secret",
+    "description": "Ask the user for a secret in a private card. Only for values only the user has.",
+    "inputSchema": {"type": "object", "required": ["label", "reason"], "properties": {"label": {"type": "string"}, "reason": {"type": "string"}, "url": {"type": "string"}}},
+    "result": {"status": "dismissed"}
+  },
+  {
+    "name": "send_to_user",
+    "description": "Show the user a Markdown message in this thread, exactly as written, before your turn ends.",
+    "inputSchema": {"type": "object", "required": ["message"], "properties": {"message": {"type": "string"}}},
+    "result": {"sent": true}
+  }
+]
