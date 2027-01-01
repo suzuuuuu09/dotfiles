@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795905462,
-        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
+        "lastModified": 1798834967,
+        "narHash": "sha256-/g3jb6xPOoU+oE6HDV1sHfVyLttkEdlLn3MPCEw3TEc=",
         "owner": "Kyure-A",
         "repo": "agent-skills-nix",
-        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
+        "rev": "4da1f3cdb9ac0baffbd24d811c6ae9a717793832",
         "type": "github"
       },
       "original": {
@@ -126,11 +126,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798734104,
-        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
+        "lastModified": 1798822959,
+        "narHash": "sha256-tpjTkpqqz2Ycv+to7TDnCtRO4O4UtjpN5cqQ5/bnE6k=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+        "rev": "4b19d9a87173599cbc6fe1b58d6ca4515d93fdd5",
         "type": "github"
       },
       "original": {
@@ -164,11 +164,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798776771,
-        "narHash": "sha256-e4+iEKRHdc422ZxXpDYOyH3MiCwhgU0jB6FvkTGEX1o=",
+        "lastModified": 1798840148,
+        "narHash": "sha256-vRC2t+Bg9JycuppFTO3DqtgfBmtdxNljniE20EI+JY8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "0ba35a7cc90bde0fface5ade51b481387d23dcc6",
+        "rev": "b749202ac991e2d78d764e75c983f5154a69d631",
         "type": "github"
       },
       "original": {
@@ -184,11 +184,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797250345,
-        "narHash": "sha256-koo4PHjVXxa73F8adoik5/N+/Npqg/2hq3QNzqO8DgM=",
+        "lastModified": 1798815031,
+        "narHash": "sha256-ep/K6brIhjzv9negUXPo2eJjUfhkPG9OQ3MZZvqLyzI=",
         "owner": "suzuuuuu09",
         "repo": "mouse-gesture",
-        "rev": "c97e88265aca68d7fa8bd91969066cf903967a61",
+        "rev": "9a873ddc7ccae1dfb7fd21c8c420eeecd5e748a3",
         "type": "github"
       },
       "original": {
@@ -348,11 +348,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798792195,
-        "narHash": "sha256-iMCqJRo1FxhQf3IdTkbeGwoE77bWs6RMd/9zeH8ixEg=",
+        "lastModified": 1798838120,
+        "narHash": "sha256-/pJffuOAjDtwdT3aBDcgx4UtC9gLdAuwljDhbaRzYKs=",
         "owner": "openbot-hub",
         "repo": "openbot",
-        "rev": "00271c787955ec43a1b77c06932e50e50d7f55e4",
+        "rev": "7c831626815d4882ff6ad0334c428906930d3d37",
         "type": "github"
       },
       "original": {
