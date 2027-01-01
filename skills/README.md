@@ -25,6 +25,7 @@ For detailed operation specifications of each skill, please refer to the respect
 | [`nix-environment-doctor`](nix-environment-doctor) | Diagnoses command provenance, environment differences, and Nix activation failures. |
 | [`prune-redundant-tests`](prune-redundant-tests) | Reviews existing tests for overlapping regression coverage and preserves independent guarantees. |
 | [`run-missing-cli`](run-missing-cli) | Guides temporary execution of missing CLIs without permanent installation. |
+| [`write-skills`](write-skills) | Guides creating, editing, and lightly checking skills: whether to add one, its name and triggers, what the body keeps, and registration. |
 
 ## Directory Structure
 
